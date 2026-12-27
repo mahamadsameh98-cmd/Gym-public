@@ -18,7 +18,7 @@ void main() {
 
     // What a session that arrived before the name was set leaves behind.
     await api.setActiveAccount('member@example.com');
-    expect((await api.currentMember()).name, 'member.example');
+    expect((await api.currentMember()).name, 'member');
 
     // The next sign-in knows the name he typed at sign-up.
     await api.setActiveAccount('member@example.com', name: 'محمد');

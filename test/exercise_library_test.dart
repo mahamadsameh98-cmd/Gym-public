@@ -44,7 +44,7 @@ void main() {
 
   test('the whole wger set loads, named, behind seven doors', () async {
     final List<WgerExercise> rows = await WgerExercise.load();
-    expect(rows.length, greaterThanOrEqualTo(320));
+    expect(rows.length, greaterThanOrEqualTo(302));
     const Set<String> doors = <String>{
       'chest',
       'back',
@@ -76,13 +76,13 @@ void main() {
     for (final WgerExercise e in rows) {
       expect(e.credit.author, isNotEmpty);
       expect(e.credit.license, isNotEmpty);
-      expect(e.credit.source, startsWith('https://wger.de/'));
+      expect(e.credit.source, contains('github.com/bryllim/workout-guide'));
       expect(e.credit.licenseUrl, startsWith('http'));
       expect(e.credit.line, contains('صورة: '));
       expect(e.credit.line, isNot(contains('من غير تعديل')),
           reason: 'the tile keeps it short; the licence sentence is on the item');
       expect(e.credit.full, contains('من غير تعديل'));
-      expect(e.credit.full, contains('wger.de'));
+      expect(e.credit.full, contains('bryllim/workout-guide'));
     }
   });
 

@@ -68,14 +68,14 @@ void main() {
 
     final List<TextField> fields =
         tester.widgetList<TextField>(find.byType(TextField)).toList();
-    expect(fields.length, greaterThanOrEqualTo(6));
+    expect(fields.length, greaterThanOrEqualTo(4));
+    // Four fields: the city and the area are no longer typed here, they come
+    // from the location the screen asks for.
     final List<String> values = <String>[
       'محمد',
       '01000000000',
       'new@example.com',
       'gymreach2026',
-      'القاهرة',
-      'المعادي',
     ];
     for (int i = 0; i < values.length; i++) {
       await tester.enterText(find.byType(TextField).at(i), values[i]);
