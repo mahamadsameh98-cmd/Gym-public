@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forma Radar — دعوة</title>
+<meta name="description" content="فورما رادار في التجربة المبكرة. الكود ده بتكتبه أول ما تعمل حساب." />
+<meta name="robots" content="noindex" />
+<style>
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('Montserrat-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-display: swap;
+  }
+  :root {
+    --bg: #101c2c;
+    --surface: #142638;
+    --border: #26405a;
+    --text: #ffffff;
+    --muted: #a7b0b8;
+    --faint: #7e8b96;
+    --gold: #d4af72;
+    --action: #0f6b50;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', system-ui, 'Segoe UI', 'Noto Naskh Arabic', 'Tahoma', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wordmark {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+  .badge {
+    font-size: 11px;
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 114, .45);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 26px 0 8px;
+  }
+  .lede {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+  }
+  .code-card {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px;
+  }
+  .code-label {
+    font-size: 12px;
+    color: var(--faint);
+    margin: 0 0 8px;
+  }
+  .code {
+    font-family: 'Montserrat', ui-monospace, monospace;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    direction: ltr;
+    text-align: center;
+    color: var(--text);
+    margin: 0;
+    word-break: break-all;
+  }
+  .copy {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--action);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .copy[disabled] {
+    background: var(--surface);
+    color: var(--faint);
+    border: 1px solid var(--border);
+    cursor: default;
+  }
+  .copy:active { transform: translateY(1px); }
+  .note {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .note strong { color: var(--text); font-weight: 600; }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--faint);
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+  .toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 18px;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    background: #1c3346;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="wordmark">Forma Radar</span>
+    <span class="badge">نسخة تجريبية مبكرة</span>
+  </div>
+
+  <h1 id="headline">وصلتك دعوة على فورما رادار</h1>
+  <p class="lede" id="lede">
+    الكود اللي تحت بتكتبه في خانة «كود اللي دعاك» أول ما تعمل حساب.
+  </p>
+
+  <div class="code-card">
+    <p class="code-label">كود الدعوة</p>
+    <p class="code" id="code">—</p>
+    <button class="copy" id="copy" type="button" disabled>انسخ الكود</button>
+  </div>
+
+  <p class="note">
+    <strong>فورما رادار لسه في التجربة، ومش على
+      <span dir="ltr" style="white-space: nowrap">Google Play</span> لسه.</strong>
+    مفيش حاجة تتحمّل من الصفحة دي، والكود محفوظ لك هنا لو رجعتلها تاني.
+  </p>
+
+  <footer>
+    Forma Radar · نسخة تجريبية · <span dir="ltr" style="white-space: nowrap">web.app</span>
+  </footer>
+</main>
+<div class="toast" id="toast">الكود اتنسخ.</div>
+<script>
+  (function () {
+    var CODE = /^GR-[A-HJ-NP-Z2-9]{8}$/;
+    var params = new URLSearchParams(window.location.search);
+    var raw = (params.get('code') || '').trim().toUpperCase();
+    var code = CODE.test(raw) ? raw : '';
+    var codeEl = document.getElementById('code');
+    var copyEl = document.getElementById('copy');
+    var toast = document.getElementById('toast');
+
+    if (code) {
+      codeEl.textContent = code;
+      copyEl.disabled = false;
+    } else {
+      // No code in the link, or a code that could never be one. Say so plainly
+      // instead of showing a placeholder that looks like a real invite.
+      document.getElementById('headline').textContent = 'فورما رادار';
+      document.getElementById('lede').textContent =
+        'الرابط ده مش معاه كود دعوة. لو صاحبك بعتلك كود، اكتبه بنفسك في خانة «كود اللي دعاك» جوه التطبيق.';
+      codeEl.textContent = 'مفيش كود';
+      codeEl.style.fontSize = '18px';
+      codeEl.style.letterSpacing = '0';
+    }
+
+    function showToast() {
+      toast.classList.add('show');
+      window.setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+
+    copyEl.addEventListener('click', function () {
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(showToast, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = code;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); showToast(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+  })();
+</script>
+</body>
+</html>

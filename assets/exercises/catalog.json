@@ -1,0 +1,248 @@
+[
+  {
+    "id": "Pushups",
+    "name": "Pushups",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "nameAr": "ضغط أرضي",
+    "stepsAr": [
+      "حط إيديك تحت كتافك تقريبًا وخلي جسمك خط واحد من راسك لكعبك.",
+      "انزل بصدرك ناحية الأرض والكوع رايح لورا شوية، وبعدين ادفع الأرض واطلع."
+    ],
+    "mistakesAr": [
+      "ما تسيبش وسطك يهبط.",
+      "ما تفتحش كوعك على الآخر أو تمد رقبتك عشان تلمس الأرض."
+    ]
+  },
+  {
+    "id": "Dumbbell_Bench_Press",
+    "name": "Dumbbell Bench Press",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "nameAr": "بنش بالدمبل",
+    "stepsAr": [
+      "نام على البنش وثبّت رجليك على الأرض، وامسك دمبل في كل إيد.",
+      "نزّل الدمبلز ببطء جنب صدرك في مدى مريح، وبعدين ارفعهم لفوق من غير خبط."
+    ],
+    "mistakesAr": [
+      "ما تفتحش كوعك على الآخر.",
+      "ما ترتدش بالوزن من تحت أو ترفع وسطك من على البنش."
+    ]
+  },
+  {
+    "id": "Bodyweight_Squat",
+    "name": "Bodyweight Squat",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "nameAr": "سكوات بوزن الجسم",
+    "stepsAr": [
+      "قف ورجليك بعرض مريح، وسيب صوابع رجلك تلف لبرا سنة لو ده أريح.",
+      "اثني ركبتك وحوضك وانزل في مدى تقدر تتحكم فيه، وبعدها ادفع الأرض برجليك عشان تقف."
+    ],
+    "mistakesAr": [
+      "ما تخليش الركب تدخل لجوا.",
+      "ما ترفعش كعبك عشان تنزل أعمق."
+    ]
+  },
+  {
+    "id": "Barbell_Squat",
+    "name": "Barbell Squat",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings",
+      "lower back"
+    ],
+    "nameAr": "سكوات بالبار",
+    "stepsAr": [
+      "ظبّط حوامل الأمان في الراك وحط البار على عضلات أعلى ضهرك، مش على رقبتك.",
+      "اثبت برجليك، شد بطنك وانزل بثني الحوض والركب، وبعدين اطلع برجليك من غير ما تغيّر وضع ضهرك."
+    ],
+    "mistakesAr": [
+      "ما تحمّلش وزن أكبر من اللي تقدر تتحكم فيه.",
+      "ما تخليش الركب تدخل لجوا أو الكعب يسيب الأرض."
+    ]
+  },
+  {
+    "id": "Bent_Over_Barbell_Row",
+    "name": "Bent Over Barbell Row",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lats",
+      "shoulders"
+    ],
+    "nameAr": "سحب بار منحني",
+    "stepsAr": [
+      "اثني الركب سنة وميّل بجذعك من الحوض وخلي ضهرك ثابت.",
+      "اسحب البار ناحية بطنك بالكوع، وبعدها مد دراعك ببطء من غير ما تغيّر ميل جسمك."
+    ],
+    "mistakesAr": [
+      "ما تخطفش البار بحركة من ضهرك.",
+      "ما تعوّضش الوزن الزايد بتقويس ضهرك."
+    ]
+  },
+  {
+    "id": "Seated_Cable_Rows",
+    "name": "Seated Cable Rows",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lats",
+      "shoulders"
+    ],
+    "nameAr": "سحب كيبل قاعد",
+    "stepsAr": [
+      "اقعد وثبّت رجليك وامسك المقبض وركبك مثنية سنة.",
+      "اسحب المقبض ناحية وسطك وكوعك جنب جسمك، ورجّعه ببطء من غير ما ترمي جسمك لقدام."
+    ],
+    "mistakesAr": [
+      "ما تترجحش لقدام ولورا.",
+      "ما تعليش كتافك ناحية ودانك."
+    ]
+  },
+  {
+    "id": "Dumbbell_Bicep_Curl",
+    "name": "Dumbbell Bicep Curl",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "nameAr": "بايسبس بالدمبل",
+    "stepsAr": [
+      "قف بثبات وخلي كوعك جنب جسمك، وامسك الدمبل برسغ مستقيم.",
+      "اثني الكوع وارفع الدمبل من غير ما تحرك كتفك، وبعدين نزّله ببطء."
+    ],
+    "mistakesAr": [
+      "ما تستخدمش مرجحة الجسم عشان ترفع الوزن.",
+      "ما تزقش كوعك لقدام أو تثني رسغك."
+    ]
+  },
+  {
+    "id": "Dumbbell_Lunges",
+    "name": "Dumbbell Lunges",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "nameAr": "لانجز بالدمبل",
+    "stepsAr": [
+      "امسك دمبل خفيف في كل إيد وخد خطوة لقدام بعرض يخليك ثابت.",
+      "اثني الركبتين وانزل في مدى مريح، وبعدين ادفع بالرجل اللي قدام عشان ترجع."
+    ],
+    "mistakesAr": [
+      "ما تحطش الرجلين على خط واحد ضيق.",
+      "ما تسيبش ركبة الرجل اللي قدام تدخل لجوا."
+    ]
+  },
+  {
+    "id": "Dumbbell_Shoulder_Press",
+    "name": "Dumbbell Shoulder Press",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "nameAr": "ضغط كتف بالدمبل",
+    "stepsAr": [
+      "اقعد بثبات وابدأ والدمبلز على مستوى كتفك، والكوع قدام جسمك سنة.",
+      "ادفع الوزن لفوق في مدى مريح، وبعدها نزّله بهدوء لنقطة البداية."
+    ],
+    "mistakesAr": [
+      "ما تقوّسش أسفل ضهرك عشان تكمل الرفعة.",
+      "ما تخبطش الدمبلز في بعض فوق."
+    ]
+  },
+  {
+    "id": "Plank",
+    "name": "Plank",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "nameAr": "بلانك",
+    "stepsAr": [
+      "اسند على الساعدين وخلي الكوع تحت الكتف، وارتكز على صوابع رجلك.",
+      "شد البطن والمؤخرة وخلي جسمك خط واحد، وكمل تنفّس طول الوقت."
+    ],
+    "mistakesAr": [
+      "ما تسيبش وسطك يقع أو ترفع الحوض قوي.",
+      "ما تحبسش نفسك وأنت ثابت."
+    ]
+  },
+  {
+    "id": "Crunches",
+    "name": "Crunches",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "nameAr": "كرنش للبطن",
+    "stepsAr": [
+      "نام على ضهرك واثني ركبك وخلي رجليك على الأرض.",
+      "طلّع كتافك شوية من الأرض بحركة قصيرة من البطن مع الزفير، وبعدين انزل ببطء."
+    ],
+    "mistakesAr": [
+      "ما تشدش رقبتك بإيديك.",
+      "ما تحوّلهاش لقعدة كاملة أو ترمي جسمك بسرعة."
+    ]
+  },
+  {
+    "id": "Standing_Calf_Raises",
+    "name": "Standing Calf Raises",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "nameAr": "رفع السمانة على الجهاز",
+    "stepsAr": [
+      "ظبّط الجهاز وقف بمقدمة رجلك على الحافة وامسك في المقابض للتوازن.",
+      "ارفع كعبك لحد مدى مريح، وقف لحظة، وبعدين نزّله بهدوء."
+    ],
+    "mistakesAr": [
+      "ما تنطش أو ترتد من أسفل الحركة.",
+      "ما تسيبش كعبك يميل لجوا أو لبرا."
+    ]
+  }
+]

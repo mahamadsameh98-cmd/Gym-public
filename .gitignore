@@ -1,0 +1,50 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+*.log
+
+# Android build output and local signing material
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+*.p12
+
+# iOS / macOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+macos/Pods/
+
+# Bundled type: written by tool/fetch_fonts.py, not committed
+assets/fonts/*.ttf
+# Except the Arabic face, which is committed: upstream ships it as a variable
+# font, and Flutter picks a single instance from one of those, so every weight
+# would draw at regular. These three static files are the weights the type
+# scale uses, and they are small enough to belong in the repo.
+!assets/fonts/NotoSansArabic-Regular.ttf
+!assets/fonts/NotoSansArabic-SemiBold.ttf
+!assets/fonts/NotoSansArabic-Bold.ttf
+
+# Web scaffolding, generated for the preview harness only
+/web/
+
+# OS noise
+.DS_Store
+
+# A real member's InBody report is never a fixture. Captures, crops and reader
+# dumps from a real sheet stay on the machine that took them; tests use
+# test/fixtures/inbody-synthetic-sheet.png. See CONTRIBUTING.md.
+/inbody-dumps/
+test/fixtures/captures/
+test/fixtures/*-real.*
+test/fixtures/*.jpg

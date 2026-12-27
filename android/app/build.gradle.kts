@@ -1,0 +1,116 @@
+import java.io.FileInputStream
+import java.util.Properties
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String
+            keyPassword = keystoreProperties["keyPassword"] as String
+            storeFile = file(keystoreProperties["storeFile"] as String)
+            storePassword = keystoreProperties["storePassword"] as String
+        }
+    }
+    namespace = "com.gymreach.gym_reach"
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.gymreach.gym_reach"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
+        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
+        // flag during build.
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
+        // One architecture, and only one. The build already targets arm64, so
+        // the Dart engine and the app's own code are arm64 only; what was left
+        // in the package was four JNI libraries that dependencies ship for
+        // every ABI. On a 32-bit phone that is worse than no APK at all: the
+        // package installs, because the package manager sees native libraries
+        // it recognises, and then dies at startup because there is no engine
+        // for its architecture. Filtering the ABIs here makes the package say
+        // what it is.
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+    }
+
+    // The filter above is not enough on its own: Flutter's Gradle plugin sets
+    // abiFilters from --target-platform, and the libraries that still reached
+    // the package are AAR-provided JNI libs for the other ABIs. Packaging
+    // excludes are the rule that strips them.
+    packaging {
+        jniLibs {
+            excludes += listOf(
+                "lib/armeabi-v7a/**",
+                "lib/x86/**",
+                "lib/x86_64/**",
+            )
+        }
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+
+android {
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+    }
+}
+
+// The text recogniser's model lives in Play services, not in this APK.
+//
+// The plugin pulls com.google.mlkit:text-recognition, which bundles the Latin
+// model (a few megabytes) into every build. The app declares the ocr model
+// through Play services in the manifest already, so the bundled copy is the
+// same model shipped twice. Excluding it and asking for the Play-services
+// artifact keeps one packaging for every build route: this file used to rely on
+// the workflow to add these two lines, so a build from tool/local_release.sh
+// produced a different, larger APK than the one CI produced.
+configurations.all {
+    exclude(group = "com.google.mlkit", module = "text-recognition")
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
+}

@@ -1,0 +1,6881 @@
+{
+ "source": "Workout Guide (https://github.com/bryllim/workout-guide)",
+ "credit": {
+  "author": "Bryl Lim",
+  "authorUrl": "https://bryllim.com",
+  "upstream": "Everkinetic",
+  "upstreamUrl": "https://github.com/everkinetic/data",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "frame 1 of each exercise used, drawn on a dark card inside the app; the art files themselves are unmodified"
+ },
+ "exercises": [
+  {
+   "id": 1,
+   "slug": "bench-press",
+   "name": "Bench Press",
+   "nameAr": "بنش برس بالبار",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bench-press.png",
+   "frames": [
+    "assets/exercises/guide/bench-press.png",
+    "assets/exercises/guide/bench-press-2.png",
+    "assets/exercises/guide/bench-press-3.png"
+   ]
+  },
+  {
+   "id": 2,
+   "slug": "incline-bench-press",
+   "name": "Incline Bench Press",
+   "nameAr": "بنش برس مايل بالبار",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Triceps"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/incline-bench-press.png",
+   "frames": [
+    "assets/exercises/guide/incline-bench-press.png",
+    "assets/exercises/guide/incline-bench-press-2.png",
+    "assets/exercises/guide/incline-bench-press-3.png"
+   ]
+  },
+  {
+   "id": 3,
+   "slug": "incline-dumbbell-press",
+   "name": "Incline Dumbbell Press",
+   "nameAr": "بنش مايل بالدمبل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Triceps"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/incline-dumbbell-press.png",
+   "frames": [
+    "assets/exercises/guide/incline-dumbbell-press.png",
+    "assets/exercises/guide/incline-dumbbell-press-2.png",
+    "assets/exercises/guide/incline-dumbbell-press-3.png"
+   ]
+  },
+  {
+   "id": 4,
+   "slug": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "nameAr": "بنش برس بالدمبل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-bench-press.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-bench-press.png",
+    "assets/exercises/guide/dumbbell-bench-press-2.png",
+    "assets/exercises/guide/dumbbell-bench-press-3.png"
+   ]
+  },
+  {
+   "id": 5,
+   "slug": "decline-bench-press",
+   "name": "Decline Bench Press",
+   "nameAr": "بنش برس نازل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/decline-bench-press.png",
+   "frames": [
+    "assets/exercises/guide/decline-bench-press.png",
+    "assets/exercises/guide/decline-bench-press-2.png",
+    "assets/exercises/guide/decline-bench-press-3.png"
+   ]
+  },
+  {
+   "id": 6,
+   "slug": "machine-chest-press",
+   "name": "Machine Chest Press",
+   "nameAr": "بنش برس على الجهاز",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/machine-chest-press.png",
+   "frames": [
+    "assets/exercises/guide/machine-chest-press.png",
+    "assets/exercises/guide/machine-chest-press-2.png",
+    "assets/exercises/guide/machine-chest-press-3.png"
+   ]
+  },
+  {
+   "id": 7,
+   "slug": "pec-deck",
+   "name": "Pec Deck",
+   "nameAr": "بيك ديك",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pec-deck.png",
+   "frames": [
+    "assets/exercises/guide/pec-deck.png",
+    "assets/exercises/guide/pec-deck-2.png",
+    "assets/exercises/guide/pec-deck-3.png"
+   ]
+  },
+  {
+   "id": 8,
+   "slug": "cable-fly",
+   "name": "Cable Fly",
+   "nameAr": "رفرفة صدر بالكابل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-fly.png",
+   "frames": [
+    "assets/exercises/guide/cable-fly.png",
+    "assets/exercises/guide/cable-fly-2.png",
+    "assets/exercises/guide/cable-fly-3.png"
+   ]
+  },
+  {
+   "id": 9,
+   "slug": "push-up",
+   "name": "Push-up",
+   "nameAr": "ضغط أرضي",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/push-up.png",
+   "frames": [
+    "assets/exercises/guide/push-up.png",
+    "assets/exercises/guide/push-up-2.png",
+    "assets/exercises/guide/push-up-3.png"
+   ]
+  },
+  {
+   "id": 10,
+   "slug": "weighted-push-up",
+   "name": "Weighted Push-up",
+   "nameAr": "ضغط بوزن",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-push-up.png",
+   "frames": [
+    "assets/exercises/guide/weighted-push-up.png",
+    "assets/exercises/guide/weighted-push-up-2.png",
+    "assets/exercises/guide/weighted-push-up-3.png"
+   ]
+  },
+  {
+   "id": 11,
+   "slug": "overhead-press",
+   "name": "Overhead Press",
+   "nameAr": "ضغط فوق الراس",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/overhead-press.png",
+   "frames": [
+    "assets/exercises/guide/overhead-press.png",
+    "assets/exercises/guide/overhead-press-2.png",
+    "assets/exercises/guide/overhead-press-3.png"
+   ]
+  },
+  {
+   "id": 12,
+   "slug": "seated-dumbbell-press",
+   "name": "Dumbbell Seated Shoulder Press",
+   "nameAr": "ضغط كتف دمبل وانت قاعد",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seated-dumbbell-press.png",
+   "frames": [
+    "assets/exercises/guide/seated-dumbbell-press.png",
+    "assets/exercises/guide/seated-dumbbell-press-2.png",
+    "assets/exercises/guide/seated-dumbbell-press-3.png"
+   ]
+  },
+  {
+   "id": 13,
+   "slug": "arnold-press",
+   "name": "Arnold Press",
+   "nameAr": "أرنولد برس",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/arnold-press.png",
+   "frames": [
+    "assets/exercises/guide/arnold-press.png",
+    "assets/exercises/guide/arnold-press-2.png",
+    "assets/exercises/guide/arnold-press-3.png"
+   ]
+  },
+  {
+   "id": 14,
+   "slug": "lateral-raise",
+   "name": "Lateral Raise",
+   "nameAr": "رفع جانبي بالدمبل",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lateral-raise.png",
+   "frames": [
+    "assets/exercises/guide/lateral-raise.png",
+    "assets/exercises/guide/lateral-raise-2.png",
+    "assets/exercises/guide/lateral-raise-3.png"
+   ]
+  },
+  {
+   "id": 15,
+   "slug": "cable-lateral-raise",
+   "name": "Cable Lateral Raise",
+   "nameAr": "رفع جانبي بالكابل",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-lateral-raise.png",
+   "frames": [
+    "assets/exercises/guide/cable-lateral-raise.png",
+    "assets/exercises/guide/cable-lateral-raise-2.png",
+    "assets/exercises/guide/cable-lateral-raise-3.png"
+   ]
+  },
+  {
+   "id": 16,
+   "slug": "front-raise",
+   "name": "Front Raise",
+   "nameAr": "رفع أمامي",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Chest"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/front-raise.png",
+   "frames": [
+    "assets/exercises/guide/front-raise.png",
+    "assets/exercises/guide/front-raise-2.png",
+    "assets/exercises/guide/front-raise-3.png"
+   ]
+  },
+  {
+   "id": 17,
+   "slug": "rear-delt-fly",
+   "name": "Rear Delt Fly",
+   "nameAr": "رفرفة دلتا خلفية",
+   "group": "shoulders",
+   "muscle": "Rear Delts",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/rear-delt-fly.png",
+   "frames": [
+    "assets/exercises/guide/rear-delt-fly.png",
+    "assets/exercises/guide/rear-delt-fly-2.png",
+    "assets/exercises/guide/rear-delt-fly-3.png"
+   ]
+  },
+  {
+   "id": 18,
+   "slug": "reverse-pec-deck",
+   "name": "Reverse Pec Deck",
+   "nameAr": "بيك ديك عكسي",
+   "group": "shoulders",
+   "muscle": "Rear Delts",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-pec-deck.png",
+   "frames": [
+    "assets/exercises/guide/reverse-pec-deck.png",
+    "assets/exercises/guide/reverse-pec-deck-2.png",
+    "assets/exercises/guide/reverse-pec-deck-3.png"
+   ]
+  },
+  {
+   "id": 19,
+   "slug": "face-pull",
+   "name": "Face Pull",
+   "nameAr": "فيس بول",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/face-pull.png",
+   "frames": [
+    "assets/exercises/guide/face-pull.png",
+    "assets/exercises/guide/face-pull-2.png",
+    "assets/exercises/guide/face-pull-3.png"
+   ]
+  },
+  {
+   "id": 20,
+   "slug": "upright-row",
+   "name": "Upright Row",
+   "nameAr": "سحب مستقيم",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Upper Back",
+    "Biceps"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/upright-row.png",
+   "frames": [
+    "assets/exercises/guide/upright-row.png",
+    "assets/exercises/guide/upright-row-2.png",
+    "assets/exercises/guide/upright-row-3.png"
+   ]
+  },
+  {
+   "id": 21,
+   "slug": "deadlift",
+   "name": "Deadlift",
+   "nameAr": "رفعة ميتة",
+   "group": "back",
+   "muscle": "Posterior Chain",
+   "secondary": [
+    "Back",
+    "Grip"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/deadlift.png",
+   "frames": [
+    "assets/exercises/guide/deadlift.png",
+    "assets/exercises/guide/deadlift-2.png",
+    "assets/exercises/guide/deadlift-3.png"
+   ]
+  },
+  {
+   "id": 22,
+   "slug": "romanian-deadlift",
+   "name": "Romanian Deadlift",
+   "nameAr": "رفعة رومانية",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/romanian-deadlift.png",
+    "assets/exercises/guide/romanian-deadlift-2.png",
+    "assets/exercises/guide/romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 23,
+   "slug": "barbell-row",
+   "name": "Barbell Row",
+   "nameAr": "تجديف بالبار",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/barbell-row.png",
+   "frames": [
+    "assets/exercises/guide/barbell-row.png",
+    "assets/exercises/guide/barbell-row-2.png",
+    "assets/exercises/guide/barbell-row-3.png"
+   ]
+  },
+  {
+   "id": 24,
+   "slug": "t-bar-row",
+   "name": "T-Bar Row",
+   "nameAr": "تجديف بار T",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/t-bar-row.png",
+   "frames": [
+    "assets/exercises/guide/t-bar-row.png",
+    "assets/exercises/guide/t-bar-row-2.png",
+    "assets/exercises/guide/t-bar-row-3.png"
+   ]
+  },
+  {
+   "id": 25,
+   "slug": "dumbbell-bent-over-row",
+   "name": "Dumbbell Bent Over Row",
+   "nameAr": "تجديف دمبل منحني",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-bent-over-row.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-bent-over-row.png",
+    "assets/exercises/guide/dumbbell-bent-over-row-2.png",
+    "assets/exercises/guide/dumbbell-bent-over-row-3.png"
+   ]
+  },
+  {
+   "id": 26,
+   "slug": "one-arm-dumbbell-row",
+   "name": "One-Arm Dumbbell Row",
+   "nameAr": "تجديف دمبل بدراع واحدة",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/one-arm-dumbbell-row.png",
+   "frames": [
+    "assets/exercises/guide/one-arm-dumbbell-row.png",
+    "assets/exercises/guide/one-arm-dumbbell-row-2.png",
+    "assets/exercises/guide/one-arm-dumbbell-row-3.png"
+   ]
+  },
+  {
+   "id": 27,
+   "slug": "chest-supported-row",
+   "name": "Chest Supported Row",
+   "nameAr": "تجديف بمسند للصدر",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/chest-supported-row.png",
+   "frames": [
+    "assets/exercises/guide/chest-supported-row.png",
+    "assets/exercises/guide/chest-supported-row-2.png",
+    "assets/exercises/guide/chest-supported-row-3.png"
+   ]
+  },
+  {
+   "id": 28,
+   "slug": "seated-row",
+   "name": "Seated Cable Row",
+   "nameAr": "تجديف كابل قاعد",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seated-row.png",
+   "frames": [
+    "assets/exercises/guide/seated-row.png",
+    "assets/exercises/guide/seated-row-2.png",
+    "assets/exercises/guide/seated-row-3.png"
+   ]
+  },
+  {
+   "id": 29,
+   "slug": "machine-row",
+   "name": "Machine Row",
+   "nameAr": "تجديف على الجهاز",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/machine-row.png",
+   "frames": [
+    "assets/exercises/guide/machine-row.png",
+    "assets/exercises/guide/machine-row-2.png",
+    "assets/exercises/guide/machine-row-3.png"
+   ]
+  },
+  {
+   "id": 30,
+   "slug": "lat-pulldown",
+   "name": "Lat Pulldown",
+   "nameAr": "سحب عالي",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lat-pulldown.png",
+   "frames": [
+    "assets/exercises/guide/lat-pulldown.png",
+    "assets/exercises/guide/lat-pulldown-2.png",
+    "assets/exercises/guide/lat-pulldown-3.png"
+   ]
+  },
+  {
+   "id": 31,
+   "slug": "close-grip-lat-pulldown",
+   "name": "Close-Grip Lat Pulldown",
+   "nameAr": "سحب عالي قبضة ضيقة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/close-grip-lat-pulldown.png",
+   "frames": [
+    "assets/exercises/guide/close-grip-lat-pulldown.png",
+    "assets/exercises/guide/close-grip-lat-pulldown-2.png",
+    "assets/exercises/guide/close-grip-lat-pulldown-3.png"
+   ]
+  },
+  {
+   "id": 32,
+   "slug": "straight-arm-pulldown",
+   "name": "Straight-Arm Pulldown",
+   "nameAr": "سحب بدراع مستقيمة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/straight-arm-pulldown.png",
+   "frames": [
+    "assets/exercises/guide/straight-arm-pulldown.png",
+    "assets/exercises/guide/straight-arm-pulldown-2.png",
+    "assets/exercises/guide/straight-arm-pulldown-3.png"
+   ]
+  },
+  {
+   "id": 33,
+   "slug": "pull-up",
+   "name": "Pull-up",
+   "nameAr": "عقلة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pull-up.png",
+   "frames": [
+    "assets/exercises/guide/pull-up.png",
+    "assets/exercises/guide/pull-up-2.png",
+    "assets/exercises/guide/pull-up-3.png"
+   ]
+  },
+  {
+   "id": 34,
+   "slug": "assisted-pull-up",
+   "name": "Assisted Pull-up",
+   "nameAr": "عقلة بمساعدة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "assisted_bodyweight",
+   "isStretch": false,
+   "image": "assets/exercises/guide/assisted-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/assisted-pull-up.png",
+    "assets/exercises/guide/assisted-pull-up-2.png",
+    "assets/exercises/guide/assisted-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 35,
+   "slug": "weighted-pull-up",
+   "name": "Weighted Pull-up",
+   "nameAr": "عقلة بوزن",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/weighted-pull-up.png",
+    "assets/exercises/guide/weighted-pull-up-2.png",
+    "assets/exercises/guide/weighted-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 36,
+   "slug": "chin-up",
+   "name": "Chin-up",
+   "nameAr": "عقلة قبضة ضيقة",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Lats"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/chin-up.png",
+   "frames": [
+    "assets/exercises/guide/chin-up.png",
+    "assets/exercises/guide/chin-up-2.png",
+    "assets/exercises/guide/chin-up-3.png"
+   ]
+  },
+  {
+   "id": 37,
+   "slug": "shrug",
+   "name": "Barbell Shrug",
+   "nameAr": "رفع أكتاف بالبار",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/shrug.png",
+   "frames": [
+    "assets/exercises/guide/shrug.png",
+    "assets/exercises/guide/shrug-2.png",
+    "assets/exercises/guide/shrug-3.png"
+   ]
+  },
+  {
+   "id": 38,
+   "slug": "squat",
+   "name": "Squat",
+   "nameAr": "سكوات",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/squat.png",
+   "frames": [
+    "assets/exercises/guide/squat.png",
+    "assets/exercises/guide/squat-2.png",
+    "assets/exercises/guide/squat-3.png"
+   ]
+  },
+  {
+   "id": 39,
+   "slug": "front-squat",
+   "name": "Front Squat",
+   "nameAr": "سكوات أمامي",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Core",
+    "Glutes"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/front-squat.png",
+   "frames": [
+    "assets/exercises/guide/front-squat.png",
+    "assets/exercises/guide/front-squat-2.png",
+    "assets/exercises/guide/front-squat-3.png"
+   ]
+  },
+  {
+   "id": 40,
+   "slug": "hack-squat",
+   "name": "Hack Squat",
+   "nameAr": "هاك سكوات",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hack-squat.png",
+   "frames": [
+    "assets/exercises/guide/hack-squat.png",
+    "assets/exercises/guide/hack-squat-2.png",
+    "assets/exercises/guide/hack-squat-3.png"
+   ]
+  },
+  {
+   "id": 41,
+   "slug": "leg-press",
+   "name": "Leg Press",
+   "nameAr": "ليج برس",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/leg-press.png",
+   "frames": [
+    "assets/exercises/guide/leg-press.png",
+    "assets/exercises/guide/leg-press-2.png",
+    "assets/exercises/guide/leg-press-3.png"
+   ]
+  },
+  {
+   "id": 42,
+   "slug": "bulgarian-split-squat",
+   "name": "Bulgarian Split Squat",
+   "nameAr": "سبليت سكوات بلغاري",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bulgarian-split-squat.png",
+   "frames": [
+    "assets/exercises/guide/bulgarian-split-squat.png",
+    "assets/exercises/guide/bulgarian-split-squat-2.png",
+    "assets/exercises/guide/bulgarian-split-squat-3.png"
+   ]
+  },
+  {
+   "id": 43,
+   "slug": "walking-lunge",
+   "name": "Walking Lunge",
+   "nameAr": "لانج ماشي",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/walking-lunge.png",
+   "frames": [
+    "assets/exercises/guide/walking-lunge.png",
+    "assets/exercises/guide/walking-lunge-2.png",
+    "assets/exercises/guide/walking-lunge-3.png"
+   ]
+  },
+  {
+   "id": 44,
+   "slug": "step-up",
+   "name": "Step-Up",
+   "nameAr": "طلوع على الصندوق",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/step-up.png",
+   "frames": [
+    "assets/exercises/guide/step-up.png",
+    "assets/exercises/guide/step-up-2.png",
+    "assets/exercises/guide/step-up-3.png"
+   ]
+  },
+  {
+   "id": 45,
+   "slug": "leg-extension",
+   "name": "Leg Extension",
+   "nameAr": "تمديد الرجل على الجهاز",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/leg-extension.png",
+   "frames": [
+    "assets/exercises/guide/leg-extension.png",
+    "assets/exercises/guide/leg-extension-2.png",
+    "assets/exercises/guide/leg-extension-3.png"
+   ]
+  },
+  {
+   "id": 46,
+   "slug": "leg-curl",
+   "name": "Leg Curl",
+   "nameAr": "ثني الرجل",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Calves"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/leg-curl.png",
+   "frames": [
+    "assets/exercises/guide/leg-curl.png",
+    "assets/exercises/guide/leg-curl-2.png",
+    "assets/exercises/guide/leg-curl-3.png"
+   ]
+  },
+  {
+   "id": 47,
+   "slug": "seated-leg-curl",
+   "name": "Seated Leg Curl",
+   "nameAr": "ثني الرجل وانت قاعد",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Calves"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seated-leg-curl.png",
+   "frames": [
+    "assets/exercises/guide/seated-leg-curl.png",
+    "assets/exercises/guide/seated-leg-curl-2.png",
+    "assets/exercises/guide/seated-leg-curl-3.png"
+   ]
+  },
+  {
+   "id": 48,
+   "slug": "hip-thrust",
+   "name": "Hip Thrust",
+   "nameAr": "هيب ثرست",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hip-thrust.png",
+   "frames": [
+    "assets/exercises/guide/hip-thrust.png",
+    "assets/exercises/guide/hip-thrust-2.png",
+    "assets/exercises/guide/hip-thrust-3.png"
+   ]
+  },
+  {
+   "id": 49,
+   "slug": "glute-bridge",
+   "name": "Glute Bridge",
+   "nameAr": "جسر الجلوت",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/glute-bridge.png",
+   "frames": [
+    "assets/exercises/guide/glute-bridge.png",
+    "assets/exercises/guide/glute-bridge-2.png",
+    "assets/exercises/guide/glute-bridge-3.png"
+   ]
+  },
+  {
+   "id": 50,
+   "slug": "good-morning",
+   "name": "Good Morning",
+   "nameAr": "تقويس الظهر بالبار",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/good-morning.png",
+   "frames": [
+    "assets/exercises/guide/good-morning.png",
+    "assets/exercises/guide/good-morning-2.png",
+    "assets/exercises/guide/good-morning-3.png"
+   ]
+  },
+  {
+   "id": 51,
+   "slug": "standing-calf-raise",
+   "name": "Standing Calf Raise",
+   "nameAr": "رفع السمانة واقف",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/standing-calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/standing-calf-raise.png",
+    "assets/exercises/guide/standing-calf-raise-2.png",
+    "assets/exercises/guide/standing-calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 52,
+   "slug": "seated-calf-raise",
+   "name": "Seated Calf Raise",
+   "nameAr": "رفع السمانة وانت قاعد",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seated-calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/seated-calf-raise.png",
+    "assets/exercises/guide/seated-calf-raise-2.png",
+    "assets/exercises/guide/seated-calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 53,
+   "slug": "bicep-curl",
+   "name": "Bicep Curl",
+   "nameAr": "بايسبس",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bicep-curl.png",
+   "frames": [
+    "assets/exercises/guide/bicep-curl.png",
+    "assets/exercises/guide/bicep-curl-2.png",
+    "assets/exercises/guide/bicep-curl-3.png"
+   ]
+  },
+  {
+   "id": 54,
+   "slug": "hammer-curl",
+   "name": "Hammer Curl",
+   "nameAr": "بايسبس مطرقة",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hammer-curl.png",
+   "frames": [
+    "assets/exercises/guide/hammer-curl.png",
+    "assets/exercises/guide/hammer-curl-2.png",
+    "assets/exercises/guide/hammer-curl-3.png"
+   ]
+  },
+  {
+   "id": 55,
+   "slug": "preacher-curl",
+   "name": "Preacher Curl",
+   "nameAr": "بايسبس بريتشر",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/preacher-curl.png",
+   "frames": [
+    "assets/exercises/guide/preacher-curl.png",
+    "assets/exercises/guide/preacher-curl-2.png",
+    "assets/exercises/guide/preacher-curl-3.png"
+   ]
+  },
+  {
+   "id": 56,
+   "slug": "cable-curl",
+   "name": "Cable Curl",
+   "nameAr": "بايسبس كابل",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-curl.png",
+   "frames": [
+    "assets/exercises/guide/cable-curl.png",
+    "assets/exercises/guide/cable-curl-2.png",
+    "assets/exercises/guide/cable-curl-3.png"
+   ]
+  },
+  {
+   "id": 57,
+   "slug": "reverse-curl",
+   "name": "Reverse Curl",
+   "nameAr": "بايسبس قبضة عكسية",
+   "group": "forearms",
+   "muscle": "Forearms",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-curl.png",
+   "frames": [
+    "assets/exercises/guide/reverse-curl.png",
+    "assets/exercises/guide/reverse-curl-2.png",
+    "assets/exercises/guide/reverse-curl-3.png"
+   ]
+  },
+  {
+   "id": 58,
+   "slug": "wrist-curl",
+   "name": "Wrist Curl",
+   "nameAr": "رسغ",
+   "group": "forearms",
+   "muscle": "Forearms",
+   "secondary": [],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wrist-curl.png",
+   "frames": [
+    "assets/exercises/guide/wrist-curl.png",
+    "assets/exercises/guide/wrist-curl-2.png",
+    "assets/exercises/guide/wrist-curl-3.png"
+   ]
+  },
+  {
+   "id": 59,
+   "slug": "tricep-pushdown",
+   "name": "Tricep Pushdown",
+   "nameAr": "ترايسبس بوش داون",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/tricep-pushdown.png",
+   "frames": [
+    "assets/exercises/guide/tricep-pushdown.png",
+    "assets/exercises/guide/tricep-pushdown-2.png",
+    "assets/exercises/guide/tricep-pushdown-3.png"
+   ]
+  },
+  {
+   "id": 60,
+   "slug": "overhead-tricep-extension",
+   "name": "Overhead Tricep Extension",
+   "nameAr": "ترايسبس فوق الراس",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/overhead-tricep-extension.png",
+   "frames": [
+    "assets/exercises/guide/overhead-tricep-extension.png",
+    "assets/exercises/guide/overhead-tricep-extension-2.png",
+    "assets/exercises/guide/overhead-tricep-extension-3.png"
+   ]
+  },
+  {
+   "id": 61,
+   "slug": "skull-crusher",
+   "name": "Skull Crusher",
+   "nameAr": "ترايسبس خلف الراس",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/skull-crusher.png",
+   "frames": [
+    "assets/exercises/guide/skull-crusher.png",
+    "assets/exercises/guide/skull-crusher-2.png",
+    "assets/exercises/guide/skull-crusher-3.png"
+   ]
+  },
+  {
+   "id": 62,
+   "slug": "close-grip-bench-press",
+   "name": "Close-Grip Bench Press",
+   "nameAr": "بنش برس قبضة ضيقة",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/close-grip-bench-press.png",
+   "frames": [
+    "assets/exercises/guide/close-grip-bench-press.png",
+    "assets/exercises/guide/close-grip-bench-press-2.png",
+    "assets/exercises/guide/close-grip-bench-press-3.png"
+   ]
+  },
+  {
+   "id": 63,
+   "slug": "dip",
+   "name": "Dip",
+   "nameAr": "غطس",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dip.png",
+   "frames": [
+    "assets/exercises/guide/dip.png",
+    "assets/exercises/guide/dip-2.png",
+    "assets/exercises/guide/dip-3.png"
+   ]
+  },
+  {
+   "id": 64,
+   "slug": "assisted-dip",
+   "name": "Assisted Dip",
+   "nameAr": "غطس بمساعدة",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "assisted_bodyweight",
+   "isStretch": false,
+   "image": "assets/exercises/guide/assisted-dip.png",
+   "frames": [
+    "assets/exercises/guide/assisted-dip.png",
+    "assets/exercises/guide/assisted-dip-2.png",
+    "assets/exercises/guide/assisted-dip-3.png"
+   ]
+  },
+  {
+   "id": 65,
+   "slug": "plank",
+   "name": "Plank",
+   "nameAr": "بلانك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/plank.png",
+   "frames": [
+    "assets/exercises/guide/plank.png",
+    "assets/exercises/guide/plank-2.png",
+    "assets/exercises/guide/plank-3.png"
+   ]
+  },
+  {
+   "id": 66,
+   "slug": "side-plank",
+   "name": "Side Plank",
+   "nameAr": "بلانك جانبي",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/side-plank.png",
+   "frames": [
+    "assets/exercises/guide/side-plank.png",
+    "assets/exercises/guide/side-plank-2.png",
+    "assets/exercises/guide/side-plank-3.png"
+   ]
+  },
+  {
+   "id": 67,
+   "slug": "hanging-leg-raise",
+   "name": "Hanging Leg Raise",
+   "nameAr": "رفع الرجل على العقلة",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Grip"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hanging-leg-raise.png",
+   "frames": [
+    "assets/exercises/guide/hanging-leg-raise.png",
+    "assets/exercises/guide/hanging-leg-raise-2.png",
+    "assets/exercises/guide/hanging-leg-raise-3.png"
+   ]
+  },
+  {
+   "id": 68,
+   "slug": "cable-crunch",
+   "name": "Cable Crunch",
+   "nameAr": "كرانش بالكابل",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-crunch.png",
+   "frames": [
+    "assets/exercises/guide/cable-crunch.png",
+    "assets/exercises/guide/cable-crunch-2.png",
+    "assets/exercises/guide/cable-crunch-3.png"
+   ]
+  },
+  {
+   "id": 69,
+   "slug": "ab-wheel",
+   "name": "Ab Wheel Rollout",
+   "nameAr": "عجلة البطن",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/ab-wheel.png",
+   "frames": [
+    "assets/exercises/guide/ab-wheel.png",
+    "assets/exercises/guide/ab-wheel-2.png",
+    "assets/exercises/guide/ab-wheel-3.png"
+   ]
+  },
+  {
+   "id": 70,
+   "slug": "running",
+   "name": "Running",
+   "nameAr": "جري",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/running.png",
+   "frames": [
+    "assets/exercises/guide/running.png",
+    "assets/exercises/guide/running-2.png",
+    "assets/exercises/guide/running-3.png"
+   ]
+  },
+  {
+   "id": 71,
+   "slug": "walking",
+   "name": "Walking",
+   "nameAr": "مشي",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/walking.png",
+   "frames": [
+    "assets/exercises/guide/walking.png",
+    "assets/exercises/guide/walking-2.png",
+    "assets/exercises/guide/walking-3.png"
+   ]
+  },
+  {
+   "id": 72,
+   "slug": "cycling",
+   "name": "Cycling",
+   "nameAr": "عجلة",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cycling.png",
+   "frames": [
+    "assets/exercises/guide/cycling.png",
+    "assets/exercises/guide/cycling-2.png",
+    "assets/exercises/guide/cycling-3.png"
+   ]
+  },
+  {
+   "id": 73,
+   "slug": "rowing",
+   "name": "Rowing",
+   "nameAr": "تجديف",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Legs",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/rowing.png",
+   "frames": [
+    "assets/exercises/guide/rowing.png",
+    "assets/exercises/guide/rowing-2.png",
+    "assets/exercises/guide/rowing-3.png"
+   ]
+  },
+  {
+   "id": 74,
+   "slug": "stair-climber",
+   "name": "Stair Climber",
+   "nameAr": "جهاز السلالم",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/stair-climber.png",
+   "frames": [
+    "assets/exercises/guide/stair-climber.png",
+    "assets/exercises/guide/stair-climber-2.png",
+    "assets/exercises/guide/stair-climber-3.png"
+   ]
+  },
+  {
+   "id": 75,
+   "slug": "dumbbell-fly",
+   "name": "Dumbbell Fly",
+   "nameAr": "رفرفة دمبل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-fly.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-fly.png",
+    "assets/exercises/guide/dumbbell-fly-2.png",
+    "assets/exercises/guide/dumbbell-fly-3.png"
+   ]
+  },
+  {
+   "id": 76,
+   "slug": "incline-cable-fly",
+   "name": "Incline Cable Fly",
+   "nameAr": "رفرفة كابل مايل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/incline-cable-fly.png",
+   "frames": [
+    "assets/exercises/guide/incline-cable-fly.png",
+    "assets/exercises/guide/incline-cable-fly-2.png",
+    "assets/exercises/guide/incline-cable-fly-3.png"
+   ]
+  },
+  {
+   "id": 77,
+   "slug": "decline-dumbbell-press",
+   "name": "Decline Dumbbell Press",
+   "nameAr": "بنش نازل بالدمبل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/decline-dumbbell-press.png",
+   "frames": [
+    "assets/exercises/guide/decline-dumbbell-press.png",
+    "assets/exercises/guide/decline-dumbbell-press-2.png",
+    "assets/exercises/guide/decline-dumbbell-press-3.png"
+   ]
+  },
+  {
+   "id": 78,
+   "slug": "smith-machine-bench-press",
+   "name": "Smith Machine Bench Press",
+   "nameAr": "بنش برس على السميث",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-bench-press.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-bench-press.png",
+    "assets/exercises/guide/smith-machine-bench-press-2.png",
+    "assets/exercises/guide/smith-machine-bench-press-3.png"
+   ]
+  },
+  {
+   "id": 79,
+   "slug": "landmine-press",
+   "name": "Landmine Press",
+   "nameAr": "لاندماین برس",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Chest",
+    "Triceps"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/landmine-press.png",
+   "frames": [
+    "assets/exercises/guide/landmine-press.png",
+    "assets/exercises/guide/landmine-press-2.png",
+    "assets/exercises/guide/landmine-press-3.png"
+   ]
+  },
+  {
+   "id": 80,
+   "slug": "chest-dip",
+   "name": "Chest Dip",
+   "nameAr": "غطس للصدر",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/chest-dip.png",
+   "frames": [
+    "assets/exercises/guide/chest-dip.png",
+    "assets/exercises/guide/chest-dip-2.png",
+    "assets/exercises/guide/chest-dip-3.png"
+   ]
+  },
+  {
+   "id": 81,
+   "slug": "weighted-dip",
+   "name": "Weighted Dip",
+   "nameAr": "غطس بوزن",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-dip.png",
+   "frames": [
+    "assets/exercises/guide/weighted-dip.png",
+    "assets/exercises/guide/weighted-dip-2.png",
+    "assets/exercises/guide/weighted-dip-3.png"
+   ]
+  },
+  {
+   "id": 82,
+   "slug": "machine-shoulder-press",
+   "name": "Machine Shoulder Press",
+   "nameAr": "ضغط كتف على الجهاز",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/machine-shoulder-press.png",
+   "frames": [
+    "assets/exercises/guide/machine-shoulder-press.png",
+    "assets/exercises/guide/machine-shoulder-press-2.png",
+    "assets/exercises/guide/machine-shoulder-press-3.png"
+   ]
+  },
+  {
+   "id": 83,
+   "slug": "standing-dumbbell-press",
+   "name": "Standing Dumbbell Press",
+   "nameAr": "ضغط كتف دمبل واقف",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/standing-dumbbell-press.png",
+   "frames": [
+    "assets/exercises/guide/standing-dumbbell-press.png",
+    "assets/exercises/guide/standing-dumbbell-press-2.png",
+    "assets/exercises/guide/standing-dumbbell-press-3.png"
+   ]
+  },
+  {
+   "id": 84,
+   "slug": "push-press",
+   "name": "Push Press",
+   "nameAr": "بوش برس",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Quads"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/push-press.png",
+   "frames": [
+    "assets/exercises/guide/push-press.png",
+    "assets/exercises/guide/push-press-2.png",
+    "assets/exercises/guide/push-press-3.png"
+   ]
+  },
+  {
+   "id": 85,
+   "slug": "machine-lateral-raise",
+   "name": "Machine Lateral Raise",
+   "nameAr": "رفع جانبي على الجهاز",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/machine-lateral-raise.png",
+   "frames": [
+    "assets/exercises/guide/machine-lateral-raise.png",
+    "assets/exercises/guide/machine-lateral-raise-2.png",
+    "assets/exercises/guide/machine-lateral-raise-3.png"
+   ]
+  },
+  {
+   "id": 86,
+   "slug": "cable-front-raise",
+   "name": "Cable Front Raise",
+   "nameAr": "رفع أمامي بالكابل",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Chest"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-front-raise.png",
+   "frames": [
+    "assets/exercises/guide/cable-front-raise.png",
+    "assets/exercises/guide/cable-front-raise-2.png",
+    "assets/exercises/guide/cable-front-raise-3.png"
+   ]
+  },
+  {
+   "id": 87,
+   "slug": "plate-front-raise",
+   "name": "Plate Front Raise",
+   "nameAr": "رفع أمامي بقرص",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Chest"
+   ],
+   "equipment": [
+    "Plate"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/plate-front-raise.png",
+   "frames": [
+    "assets/exercises/guide/plate-front-raise.png",
+    "assets/exercises/guide/plate-front-raise-2.png",
+    "assets/exercises/guide/plate-front-raise-3.png"
+   ]
+  },
+  {
+   "id": 88,
+   "slug": "bent-over-rear-delt-raise",
+   "name": "Bent-Over Rear Delt Raise",
+   "nameAr": "رفع دلتا خلفية منحني",
+   "group": "shoulders",
+   "muscle": "Rear Delts",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bent-over-rear-delt-raise.png",
+   "frames": [
+    "assets/exercises/guide/bent-over-rear-delt-raise.png",
+    "assets/exercises/guide/bent-over-rear-delt-raise-2.png",
+    "assets/exercises/guide/bent-over-rear-delt-raise-3.png"
+   ]
+  },
+  {
+   "id": 89,
+   "slug": "cable-rear-delt-fly",
+   "name": "Cable Rear Delt Fly",
+   "nameAr": "رفرفة دلتا خلفية بالكابل",
+   "group": "shoulders",
+   "muscle": "Rear Delts",
+   "secondary": [
+    "Upper Back"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-rear-delt-fly.png",
+   "frames": [
+    "assets/exercises/guide/cable-rear-delt-fly.png",
+    "assets/exercises/guide/cable-rear-delt-fly-2.png",
+    "assets/exercises/guide/cable-rear-delt-fly-3.png"
+   ]
+  },
+  {
+   "id": 90,
+   "slug": "pendlay-row",
+   "name": "Pendlay Row",
+   "nameAr": "تجديف بندلاي",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pendlay-row.png",
+   "frames": [
+    "assets/exercises/guide/pendlay-row.png",
+    "assets/exercises/guide/pendlay-row-2.png",
+    "assets/exercises/guide/pendlay-row-3.png"
+   ]
+  },
+  {
+   "id": 91,
+   "slug": "inverted-row",
+   "name": "Inverted Row",
+   "nameAr": "تجديف مقلوب",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/inverted-row.png",
+   "frames": [
+    "assets/exercises/guide/inverted-row.png",
+    "assets/exercises/guide/inverted-row-2.png",
+    "assets/exercises/guide/inverted-row-3.png"
+   ]
+  },
+  {
+   "id": 92,
+   "slug": "meadows-row",
+   "name": "Meadows Row",
+   "nameAr": "ميدوز رو",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/meadows-row.png",
+   "frames": [
+    "assets/exercises/guide/meadows-row.png",
+    "assets/exercises/guide/meadows-row-2.png",
+    "assets/exercises/guide/meadows-row-3.png"
+   ]
+  },
+  {
+   "id": 93,
+   "slug": "single-arm-cable-row",
+   "name": "Single-Arm Cable Row",
+   "nameAr": "تجديف كابل بدراع واحدة",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Rear Delts"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-arm-cable-row.png",
+   "frames": [
+    "assets/exercises/guide/single-arm-cable-row.png",
+    "assets/exercises/guide/single-arm-cable-row-2.png",
+    "assets/exercises/guide/single-arm-cable-row-3.png"
+   ]
+  },
+  {
+   "id": 94,
+   "slug": "wide-grip-lat-pulldown",
+   "name": "Wide-Grip Lat Pulldown",
+   "nameAr": "سحب عالي قبضة واسعة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wide-grip-lat-pulldown.png",
+   "frames": [
+    "assets/exercises/guide/wide-grip-lat-pulldown.png",
+    "assets/exercises/guide/wide-grip-lat-pulldown-2.png",
+    "assets/exercises/guide/wide-grip-lat-pulldown-3.png"
+   ]
+  },
+  {
+   "id": 95,
+   "slug": "neutral-grip-pull-up",
+   "name": "Neutral-Grip Pull-up",
+   "nameAr": "عقلة قبضة محايدة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/neutral-grip-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/neutral-grip-pull-up.png",
+    "assets/exercises/guide/neutral-grip-pull-up-2.png",
+    "assets/exercises/guide/neutral-grip-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 96,
+   "slug": "assisted-chin-up",
+   "name": "Assisted Chin-up",
+   "nameAr": "عقلة قبضة ضيقة بمساعدة",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Lats"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "assisted_bodyweight",
+   "isStretch": false,
+   "image": "assets/exercises/guide/assisted-chin-up.png",
+   "frames": [
+    "assets/exercises/guide/assisted-chin-up.png",
+    "assets/exercises/guide/assisted-chin-up-2.png",
+    "assets/exercises/guide/assisted-chin-up-3.png"
+   ]
+  },
+  {
+   "id": 97,
+   "slug": "weighted-chin-up",
+   "name": "Weighted Chin-up",
+   "nameAr": "عقلة قبضة ضيقة بوزن",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Lats"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-chin-up.png",
+   "frames": [
+    "assets/exercises/guide/weighted-chin-up.png",
+    "assets/exercises/guide/weighted-chin-up-2.png",
+    "assets/exercises/guide/weighted-chin-up-3.png"
+   ]
+  },
+  {
+   "id": 98,
+   "slug": "rack-pull",
+   "name": "Rack Pull",
+   "nameAr": "سحب من الراك",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/rack-pull.png",
+   "frames": [
+    "assets/exercises/guide/rack-pull.png",
+    "assets/exercises/guide/rack-pull-2.png",
+    "assets/exercises/guide/rack-pull-3.png"
+   ]
+  },
+  {
+   "id": 99,
+   "slug": "back-extension",
+   "name": "Back Extension",
+   "nameAr": "تقويس الظهر",
+   "group": "back",
+   "muscle": "Lower Back",
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/back-extension.png",
+   "frames": [
+    "assets/exercises/guide/back-extension.png",
+    "assets/exercises/guide/back-extension-2.png",
+    "assets/exercises/guide/back-extension-3.png"
+   ]
+  },
+  {
+   "id": 100,
+   "slug": "dumbbell-shrug",
+   "name": "Dumbbell Shrug",
+   "nameAr": "رفع أكتاف بالدمبل",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-shrug.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-shrug.png",
+    "assets/exercises/guide/dumbbell-shrug-2.png",
+    "assets/exercises/guide/dumbbell-shrug-3.png"
+   ]
+  },
+  {
+   "id": 101,
+   "slug": "goblet-squat",
+   "name": "Goblet Squat",
+   "nameAr": "سكوات جوبلت",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/goblet-squat.png",
+   "frames": [
+    "assets/exercises/guide/goblet-squat.png",
+    "assets/exercises/guide/goblet-squat-2.png",
+    "assets/exercises/guide/goblet-squat-3.png"
+   ]
+  },
+  {
+   "id": 102,
+   "slug": "smith-machine-squat",
+   "name": "Smith Machine Squat",
+   "nameAr": "سكوات على السميث",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-squat.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-squat.png",
+    "assets/exercises/guide/smith-machine-squat-2.png",
+    "assets/exercises/guide/smith-machine-squat-3.png"
+   ]
+  },
+  {
+   "id": 103,
+   "slug": "belt-squat",
+   "name": "Belt Squat",
+   "nameAr": "سكوات بالحزام",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/belt-squat.png",
+   "frames": [
+    "assets/exercises/guide/belt-squat.png",
+    "assets/exercises/guide/belt-squat-2.png",
+    "assets/exercises/guide/belt-squat-3.png"
+   ]
+  },
+  {
+   "id": 104,
+   "slug": "sumo-deadlift",
+   "name": "Sumo Deadlift",
+   "nameAr": "رفعة ميتة سومو",
+   "group": "back",
+   "muscle": "Posterior Chain",
+   "secondary": [
+    "Glutes",
+    "Quads"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/sumo-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/sumo-deadlift.png",
+    "assets/exercises/guide/sumo-deadlift-2.png",
+    "assets/exercises/guide/sumo-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 105,
+   "slug": "trap-bar-deadlift",
+   "name": "Trap Bar Deadlift",
+   "nameAr": "رفعة ميتة ببار التراب",
+   "group": "back",
+   "muscle": "Posterior Chain",
+   "secondary": [
+    "Quads",
+    "Grip"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/trap-bar-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/trap-bar-deadlift.png",
+    "assets/exercises/guide/trap-bar-deadlift-2.png",
+    "assets/exercises/guide/trap-bar-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 106,
+   "slug": "lying-leg-curl",
+   "name": "Lying Leg Curl",
+   "nameAr": "ثني الرجل وانت نايم",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Calves"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lying-leg-curl.png",
+   "frames": [
+    "assets/exercises/guide/lying-leg-curl.png",
+    "assets/exercises/guide/lying-leg-curl-2.png",
+    "assets/exercises/guide/lying-leg-curl-3.png"
+   ]
+  },
+  {
+   "id": 107,
+   "slug": "nordic-hamstring-curl",
+   "name": "Nordic Hamstring Curl",
+   "nameAr": "نورديك للفخذ الخلفي",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Calves"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/nordic-hamstring-curl.png",
+   "frames": [
+    "assets/exercises/guide/nordic-hamstring-curl.png",
+    "assets/exercises/guide/nordic-hamstring-curl-2.png",
+    "assets/exercises/guide/nordic-hamstring-curl-3.png"
+   ]
+  },
+  {
+   "id": 108,
+   "slug": "single-leg-romanian-deadlift",
+   "name": "Single-Leg Romanian Deadlift",
+   "nameAr": "رفعة رومانية على رجل واحدة",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-leg-romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/single-leg-romanian-deadlift.png",
+    "assets/exercises/guide/single-leg-romanian-deadlift-2.png",
+    "assets/exercises/guide/single-leg-romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 109,
+   "slug": "reverse-lunge",
+   "name": "Reverse Lunge",
+   "nameAr": "لانج عكسي",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-lunge.png",
+   "frames": [
+    "assets/exercises/guide/reverse-lunge.png",
+    "assets/exercises/guide/reverse-lunge-2.png",
+    "assets/exercises/guide/reverse-lunge-3.png"
+   ]
+  },
+  {
+   "id": 110,
+   "slug": "split-squat",
+   "name": "Split Squat",
+   "nameAr": "سبليت سكوات",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/split-squat.png",
+   "frames": [
+    "assets/exercises/guide/split-squat.png",
+    "assets/exercises/guide/split-squat-2.png",
+    "assets/exercises/guide/split-squat-3.png"
+   ]
+  },
+  {
+   "id": 111,
+   "slug": "cable-kickback",
+   "name": "Cable Kickback",
+   "nameAr": "كيك باك بالكابل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-kickback.png",
+   "frames": [
+    "assets/exercises/guide/cable-kickback.png",
+    "assets/exercises/guide/cable-kickback-2.png",
+    "assets/exercises/guide/cable-kickback-3.png"
+   ]
+  },
+  {
+   "id": 112,
+   "slug": "hip-abduction-machine",
+   "name": "Hip Abduction Machine",
+   "nameAr": "فتح الحوض على الجهاز",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hip-abduction-machine.png",
+   "frames": [
+    "assets/exercises/guide/hip-abduction-machine.png",
+    "assets/exercises/guide/hip-abduction-machine-2.png",
+    "assets/exercises/guide/hip-abduction-machine-3.png"
+   ]
+  },
+  {
+   "id": 113,
+   "slug": "single-leg-glute-bridge",
+   "name": "Single-Leg Glute Bridge",
+   "nameAr": "جسر الجلوت على رجل واحدة",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-leg-glute-bridge.png",
+   "frames": [
+    "assets/exercises/guide/single-leg-glute-bridge.png",
+    "assets/exercises/guide/single-leg-glute-bridge-2.png",
+    "assets/exercises/guide/single-leg-glute-bridge-3.png"
+   ]
+  },
+  {
+   "id": 114,
+   "slug": "barbell-glute-bridge",
+   "name": "Barbell Glute Bridge",
+   "nameAr": "جسر الجلوت بالبار",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/barbell-glute-bridge.png",
+   "frames": [
+    "assets/exercises/guide/barbell-glute-bridge.png",
+    "assets/exercises/guide/barbell-glute-bridge-2.png",
+    "assets/exercises/guide/barbell-glute-bridge-3.png"
+   ]
+  },
+  {
+   "id": 115,
+   "slug": "dumbbell-glute-bridge",
+   "name": "Dumbbell Glute Bridge",
+   "nameAr": "جسر الجلوت بالدمبل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-glute-bridge.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-glute-bridge.png",
+    "assets/exercises/guide/dumbbell-glute-bridge-2.png",
+    "assets/exercises/guide/dumbbell-glute-bridge-3.png"
+   ]
+  },
+  {
+   "id": 116,
+   "slug": "dumbbell-hip-thrust",
+   "name": "Dumbbell Hip Thrust",
+   "nameAr": "هيب ثرست بالدمبل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-hip-thrust.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-hip-thrust.png",
+    "assets/exercises/guide/dumbbell-hip-thrust-2.png",
+    "assets/exercises/guide/dumbbell-hip-thrust-3.png"
+   ]
+  },
+  {
+   "id": 117,
+   "slug": "smith-machine-hip-thrust",
+   "name": "Smith Machine Hip Thrust",
+   "nameAr": "هيب ثرست على السميث",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-hip-thrust.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-hip-thrust.png",
+    "assets/exercises/guide/smith-machine-hip-thrust-2.png",
+    "assets/exercises/guide/smith-machine-hip-thrust-3.png"
+   ]
+  },
+  {
+   "id": 118,
+   "slug": "smith-machine-romanian-deadlift",
+   "name": "Smith Machine Romanian Deadlift",
+   "nameAr": "رفعة رومانية على السميث",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-romanian-deadlift.png",
+    "assets/exercises/guide/smith-machine-romanian-deadlift-2.png",
+    "assets/exercises/guide/smith-machine-romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 119,
+   "slug": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "nameAr": "رفعة رومانية بالدمبل",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-romanian-deadlift.png",
+    "assets/exercises/guide/dumbbell-romanian-deadlift-2.png",
+    "assets/exercises/guide/dumbbell-romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 120,
+   "slug": "kettlebell-romanian-deadlift",
+   "name": "Kettlebell Romanian Deadlift",
+   "nameAr": "رفعة رومانية بالكيتل بيل",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Kettlebell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/kettlebell-romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/kettlebell-romanian-deadlift.png",
+    "assets/exercises/guide/kettlebell-romanian-deadlift-2.png",
+    "assets/exercises/guide/kettlebell-romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 121,
+   "slug": "cable-pull-through",
+   "name": "Cable Pull-Through",
+   "nameAr": "سحب من بين الرجلين بالكابل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-pull-through.png",
+   "frames": [
+    "assets/exercises/guide/cable-pull-through.png",
+    "assets/exercises/guide/cable-pull-through-2.png",
+    "assets/exercises/guide/cable-pull-through-3.png"
+   ]
+  },
+  {
+   "id": 122,
+   "slug": "machine-glute-kickback",
+   "name": "Machine Glute Kickback",
+   "nameAr": "كيك باك جلوت على الجهاز",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/machine-glute-kickback.png",
+   "frames": [
+    "assets/exercises/guide/machine-glute-kickback.png",
+    "assets/exercises/guide/machine-glute-kickback-2.png",
+    "assets/exercises/guide/machine-glute-kickback-3.png"
+   ]
+  },
+  {
+   "id": 123,
+   "slug": "cable-standing-hip-abduction",
+   "name": "Cable Standing Hip Abduction",
+   "nameAr": "فتح الحوض واقف بالكابل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-standing-hip-abduction.png",
+   "frames": [
+    "assets/exercises/guide/cable-standing-hip-abduction.png",
+    "assets/exercises/guide/cable-standing-hip-abduction-2.png",
+    "assets/exercises/guide/cable-standing-hip-abduction-3.png"
+   ]
+  },
+  {
+   "id": 124,
+   "slug": "cable-standing-hip-adduction",
+   "name": "Cable Standing Hip Adduction",
+   "nameAr": "ضم الحوض واقف بالكابل",
+   "group": "legs",
+   "muscle": "Adductors",
+   "secondary": [
+    "Core",
+    "Glutes"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-standing-hip-adduction.png",
+   "frames": [
+    "assets/exercises/guide/cable-standing-hip-adduction.png",
+    "assets/exercises/guide/cable-standing-hip-adduction-2.png",
+    "assets/exercises/guide/cable-standing-hip-adduction-3.png"
+   ]
+  },
+  {
+   "id": 125,
+   "slug": "hip-adduction-machine",
+   "name": "Hip Adduction Machine",
+   "nameAr": "ضم الحوض على الجهاز",
+   "group": "legs",
+   "muscle": "Adductors",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hip-adduction-machine.png",
+   "frames": [
+    "assets/exercises/guide/hip-adduction-machine.png",
+    "assets/exercises/guide/hip-adduction-machine-2.png",
+    "assets/exercises/guide/hip-adduction-machine-3.png"
+   ]
+  },
+  {
+   "id": 126,
+   "slug": "smith-machine-bulgarian-split-squat",
+   "name": "Smith Machine Bulgarian Split Squat",
+   "nameAr": "سبليت سكوات بلغاري على السميث",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-bulgarian-split-squat.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-bulgarian-split-squat.png",
+    "assets/exercises/guide/smith-machine-bulgarian-split-squat-2.png",
+    "assets/exercises/guide/smith-machine-bulgarian-split-squat-3.png"
+   ]
+  },
+  {
+   "id": 127,
+   "slug": "smith-machine-reverse-lunge",
+   "name": "Smith Machine Reverse Lunge",
+   "nameAr": "لانج عكسي على السميث",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-reverse-lunge.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-reverse-lunge.png",
+    "assets/exercises/guide/smith-machine-reverse-lunge-2.png",
+    "assets/exercises/guide/smith-machine-reverse-lunge-3.png"
+   ]
+  },
+  {
+   "id": 128,
+   "slug": "smith-machine-split-squat",
+   "name": "Smith Machine Split Squat",
+   "nameAr": "سبليت سكوات على السميث",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/smith-machine-split-squat.png",
+   "frames": [
+    "assets/exercises/guide/smith-machine-split-squat.png",
+    "assets/exercises/guide/smith-machine-split-squat-2.png",
+    "assets/exercises/guide/smith-machine-split-squat-3.png"
+   ]
+  },
+  {
+   "id": 129,
+   "slug": "heel-elevated-goblet-squat",
+   "name": "Heel-Elevated Goblet Squat",
+   "nameAr": "سكوات جوبلت بكعب مرفوع",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/heel-elevated-goblet-squat.png",
+   "frames": [
+    "assets/exercises/guide/heel-elevated-goblet-squat.png",
+    "assets/exercises/guide/heel-elevated-goblet-squat-2.png",
+    "assets/exercises/guide/heel-elevated-goblet-squat-3.png"
+   ]
+  },
+  {
+   "id": 130,
+   "slug": "dumbbell-sumo-squat",
+   "name": "Dumbbell Sumo Squat",
+   "nameAr": "سكوات سومو بالدمبل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Adductors",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-sumo-squat.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-sumo-squat.png",
+    "assets/exercises/guide/dumbbell-sumo-squat-2.png",
+    "assets/exercises/guide/dumbbell-sumo-squat-3.png"
+   ]
+  },
+  {
+   "id": 131,
+   "slug": "dumbbell-sumo-deadlift",
+   "name": "Dumbbell Sumo Deadlift",
+   "nameAr": "رفعة ميتة سومو بالدمبل",
+   "group": "back",
+   "muscle": "Posterior Chain",
+   "secondary": [
+    "Glutes",
+    "Quads",
+    "Adductors"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-sumo-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-sumo-deadlift.png",
+    "assets/exercises/guide/dumbbell-sumo-deadlift-2.png",
+    "assets/exercises/guide/dumbbell-sumo-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 132,
+   "slug": "front-foot-elevated-split-squat",
+   "name": "Front-Foot Elevated Split Squat",
+   "nameAr": "سبليت سكوات والرجل الأمامية مرفوعة",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/front-foot-elevated-split-squat.png",
+   "frames": [
+    "assets/exercises/guide/front-foot-elevated-split-squat.png",
+    "assets/exercises/guide/front-foot-elevated-split-squat-2.png",
+    "assets/exercises/guide/front-foot-elevated-split-squat-3.png"
+   ]
+  },
+  {
+   "id": 133,
+   "slug": "deficit-reverse-lunge",
+   "name": "Deficit Reverse Lunge",
+   "nameAr": "لانج عكسي من مستوى أوطى",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/deficit-reverse-lunge.png",
+   "frames": [
+    "assets/exercises/guide/deficit-reverse-lunge.png",
+    "assets/exercises/guide/deficit-reverse-lunge-2.png",
+    "assets/exercises/guide/deficit-reverse-lunge-3.png"
+   ]
+  },
+  {
+   "id": 134,
+   "slug": "dumbbell-lateral-lunge",
+   "name": "Dumbbell Lateral Lunge",
+   "nameAr": "لانج جانبي بالدمبل",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Adductors",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-lateral-lunge.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-lateral-lunge.png",
+    "assets/exercises/guide/dumbbell-lateral-lunge-2.png",
+    "assets/exercises/guide/dumbbell-lateral-lunge-3.png"
+   ]
+  },
+  {
+   "id": 135,
+   "slug": "dumbbell-curtsy-lunge",
+   "name": "Dumbbell Curtsy Lunge",
+   "nameAr": "لانج متقاطع بالدمبل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-curtsy-lunge.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-curtsy-lunge.png",
+    "assets/exercises/guide/dumbbell-curtsy-lunge-2.png",
+    "assets/exercises/guide/dumbbell-curtsy-lunge-3.png"
+   ]
+  },
+  {
+   "id": 136,
+   "slug": "landmine-squat",
+   "name": "Landmine Squat",
+   "nameAr": "سكوات لاندماین",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/landmine-squat.png",
+   "frames": [
+    "assets/exercises/guide/landmine-squat.png",
+    "assets/exercises/guide/landmine-squat-2.png",
+    "assets/exercises/guide/landmine-squat-3.png"
+   ]
+  },
+  {
+   "id": 137,
+   "slug": "landmine-romanian-deadlift",
+   "name": "Landmine Romanian Deadlift",
+   "nameAr": "رفعة رومانية لاندماین",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/landmine-romanian-deadlift.png",
+   "frames": [
+    "assets/exercises/guide/landmine-romanian-deadlift.png",
+    "assets/exercises/guide/landmine-romanian-deadlift-2.png",
+    "assets/exercises/guide/landmine-romanian-deadlift-3.png"
+   ]
+  },
+  {
+   "id": 138,
+   "slug": "kettlebell-swing",
+   "name": "Kettlebell Swing",
+   "nameAr": "سوينج كيتل بيل",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core",
+    "Cardio"
+   ],
+   "equipment": [
+    "Kettlebell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/kettlebell-swing.png",
+   "frames": [
+    "assets/exercises/guide/kettlebell-swing.png",
+    "assets/exercises/guide/kettlebell-swing-2.png",
+    "assets/exercises/guide/kettlebell-swing-3.png"
+   ]
+  },
+  {
+   "id": 139,
+   "slug": "glute-focused-back-extension",
+   "name": "Glute-Focused Back Extension",
+   "nameAr": "تقويس الظهر للجلوت",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/glute-focused-back-extension.png",
+   "frames": [
+    "assets/exercises/guide/glute-focused-back-extension.png",
+    "assets/exercises/guide/glute-focused-back-extension-2.png",
+    "assets/exercises/guide/glute-focused-back-extension-3.png"
+   ]
+  },
+  {
+   "id": 140,
+   "slug": "reverse-hyperextension",
+   "name": "Reverse Hyperextension",
+   "nameAr": "هايبر عكسي",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Lower Back"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-hyperextension.png",
+   "frames": [
+    "assets/exercises/guide/reverse-hyperextension.png",
+    "assets/exercises/guide/reverse-hyperextension-2.png",
+    "assets/exercises/guide/reverse-hyperextension-3.png"
+   ]
+  },
+  {
+   "id": 141,
+   "slug": "donkey-calf-raise",
+   "name": "Donkey Calf Raise",
+   "nameAr": "رفع السمانة دونكي",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/donkey-calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/donkey-calf-raise.png",
+    "assets/exercises/guide/donkey-calf-raise-2.png",
+    "assets/exercises/guide/donkey-calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 142,
+   "slug": "leg-press-calf-raise",
+   "name": "Leg Press Calf Raise",
+   "nameAr": "رفع السمانة على الليج برس",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/leg-press-calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/leg-press-calf-raise.png",
+    "assets/exercises/guide/leg-press-calf-raise-2.png",
+    "assets/exercises/guide/leg-press-calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 143,
+   "slug": "wall-sit",
+   "name": "Wall Sit",
+   "nameAr": "قعدة الحيطة",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wall-sit.png",
+   "frames": [
+    "assets/exercises/guide/wall-sit.png",
+    "assets/exercises/guide/wall-sit-2.png",
+    "assets/exercises/guide/wall-sit-3.png"
+   ]
+  },
+  {
+   "id": 144,
+   "slug": "jump-squat",
+   "name": "Jump Squat",
+   "nameAr": "سكوات بنط",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Calves"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/jump-squat.png",
+   "frames": [
+    "assets/exercises/guide/jump-squat.png",
+    "assets/exercises/guide/jump-squat-2.png",
+    "assets/exercises/guide/jump-squat-3.png"
+   ]
+  },
+  {
+   "id": 145,
+   "slug": "incline-dumbbell-curl",
+   "name": "Incline Dumbbell Curl",
+   "nameAr": "بايسبس دمبل على بنك مايل",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/incline-dumbbell-curl.png",
+   "frames": [
+    "assets/exercises/guide/incline-dumbbell-curl.png",
+    "assets/exercises/guide/incline-dumbbell-curl-2.png",
+    "assets/exercises/guide/incline-dumbbell-curl-3.png"
+   ]
+  },
+  {
+   "id": 146,
+   "slug": "concentration-curl",
+   "name": "Concentration Curl",
+   "nameAr": "بايسبس تركيز",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/concentration-curl.png",
+   "frames": [
+    "assets/exercises/guide/concentration-curl.png",
+    "assets/exercises/guide/concentration-curl-2.png",
+    "assets/exercises/guide/concentration-curl-3.png"
+   ]
+  },
+  {
+   "id": 147,
+   "slug": "ez-bar-curl",
+   "name": "EZ-Bar Curl",
+   "nameAr": "بايسبس بالبار المتعرج",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/ez-bar-curl.png",
+   "frames": [
+    "assets/exercises/guide/ez-bar-curl.png",
+    "assets/exercises/guide/ez-bar-curl-2.png",
+    "assets/exercises/guide/ez-bar-curl-3.png"
+   ]
+  },
+  {
+   "id": 148,
+   "slug": "spider-curl",
+   "name": "Spider Curl",
+   "nameAr": "بايسبس سبايدر",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/spider-curl.png",
+   "frames": [
+    "assets/exercises/guide/spider-curl.png",
+    "assets/exercises/guide/spider-curl-2.png",
+    "assets/exercises/guide/spider-curl-3.png"
+   ]
+  },
+  {
+   "id": 149,
+   "slug": "rope-hammer-curl",
+   "name": "Rope Hammer Curl",
+   "nameAr": "بايسبس مطرقة بالحبل",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/rope-hammer-curl.png",
+   "frames": [
+    "assets/exercises/guide/rope-hammer-curl.png",
+    "assets/exercises/guide/rope-hammer-curl-2.png",
+    "assets/exercises/guide/rope-hammer-curl-3.png"
+   ]
+  },
+  {
+   "id": 150,
+   "slug": "drag-curl",
+   "name": "Drag Curl",
+   "nameAr": "بايسبس سحب",
+   "group": "biceps",
+   "muscle": "Biceps",
+   "secondary": [
+    "Forearms"
+   ],
+   "equipment": [
+    "Barbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/drag-curl.png",
+   "frames": [
+    "assets/exercises/guide/drag-curl.png",
+    "assets/exercises/guide/drag-curl-2.png",
+    "assets/exercises/guide/drag-curl-3.png"
+   ]
+  },
+  {
+   "id": 151,
+   "slug": "rope-tricep-pushdown",
+   "name": "Rope Tricep Pushdown",
+   "nameAr": "ترايسبس بوش داون بالحبل",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/rope-tricep-pushdown.png",
+   "frames": [
+    "assets/exercises/guide/rope-tricep-pushdown.png",
+    "assets/exercises/guide/rope-tricep-pushdown-2.png",
+    "assets/exercises/guide/rope-tricep-pushdown-3.png"
+   ]
+  },
+  {
+   "id": 152,
+   "slug": "dumbbell-skull-crusher",
+   "name": "Two Dumbbell Skullcrusher",
+   "nameAr": "ترايسبس خلف الراس بالدمبل",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-skull-crusher.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-skull-crusher.png",
+    "assets/exercises/guide/dumbbell-skull-crusher-2.png",
+    "assets/exercises/guide/dumbbell-skull-crusher-3.png"
+   ]
+  },
+  {
+   "id": 153,
+   "slug": "single-dumbbell-skullcrusher",
+   "name": "Single Dumbbell Skullcrusher",
+   "nameAr": "ترايسبس خلف الراس بدمبل واحد",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-dumbbell-skullcrusher.png",
+   "frames": [
+    "assets/exercises/guide/single-dumbbell-skullcrusher.png",
+    "assets/exercises/guide/single-dumbbell-skullcrusher-2.png",
+    "assets/exercises/guide/single-dumbbell-skullcrusher-3.png"
+   ]
+  },
+  {
+   "id": 154,
+   "slug": "dumbbell-overhead-tricep-extension",
+   "name": "Dumbbell Overhead Tricep Extension",
+   "nameAr": "ترايسبس فوق الراس بالدمبل",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-overhead-tricep-extension.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-overhead-tricep-extension.png",
+    "assets/exercises/guide/dumbbell-overhead-tricep-extension-2.png",
+    "assets/exercises/guide/dumbbell-overhead-tricep-extension-3.png"
+   ]
+  },
+  {
+   "id": 155,
+   "slug": "single-arm-dumbbell-tricep-extension",
+   "name": "Single Arm Dumbbell Tricep Extension",
+   "nameAr": "ترايسبس فوق الراس بدراع واحدة",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-arm-dumbbell-tricep-extension.png",
+   "frames": [
+    "assets/exercises/guide/single-arm-dumbbell-tricep-extension.png",
+    "assets/exercises/guide/single-arm-dumbbell-tricep-extension-2.png",
+    "assets/exercises/guide/single-arm-dumbbell-tricep-extension-3.png"
+   ]
+  },
+  {
+   "id": 156,
+   "slug": "bench-dip",
+   "name": "Bench Dip",
+   "nameAr": "غطس على البنك",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bench-dip.png",
+   "frames": [
+    "assets/exercises/guide/bench-dip.png",
+    "assets/exercises/guide/bench-dip-2.png",
+    "assets/exercises/guide/bench-dip-3.png"
+   ]
+  },
+  {
+   "id": 157,
+   "slug": "tricep-kickback",
+   "name": "Tricep Kickback",
+   "nameAr": "ترايسبس كيك باك",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/tricep-kickback.png",
+   "frames": [
+    "assets/exercises/guide/tricep-kickback.png",
+    "assets/exercises/guide/tricep-kickback-2.png",
+    "assets/exercises/guide/tricep-kickback-3.png"
+   ]
+  },
+  {
+   "id": 158,
+   "slug": "wrist-extension",
+   "name": "Wrist Extension",
+   "nameAr": "تمديد الرسغ",
+   "group": "forearms",
+   "muscle": "Forearms",
+   "secondary": [],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wrist-extension.png",
+   "frames": [
+    "assets/exercises/guide/wrist-extension.png",
+    "assets/exercises/guide/wrist-extension-2.png",
+    "assets/exercises/guide/wrist-extension-3.png"
+   ]
+  },
+  {
+   "id": 159,
+   "slug": "farmer-carry",
+   "name": "Farmer Carry",
+   "nameAr": "مشي بالدمبل",
+   "group": "forearms",
+   "muscle": "Forearms",
+   "secondary": [
+    "Upper Back",
+    "Core"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/farmer-carry.png",
+   "frames": [
+    "assets/exercises/guide/farmer-carry.png",
+    "assets/exercises/guide/farmer-carry-2.png",
+    "assets/exercises/guide/farmer-carry-3.png"
+   ]
+  },
+  {
+   "id": 160,
+   "slug": "crunch",
+   "name": "Crunch",
+   "nameAr": "كرانش",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/crunch.png",
+   "frames": [
+    "assets/exercises/guide/crunch.png",
+    "assets/exercises/guide/crunch-2.png",
+    "assets/exercises/guide/crunch-3.png"
+   ]
+  },
+  {
+   "id": 161,
+   "slug": "reverse-crunch",
+   "name": "Reverse Crunch",
+   "nameAr": "كرانش عكسي",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-crunch.png",
+   "frames": [
+    "assets/exercises/guide/reverse-crunch.png",
+    "assets/exercises/guide/reverse-crunch-2.png",
+    "assets/exercises/guide/reverse-crunch-3.png"
+   ]
+  },
+  {
+   "id": 162,
+   "slug": "russian-twist",
+   "name": "Russian Twist",
+   "nameAr": "لف روسي",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/russian-twist.png",
+   "frames": [
+    "assets/exercises/guide/russian-twist.png",
+    "assets/exercises/guide/russian-twist-2.png",
+    "assets/exercises/guide/russian-twist-3.png"
+   ]
+  },
+  {
+   "id": 163,
+   "slug": "bicycle-crunch",
+   "name": "Bicycle Crunch",
+   "nameAr": "كرانش بالعجلة",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Legs"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bicycle-crunch.png",
+   "frames": [
+    "assets/exercises/guide/bicycle-crunch.png",
+    "assets/exercises/guide/bicycle-crunch-2.png",
+    "assets/exercises/guide/bicycle-crunch-3.png"
+   ]
+  },
+  {
+   "id": 164,
+   "slug": "mountain-climber",
+   "name": "Mountain Climber",
+   "nameAr": "ماونتن كلايمبر",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Legs"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/mountain-climber.png",
+   "frames": [
+    "assets/exercises/guide/mountain-climber.png",
+    "assets/exercises/guide/mountain-climber-2.png",
+    "assets/exercises/guide/mountain-climber-3.png"
+   ]
+  },
+  {
+   "id": 165,
+   "slug": "dead-bug",
+   "name": "Dead Bug",
+   "nameAr": "ديد باج",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Legs"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dead-bug.png",
+   "frames": [
+    "assets/exercises/guide/dead-bug.png",
+    "assets/exercises/guide/dead-bug-2.png",
+    "assets/exercises/guide/dead-bug-3.png"
+   ]
+  },
+  {
+   "id": 166,
+   "slug": "bird-dog",
+   "name": "Bird Dog",
+   "nameAr": "بيرد دوج",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bird-dog.png",
+   "frames": [
+    "assets/exercises/guide/bird-dog.png",
+    "assets/exercises/guide/bird-dog-2.png",
+    "assets/exercises/guide/bird-dog-3.png"
+   ]
+  },
+  {
+   "id": 167,
+   "slug": "pallof-press",
+   "name": "Pallof Press",
+   "nameAr": "بالوف برس",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pallof-press.png",
+   "frames": [
+    "assets/exercises/guide/pallof-press.png",
+    "assets/exercises/guide/pallof-press-2.png",
+    "assets/exercises/guide/pallof-press-3.png"
+   ]
+  },
+  {
+   "id": 168,
+   "slug": "cable-woodchop",
+   "name": "Cable Woodchop",
+   "nameAr": "قطع الخشب بالكابل",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-woodchop.png",
+   "frames": [
+    "assets/exercises/guide/cable-woodchop.png",
+    "assets/exercises/guide/cable-woodchop-2.png",
+    "assets/exercises/guide/cable-woodchop-3.png"
+   ]
+  },
+  {
+   "id": 169,
+   "slug": "half-kneeling-pallof-press",
+   "name": "Half-Kneeling Pallof Press",
+   "nameAr": "بالوف برس على ركبة",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/half-kneeling-pallof-press.png",
+   "frames": [
+    "assets/exercises/guide/half-kneeling-pallof-press.png",
+    "assets/exercises/guide/half-kneeling-pallof-press-2.png",
+    "assets/exercises/guide/half-kneeling-pallof-press-3.png"
+   ]
+  },
+  {
+   "id": 170,
+   "slug": "cable-pallof-hold",
+   "name": "Cable Pallof Hold",
+   "nameAr": "ثبات بالوف بالكابل",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cable"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cable-pallof-hold.png",
+   "frames": [
+    "assets/exercises/guide/cable-pallof-hold.png",
+    "assets/exercises/guide/cable-pallof-hold-2.png",
+    "assets/exercises/guide/cable-pallof-hold-3.png"
+   ]
+  },
+  {
+   "id": 171,
+   "slug": "hanging-knee-raise",
+   "name": "Hanging Knee Raise",
+   "nameAr": "رفع الركب على العقلة",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Grip"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hanging-knee-raise.png",
+   "frames": [
+    "assets/exercises/guide/hanging-knee-raise.png",
+    "assets/exercises/guide/hanging-knee-raise-2.png",
+    "assets/exercises/guide/hanging-knee-raise-3.png"
+   ]
+  },
+  {
+   "id": 172,
+   "slug": "captains-chair-knee-raise",
+   "name": "Captain's Chair Knee Raise",
+   "nameAr": "رفع الركب على كرسي الكابتن",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Machine"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/captains-chair-knee-raise.png",
+   "frames": [
+    "assets/exercises/guide/captains-chair-knee-raise.png",
+    "assets/exercises/guide/captains-chair-knee-raise-2.png",
+    "assets/exercises/guide/captains-chair-knee-raise-3.png"
+   ]
+  },
+  {
+   "id": 173,
+   "slug": "decline-sit-up",
+   "name": "Decline Sit-Up",
+   "nameAr": "سيت أب نازل",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bench"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/decline-sit-up.png",
+   "frames": [
+    "assets/exercises/guide/decline-sit-up.png",
+    "assets/exercises/guide/decline-sit-up-2.png",
+    "assets/exercises/guide/decline-sit-up-3.png"
+   ]
+  },
+  {
+   "id": 174,
+   "slug": "weighted-crunch",
+   "name": "Weighted Crunch",
+   "nameAr": "كرانش بوزن",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Plate"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-crunch.png",
+   "frames": [
+    "assets/exercises/guide/weighted-crunch.png",
+    "assets/exercises/guide/weighted-crunch-2.png",
+    "assets/exercises/guide/weighted-crunch-3.png"
+   ]
+  },
+  {
+   "id": 175,
+   "slug": "weighted-russian-twist",
+   "name": "Weighted Russian Twist",
+   "nameAr": "لف روسي بوزن",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/weighted-russian-twist.png",
+   "frames": [
+    "assets/exercises/guide/weighted-russian-twist.png",
+    "assets/exercises/guide/weighted-russian-twist-2.png",
+    "assets/exercises/guide/weighted-russian-twist-3.png"
+   ]
+  },
+  {
+   "id": 176,
+   "slug": "dumbbell-side-bend",
+   "name": "Dumbbell Side Bend",
+   "nameAr": "ميل جانبي بالدمبل",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Grip"
+   ],
+   "equipment": [
+    "Dumbbell"
+   ],
+   "type": "weight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dumbbell-side-bend.png",
+   "frames": [
+    "assets/exercises/guide/dumbbell-side-bend.png",
+    "assets/exercises/guide/dumbbell-side-bend-2.png",
+    "assets/exercises/guide/dumbbell-side-bend-3.png"
+   ]
+  },
+  {
+   "id": 177,
+   "slug": "elliptical",
+   "name": "Elliptical",
+   "nameAr": "جهاز الإليبتكال",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/elliptical.png",
+   "frames": [
+    "assets/exercises/guide/elliptical.png",
+    "assets/exercises/guide/elliptical-2.png",
+    "assets/exercises/guide/elliptical-3.png"
+   ]
+  },
+  {
+   "id": 178,
+   "slug": "swimming",
+   "name": "Swimming",
+   "nameAr": "سباحة",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Shoulders",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/swimming.png",
+   "frames": [
+    "assets/exercises/guide/swimming.png",
+    "assets/exercises/guide/swimming-2.png",
+    "assets/exercises/guide/swimming-3.png"
+   ]
+  },
+  {
+   "id": 179,
+   "slug": "jump-rope",
+   "name": "Jump Rope",
+   "nameAr": "نط الحبل",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [
+    "Cardio",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/jump-rope.png",
+   "frames": [
+    "assets/exercises/guide/jump-rope.png",
+    "assets/exercises/guide/jump-rope-2.png",
+    "assets/exercises/guide/jump-rope-3.png"
+   ]
+  },
+  {
+   "id": 180,
+   "slug": "assault-bike",
+   "name": "Assault Bike",
+   "nameAr": "عجلة الأسولت",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Cardio",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/assault-bike.png",
+   "frames": [
+    "assets/exercises/guide/assault-bike.png",
+    "assets/exercises/guide/assault-bike-2.png",
+    "assets/exercises/guide/assault-bike-3.png"
+   ]
+  },
+  {
+   "id": 181,
+   "slug": "skierg",
+   "name": "SkiErg",
+   "nameAr": "جهاز التجديف الشمالي",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Triceps",
+    "Core",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/skierg.png",
+   "frames": [
+    "assets/exercises/guide/skierg.png",
+    "assets/exercises/guide/skierg-2.png",
+    "assets/exercises/guide/skierg-3.png"
+   ]
+  },
+  {
+   "id": 182,
+   "slug": "hiking",
+   "name": "Hiking",
+   "nameAr": "هايكنج",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Glutes",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hiking.png",
+   "frames": [
+    "assets/exercises/guide/hiking.png",
+    "assets/exercises/guide/hiking-2.png",
+    "assets/exercises/guide/hiking-3.png"
+   ]
+  },
+  {
+   "id": 183,
+   "slug": "treadmill-incline-walk",
+   "name": "Treadmill Incline Walk",
+   "nameAr": "مشي مايل على المشاية",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Glutes",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "distance_duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/treadmill-incline-walk.png",
+   "frames": [
+    "assets/exercises/guide/treadmill-incline-walk.png",
+    "assets/exercises/guide/treadmill-incline-walk-2.png",
+    "assets/exercises/guide/treadmill-incline-walk-3.png"
+   ]
+  },
+  {
+   "id": 184,
+   "slug": "battle-ropes",
+   "name": "Battle Ropes",
+   "nameAr": "حبال المعركة",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Core",
+    "Cardio"
+   ],
+   "equipment": [
+    "Cardio"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/battle-ropes.png",
+   "frames": [
+    "assets/exercises/guide/battle-ropes.png",
+    "assets/exercises/guide/battle-ropes-2.png",
+    "assets/exercises/guide/battle-ropes-3.png"
+   ]
+  },
+  {
+   "id": 185,
+   "slug": "incline-push-up",
+   "name": "Incline Push-up",
+   "nameAr": "ضغط مايل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/incline-push-up.png",
+   "frames": [
+    "assets/exercises/guide/incline-push-up.png",
+    "assets/exercises/guide/incline-push-up-2.png",
+    "assets/exercises/guide/incline-push-up-3.png"
+   ]
+  },
+  {
+   "id": 186,
+   "slug": "knee-push-up",
+   "name": "Knee Push-up",
+   "nameAr": "ضغط على الركب",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/knee-push-up.png",
+   "frames": [
+    "assets/exercises/guide/knee-push-up.png",
+    "assets/exercises/guide/knee-push-up-2.png",
+    "assets/exercises/guide/knee-push-up-3.png"
+   ]
+  },
+  {
+   "id": 187,
+   "slug": "wide-push-up",
+   "name": "Wide Push-up",
+   "nameAr": "ضغط قبضة واسعة",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wide-push-up.png",
+   "frames": [
+    "assets/exercises/guide/wide-push-up.png",
+    "assets/exercises/guide/wide-push-up-2.png",
+    "assets/exercises/guide/wide-push-up-3.png"
+   ]
+  },
+  {
+   "id": 188,
+   "slug": "diamond-push-up",
+   "name": "Diamond Push-up",
+   "nameAr": "ضغط ماسي",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/diamond-push-up.png",
+   "frames": [
+    "assets/exercises/guide/diamond-push-up.png",
+    "assets/exercises/guide/diamond-push-up-2.png",
+    "assets/exercises/guide/diamond-push-up-3.png"
+   ]
+  },
+  {
+   "id": 189,
+   "slug": "decline-push-up",
+   "name": "Decline Push-up",
+   "nameAr": "ضغط نازل",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/decline-push-up.png",
+   "frames": [
+    "assets/exercises/guide/decline-push-up.png",
+    "assets/exercises/guide/decline-push-up-2.png",
+    "assets/exercises/guide/decline-push-up-3.png"
+   ]
+  },
+  {
+   "id": 190,
+   "slug": "pike-push-up",
+   "name": "Pike Push-up",
+   "nameAr": "ضغط بايك",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Chest",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pike-push-up.png",
+   "frames": [
+    "assets/exercises/guide/pike-push-up.png",
+    "assets/exercises/guide/pike-push-up-2.png",
+    "assets/exercises/guide/pike-push-up-3.png"
+   ]
+  },
+  {
+   "id": 191,
+   "slug": "feet-elevated-pike-push-up",
+   "name": "Feet-Elevated Pike Push-up",
+   "nameAr": "ضغط بايك والرجلين مرفوعة",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Chest",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/feet-elevated-pike-push-up.png",
+   "frames": [
+    "assets/exercises/guide/feet-elevated-pike-push-up.png",
+    "assets/exercises/guide/feet-elevated-pike-push-up-2.png",
+    "assets/exercises/guide/feet-elevated-pike-push-up-3.png"
+   ]
+  },
+  {
+   "id": 192,
+   "slug": "archer-push-up",
+   "name": "Archer Push-up",
+   "nameAr": "ضغط آرشر",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/archer-push-up.png",
+   "frames": [
+    "assets/exercises/guide/archer-push-up.png",
+    "assets/exercises/guide/archer-push-up-2.png",
+    "assets/exercises/guide/archer-push-up-3.png"
+   ]
+  },
+  {
+   "id": 193,
+   "slug": "typewriter-push-up",
+   "name": "Typewriter Push-up",
+   "nameAr": "ضغط آلة الكاتبة",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/typewriter-push-up.png",
+   "frames": [
+    "assets/exercises/guide/typewriter-push-up.png",
+    "assets/exercises/guide/typewriter-push-up-2.png",
+    "assets/exercises/guide/typewriter-push-up-3.png"
+   ]
+  },
+  {
+   "id": 194,
+   "slug": "explosive-push-up",
+   "name": "Explosive Push-up",
+   "nameAr": "ضغط انفجاري",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/explosive-push-up.png",
+   "frames": [
+    "assets/exercises/guide/explosive-push-up.png",
+    "assets/exercises/guide/explosive-push-up-2.png",
+    "assets/exercises/guide/explosive-push-up-3.png"
+   ]
+  },
+  {
+   "id": 195,
+   "slug": "hindu-push-up",
+   "name": "Hindu Push-up",
+   "nameAr": "ضغط هندي",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Triceps",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hindu-push-up.png",
+   "frames": [
+    "assets/exercises/guide/hindu-push-up.png",
+    "assets/exercises/guide/hindu-push-up-2.png",
+    "assets/exercises/guide/hindu-push-up-3.png"
+   ]
+  },
+  {
+   "id": 196,
+   "slug": "scapular-push-up",
+   "name": "Scapular Push-up",
+   "nameAr": "ضغط الكتف (سكابولا)",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Chest",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/scapular-push-up.png",
+   "frames": [
+    "assets/exercises/guide/scapular-push-up.png",
+    "assets/exercises/guide/scapular-push-up-2.png",
+    "assets/exercises/guide/scapular-push-up-3.png"
+   ]
+  },
+  {
+   "id": 197,
+   "slug": "push-up-shoulder-tap",
+   "name": "Push-up Shoulder Tap",
+   "nameAr": "ضغط مع لمس الكتف",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Chest",
+    "Shoulders",
+    "Triceps"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/push-up-shoulder-tap.png",
+   "frames": [
+    "assets/exercises/guide/push-up-shoulder-tap.png",
+    "assets/exercises/guide/push-up-shoulder-tap-2.png",
+    "assets/exercises/guide/push-up-shoulder-tap-3.png"
+   ]
+  },
+  {
+   "id": 198,
+   "slug": "wall-push-up",
+   "name": "Wall Push-up",
+   "nameAr": "ضغط على الحيطة",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Triceps",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Wall"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wall-push-up.png",
+   "frames": [
+    "assets/exercises/guide/wall-push-up.png",
+    "assets/exercises/guide/wall-push-up-2.png",
+    "assets/exercises/guide/wall-push-up-3.png"
+   ]
+  },
+  {
+   "id": 199,
+   "slug": "wall-walk",
+   "name": "Wall Walk",
+   "nameAr": "مشي على الحيطة",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Core",
+    "Chest",
+    "Triceps"
+   ],
+   "equipment": [
+    "Wall"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wall-walk.png",
+   "frames": [
+    "assets/exercises/guide/wall-walk.png",
+    "assets/exercises/guide/wall-walk-2.png",
+    "assets/exercises/guide/wall-walk-3.png"
+   ]
+  },
+  {
+   "id": 200,
+   "slug": "wall-handstand-push-up",
+   "name": "Wall Handstand Push-up",
+   "nameAr": "ضغط وقوف على اليدين على الحيطة",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Core",
+    "Chest"
+   ],
+   "equipment": [
+    "Wall"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/wall-handstand-push-up.png",
+   "frames": [
+    "assets/exercises/guide/wall-handstand-push-up.png",
+    "assets/exercises/guide/wall-handstand-push-up-2.png",
+    "assets/exercises/guide/wall-handstand-push-up-3.png"
+   ]
+  },
+  {
+   "id": 201,
+   "slug": "handstand-push-up",
+   "name": "Handstand Push-up",
+   "nameAr": "ضغط وقوف على اليدين",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Triceps",
+    "Core",
+    "Chest"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/handstand-push-up.png",
+   "frames": [
+    "assets/exercises/guide/handstand-push-up.png",
+    "assets/exercises/guide/handstand-push-up-2.png",
+    "assets/exercises/guide/handstand-push-up-3.png"
+   ]
+  },
+  {
+   "id": 202,
+   "slug": "chair-dip",
+   "name": "Chair Dip",
+   "nameAr": "غطس على الكرسي",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Chest",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Chair"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/chair-dip.png",
+   "frames": [
+    "assets/exercises/guide/chair-dip.png",
+    "assets/exercises/guide/chair-dip-2.png",
+    "assets/exercises/guide/chair-dip-3.png"
+   ]
+  },
+  {
+   "id": 203,
+   "slug": "doorway-row",
+   "name": "Doorway Row",
+   "nameAr": "تجديف على إطار الباب",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Upper Back",
+    "Core"
+   ],
+   "equipment": [
+    "Doorway"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/doorway-row.png",
+   "frames": [
+    "assets/exercises/guide/doorway-row.png",
+    "assets/exercises/guide/doorway-row-2.png",
+    "assets/exercises/guide/doorway-row-3.png"
+   ]
+  },
+  {
+   "id": 204,
+   "slug": "towel-row",
+   "name": "Towel Row",
+   "nameAr": "تجديف بالفوطة",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Upper Back",
+    "Core"
+   ],
+   "equipment": [
+    "Towel"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/towel-row.png",
+   "frames": [
+    "assets/exercises/guide/towel-row.png",
+    "assets/exercises/guide/towel-row-2.png",
+    "assets/exercises/guide/towel-row-3.png"
+   ]
+  },
+  {
+   "id": 205,
+   "slug": "prone-y-raise",
+   "name": "Prone Y Raise",
+   "nameAr": "رفع Y وانت نايم على بطنك",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/prone-y-raise.png",
+   "frames": [
+    "assets/exercises/guide/prone-y-raise.png",
+    "assets/exercises/guide/prone-y-raise-2.png",
+    "assets/exercises/guide/prone-y-raise-3.png"
+   ]
+  },
+  {
+   "id": 206,
+   "slug": "prone-t-raise",
+   "name": "Prone T Raise",
+   "nameAr": "رفع T وانت نايم على بطنك",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/prone-t-raise.png",
+   "frames": [
+    "assets/exercises/guide/prone-t-raise.png",
+    "assets/exercises/guide/prone-t-raise-2.png",
+    "assets/exercises/guide/prone-t-raise-3.png"
+   ]
+  },
+  {
+   "id": 207,
+   "slug": "superman",
+   "name": "Superman",
+   "nameAr": "سوبرمان",
+   "group": "back",
+   "muscle": "Lower Back",
+   "secondary": [
+    "Glutes",
+    "Upper Back",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/superman.png",
+   "frames": [
+    "assets/exercises/guide/superman.png",
+    "assets/exercises/guide/superman-2.png",
+    "assets/exercises/guide/superman-3.png"
+   ]
+  },
+  {
+   "id": 208,
+   "slug": "superman-hold",
+   "name": "Superman Hold",
+   "nameAr": "ثبات سوبرمان",
+   "group": "back",
+   "muscle": "Lower Back",
+   "secondary": [
+    "Glutes",
+    "Upper Back",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/superman-hold.png",
+   "frames": [
+    "assets/exercises/guide/superman-hold.png",
+    "assets/exercises/guide/superman-hold-2.png",
+    "assets/exercises/guide/superman-hold-3.png"
+   ]
+  },
+  {
+   "id": 209,
+   "slug": "reverse-snow-angel",
+   "name": "Reverse Snow Angel",
+   "nameAr": "ملاك الثلج العكسي",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Lower Back",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/reverse-snow-angel.png",
+   "frames": [
+    "assets/exercises/guide/reverse-snow-angel.png",
+    "assets/exercises/guide/reverse-snow-angel-2.png",
+    "assets/exercises/guide/reverse-snow-angel-3.png"
+   ]
+  },
+  {
+   "id": 210,
+   "slug": "dead-hang",
+   "name": "Dead Hang",
+   "nameAr": "تعليق سايب",
+   "group": "forearms",
+   "muscle": "Forearms",
+   "secondary": [
+    "Lats",
+    "Shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dead-hang.png",
+   "frames": [
+    "assets/exercises/guide/dead-hang.png",
+    "assets/exercises/guide/dead-hang-2.png",
+    "assets/exercises/guide/dead-hang-3.png"
+   ]
+  },
+  {
+   "id": 211,
+   "slug": "active-hang",
+   "name": "Active Hang",
+   "nameAr": "تعليق نشط",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Upper Back",
+    "Forearms",
+    "Core"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/active-hang.png",
+   "frames": [
+    "assets/exercises/guide/active-hang.png",
+    "assets/exercises/guide/active-hang-2.png",
+    "assets/exercises/guide/active-hang-3.png"
+   ]
+  },
+  {
+   "id": 212,
+   "slug": "scapular-pull-up",
+   "name": "Scapular Pull-up",
+   "nameAr": "عقلة الكتف",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Upper Back",
+    "Forearms",
+    "Core"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/scapular-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/scapular-pull-up.png",
+    "assets/exercises/guide/scapular-pull-up-2.png",
+    "assets/exercises/guide/scapular-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 213,
+   "slug": "negative-pull-up",
+   "name": "Negative Pull-up",
+   "nameAr": "عقلة نازلة ببطء",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Upper Back",
+    "Forearms"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/negative-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/negative-pull-up.png",
+    "assets/exercises/guide/negative-pull-up-2.png",
+    "assets/exercises/guide/negative-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 214,
+   "slug": "commando-pull-up",
+   "name": "Commando Pull-up",
+   "nameAr": "عقلة كوماندو",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Upper Back",
+    "Core"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/commando-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/commando-pull-up.png",
+    "assets/exercises/guide/commando-pull-up-2.png",
+    "assets/exercises/guide/commando-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 215,
+   "slug": "l-sit-pull-up",
+   "name": "L-Sit Pull-up",
+   "nameAr": "عقلة مع L",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Core",
+    "Forearms"
+   ],
+   "equipment": [
+    "Pull-up Bar"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/l-sit-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/l-sit-pull-up.png",
+    "assets/exercises/guide/l-sit-pull-up-2.png",
+    "assets/exercises/guide/l-sit-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 216,
+   "slug": "towel-pull-up",
+   "name": "Towel Pull-up",
+   "nameAr": "عقلة بالفوطة",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Forearms",
+    "Upper Back"
+   ],
+   "equipment": [
+    "Towel"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/towel-pull-up.png",
+   "frames": [
+    "assets/exercises/guide/towel-pull-up.png",
+    "assets/exercises/guide/towel-pull-up-2.png",
+    "assets/exercises/guide/towel-pull-up-3.png"
+   ]
+  },
+  {
+   "id": 217,
+   "slug": "bodyweight-squat",
+   "name": "Bodyweight Squat",
+   "nameAr": "سكوات بوزن الجسم",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bodyweight-squat.png",
+   "frames": [
+    "assets/exercises/guide/bodyweight-squat.png",
+    "assets/exercises/guide/bodyweight-squat-2.png",
+    "assets/exercises/guide/bodyweight-squat-3.png"
+   ]
+  },
+  {
+   "id": 218,
+   "slug": "pistol-squat",
+   "name": "Pistol Squat",
+   "nameAr": "سكوات بستول",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/pistol-squat.png",
+   "frames": [
+    "assets/exercises/guide/pistol-squat.png",
+    "assets/exercises/guide/pistol-squat-2.png",
+    "assets/exercises/guide/pistol-squat-3.png"
+   ]
+  },
+  {
+   "id": 219,
+   "slug": "assisted-pistol-squat",
+   "name": "Assisted Pistol Squat",
+   "nameAr": "سكوات بستول بمساعدة",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/assisted-pistol-squat.png",
+   "frames": [
+    "assets/exercises/guide/assisted-pistol-squat.png",
+    "assets/exercises/guide/assisted-pistol-squat-2.png",
+    "assets/exercises/guide/assisted-pistol-squat-3.png"
+   ]
+  },
+  {
+   "id": 220,
+   "slug": "shrimp-squat",
+   "name": "Shrimp Squat",
+   "nameAr": "سكوات الروبيان",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/shrimp-squat.png",
+   "frames": [
+    "assets/exercises/guide/shrimp-squat.png",
+    "assets/exercises/guide/shrimp-squat-2.png",
+    "assets/exercises/guide/shrimp-squat-3.png"
+   ]
+  },
+  {
+   "id": 221,
+   "slug": "cossack-squat",
+   "name": "Cossack Squat",
+   "nameAr": "سكوات القوزاق",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/cossack-squat.png",
+   "frames": [
+    "assets/exercises/guide/cossack-squat.png",
+    "assets/exercises/guide/cossack-squat-2.png",
+    "assets/exercises/guide/cossack-squat-3.png"
+   ]
+  },
+  {
+   "id": 222,
+   "slug": "sissy-squat",
+   "name": "Sissy Squat",
+   "nameAr": "سيسي سكوات",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Core",
+    "Calves"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/sissy-squat.png",
+   "frames": [
+    "assets/exercises/guide/sissy-squat.png",
+    "assets/exercises/guide/sissy-squat-2.png",
+    "assets/exercises/guide/sissy-squat-3.png"
+   ]
+  },
+  {
+   "id": 223,
+   "slug": "forward-lunge",
+   "name": "Forward Lunge",
+   "nameAr": "لانج للأمام",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/forward-lunge.png",
+   "frames": [
+    "assets/exercises/guide/forward-lunge.png",
+    "assets/exercises/guide/forward-lunge-2.png",
+    "assets/exercises/guide/forward-lunge-3.png"
+   ]
+  },
+  {
+   "id": 224,
+   "slug": "lateral-lunge",
+   "name": "Lateral Lunge",
+   "nameAr": "لانج جانبي",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lateral-lunge.png",
+   "frames": [
+    "assets/exercises/guide/lateral-lunge.png",
+    "assets/exercises/guide/lateral-lunge-2.png",
+    "assets/exercises/guide/lateral-lunge-3.png"
+   ]
+  },
+  {
+   "id": 225,
+   "slug": "curtsy-lunge",
+   "name": "Curtsy Lunge",
+   "nameAr": "لانج متقاطع",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/curtsy-lunge.png",
+   "frames": [
+    "assets/exercises/guide/curtsy-lunge.png",
+    "assets/exercises/guide/curtsy-lunge-2.png",
+    "assets/exercises/guide/curtsy-lunge-3.png"
+   ]
+  },
+  {
+   "id": 226,
+   "slug": "skater-squat",
+   "name": "Skater Squat",
+   "nameAr": "سكوات المتزلج",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/skater-squat.png",
+   "frames": [
+    "assets/exercises/guide/skater-squat.png",
+    "assets/exercises/guide/skater-squat-2.png",
+    "assets/exercises/guide/skater-squat-3.png"
+   ]
+  },
+  {
+   "id": 227,
+   "slug": "single-leg-box-squat",
+   "name": "Single-Leg Box Squat",
+   "nameAr": "سكوات على صندوق برجل واحدة",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Box"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-leg-box-squat.png",
+   "frames": [
+    "assets/exercises/guide/single-leg-box-squat.png",
+    "assets/exercises/guide/single-leg-box-squat-2.png",
+    "assets/exercises/guide/single-leg-box-squat-3.png"
+   ]
+  },
+  {
+   "id": 228,
+   "slug": "step-down",
+   "name": "Step-Down",
+   "nameAr": "نزول من الصندوق",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Calves"
+   ],
+   "equipment": [
+    "Box"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/step-down.png",
+   "frames": [
+    "assets/exercises/guide/step-down.png",
+    "assets/exercises/guide/step-down-2.png",
+    "assets/exercises/guide/step-down-3.png"
+   ]
+  },
+  {
+   "id": 229,
+   "slug": "calf-raise",
+   "name": "Calf Raise",
+   "nameAr": "رفع السمانة",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/calf-raise.png",
+    "assets/exercises/guide/calf-raise-2.png",
+    "assets/exercises/guide/calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 230,
+   "slug": "single-leg-calf-raise",
+   "name": "Single-Leg Calf Raise",
+   "nameAr": "رفع السمانة على رجل واحدة",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/single-leg-calf-raise.png",
+   "frames": [
+    "assets/exercises/guide/single-leg-calf-raise.png",
+    "assets/exercises/guide/single-leg-calf-raise-2.png",
+    "assets/exercises/guide/single-leg-calf-raise-3.png"
+   ]
+  },
+  {
+   "id": 231,
+   "slug": "glute-bridge-march",
+   "name": "Glute Bridge March",
+   "nameAr": "جسر الجلوت بالمشي",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/glute-bridge-march.png",
+   "frames": [
+    "assets/exercises/guide/glute-bridge-march.png",
+    "assets/exercises/guide/glute-bridge-march-2.png",
+    "assets/exercises/guide/glute-bridge-march-3.png"
+   ]
+  },
+  {
+   "id": 232,
+   "slug": "frog-pump",
+   "name": "Frog Pump",
+   "nameAr": "ضخ الضفدع",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/frog-pump.png",
+   "frames": [
+    "assets/exercises/guide/frog-pump.png",
+    "assets/exercises/guide/frog-pump-2.png",
+    "assets/exercises/guide/frog-pump-3.png"
+   ]
+  },
+  {
+   "id": 233,
+   "slug": "donkey-kick",
+   "name": "Donkey Kick",
+   "nameAr": "دونكي كيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/donkey-kick.png",
+   "frames": [
+    "assets/exercises/guide/donkey-kick.png",
+    "assets/exercises/guide/donkey-kick-2.png",
+    "assets/exercises/guide/donkey-kick-3.png"
+   ]
+  },
+  {
+   "id": 234,
+   "slug": "fire-hydrant",
+   "name": "Fire Hydrant",
+   "nameAr": "فاير هايدرانت",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/fire-hydrant.png",
+   "frames": [
+    "assets/exercises/guide/fire-hydrant.png",
+    "assets/exercises/guide/fire-hydrant-2.png",
+    "assets/exercises/guide/fire-hydrant-3.png"
+   ]
+  },
+  {
+   "id": 235,
+   "slug": "clamshell",
+   "name": "Clamshell",
+   "nameAr": "المحارة",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/clamshell.png",
+   "frames": [
+    "assets/exercises/guide/clamshell.png",
+    "assets/exercises/guide/clamshell-2.png",
+    "assets/exercises/guide/clamshell-3.png"
+   ]
+  },
+  {
+   "id": 236,
+   "slug": "hip-airplane",
+   "name": "Hip Airplane",
+   "nameAr": "طيران الحوض",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hip-airplane.png",
+   "frames": [
+    "assets/exercises/guide/hip-airplane.png",
+    "assets/exercises/guide/hip-airplane-2.png",
+    "assets/exercises/guide/hip-airplane-3.png"
+   ]
+  },
+  {
+   "id": 237,
+   "slug": "side-lying-hip-abduction",
+   "name": "Side-Lying Hip Abduction",
+   "nameAr": "فتح الحوض على جنبك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/side-lying-hip-abduction.png",
+   "frames": [
+    "assets/exercises/guide/side-lying-hip-abduction.png",
+    "assets/exercises/guide/side-lying-hip-abduction-2.png",
+    "assets/exercises/guide/side-lying-hip-abduction-3.png"
+   ]
+  },
+  {
+   "id": 238,
+   "slug": "side-lying-leg-raise",
+   "name": "Side-Lying Leg Raise",
+   "nameAr": "رفع الرجل على جنبك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/side-lying-leg-raise.png",
+   "frames": [
+    "assets/exercises/guide/side-lying-leg-raise.png",
+    "assets/exercises/guide/side-lying-leg-raise-2.png",
+    "assets/exercises/guide/side-lying-leg-raise-3.png"
+   ]
+  },
+  {
+   "id": 239,
+   "slug": "lying-hamstring-walkout",
+   "name": "Lying Hamstring Walkout",
+   "nameAr": "مشي الفخذ الخلفي وانت نايم",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lying-hamstring-walkout.png",
+   "frames": [
+    "assets/exercises/guide/lying-hamstring-walkout.png",
+    "assets/exercises/guide/lying-hamstring-walkout-2.png",
+    "assets/exercises/guide/lying-hamstring-walkout-3.png"
+   ]
+  },
+  {
+   "id": 240,
+   "slug": "towel-hamstring-curl",
+   "name": "Towel Hamstring Curl",
+   "nameAr": "ثني الفخذ الخلفي بالفوطة",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Towel"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/towel-hamstring-curl.png",
+   "frames": [
+    "assets/exercises/guide/towel-hamstring-curl.png",
+    "assets/exercises/guide/towel-hamstring-curl-2.png",
+    "assets/exercises/guide/towel-hamstring-curl-3.png"
+   ]
+  },
+  {
+   "id": 241,
+   "slug": "stability-ball-hamstring-curl",
+   "name": "Stability Ball Hamstring Curl",
+   "nameAr": "ثني الفخذ الخلفي على الكرة",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Glutes",
+    "Core"
+   ],
+   "equipment": [
+    "Stability Ball"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/stability-ball-hamstring-curl.png",
+   "frames": [
+    "assets/exercises/guide/stability-ball-hamstring-curl.png",
+    "assets/exercises/guide/stability-ball-hamstring-curl-2.png",
+    "assets/exercises/guide/stability-ball-hamstring-curl-3.png"
+   ]
+  },
+  {
+   "id": 242,
+   "slug": "banded-glute-bridge",
+   "name": "Banded Glute Bridge",
+   "nameAr": "جسر الجلوت بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-glute-bridge.png",
+   "frames": [
+    "assets/exercises/guide/banded-glute-bridge.png",
+    "assets/exercises/guide/banded-glute-bridge-2.png",
+    "assets/exercises/guide/banded-glute-bridge-3.png"
+   ]
+  },
+  {
+   "id": 243,
+   "slug": "banded-hip-thrust",
+   "name": "Banded Hip Thrust",
+   "nameAr": "هيب ثرست بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-hip-thrust.png",
+   "frames": [
+    "assets/exercises/guide/banded-hip-thrust.png",
+    "assets/exercises/guide/banded-hip-thrust-2.png",
+    "assets/exercises/guide/banded-hip-thrust-3.png"
+   ]
+  },
+  {
+   "id": 244,
+   "slug": "banded-frog-pump",
+   "name": "Banded Frog Pump",
+   "nameAr": "ضخ الضفدع بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-frog-pump.png",
+   "frames": [
+    "assets/exercises/guide/banded-frog-pump.png",
+    "assets/exercises/guide/banded-frog-pump-2.png",
+    "assets/exercises/guide/banded-frog-pump-3.png"
+   ]
+  },
+  {
+   "id": 245,
+   "slug": "banded-clamshell",
+   "name": "Banded Clamshell",
+   "nameAr": "المحارة بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-clamshell.png",
+   "frames": [
+    "assets/exercises/guide/banded-clamshell.png",
+    "assets/exercises/guide/banded-clamshell-2.png",
+    "assets/exercises/guide/banded-clamshell-3.png"
+   ]
+  },
+  {
+   "id": 246,
+   "slug": "banded-lateral-walk",
+   "name": "Banded Lateral Walk",
+   "nameAr": "مشي جانبي بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-lateral-walk.png",
+   "frames": [
+    "assets/exercises/guide/banded-lateral-walk.png",
+    "assets/exercises/guide/banded-lateral-walk-2.png",
+    "assets/exercises/guide/banded-lateral-walk-3.png"
+   ]
+  },
+  {
+   "id": 247,
+   "slug": "banded-monster-walk",
+   "name": "Banded Monster Walk",
+   "nameAr": "مشي الوحش بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Quads",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-monster-walk.png",
+   "frames": [
+    "assets/exercises/guide/banded-monster-walk.png",
+    "assets/exercises/guide/banded-monster-walk-2.png",
+    "assets/exercises/guide/banded-monster-walk-3.png"
+   ]
+  },
+  {
+   "id": 248,
+   "slug": "banded-squat",
+   "name": "Banded Squat",
+   "nameAr": "سكوات بالاستيك",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-squat.png",
+   "frames": [
+    "assets/exercises/guide/banded-squat.png",
+    "assets/exercises/guide/banded-squat-2.png",
+    "assets/exercises/guide/banded-squat-3.png"
+   ]
+  },
+  {
+   "id": 249,
+   "slug": "banded-donkey-kick",
+   "name": "Banded Donkey Kick",
+   "nameAr": "دونكي كيك بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-donkey-kick.png",
+   "frames": [
+    "assets/exercises/guide/banded-donkey-kick.png",
+    "assets/exercises/guide/banded-donkey-kick-2.png",
+    "assets/exercises/guide/banded-donkey-kick-3.png"
+   ]
+  },
+  {
+   "id": 250,
+   "slug": "banded-fire-hydrant",
+   "name": "Banded Fire Hydrant",
+   "nameAr": "فاير هايدرانت بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-fire-hydrant.png",
+   "frames": [
+    "assets/exercises/guide/banded-fire-hydrant.png",
+    "assets/exercises/guide/banded-fire-hydrant-2.png",
+    "assets/exercises/guide/banded-fire-hydrant-3.png"
+   ]
+  },
+  {
+   "id": 251,
+   "slug": "banded-kickback",
+   "name": "Banded Kickback",
+   "nameAr": "كيك باك بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-kickback.png",
+   "frames": [
+    "assets/exercises/guide/banded-kickback.png",
+    "assets/exercises/guide/banded-kickback-2.png",
+    "assets/exercises/guide/banded-kickback-3.png"
+   ]
+  },
+  {
+   "id": 252,
+   "slug": "banded-standing-hip-abduction",
+   "name": "Banded Standing Hip Abduction",
+   "nameAr": "فتح الحوض واقف بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-standing-hip-abduction.png",
+   "frames": [
+    "assets/exercises/guide/banded-standing-hip-abduction.png",
+    "assets/exercises/guide/banded-standing-hip-abduction-2.png",
+    "assets/exercises/guide/banded-standing-hip-abduction-3.png"
+   ]
+  },
+  {
+   "id": 253,
+   "slug": "banded-seated-hip-abduction",
+   "name": "Banded Seated Hip Abduction",
+   "nameAr": "فتح الحوض قاعد بالاستيك",
+   "group": "glutes",
+   "muscle": "Glutes",
+   "secondary": [
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-seated-hip-abduction.png",
+   "frames": [
+    "assets/exercises/guide/banded-seated-hip-abduction.png",
+    "assets/exercises/guide/banded-seated-hip-abduction-2.png",
+    "assets/exercises/guide/banded-seated-hip-abduction-3.png"
+   ]
+  },
+  {
+   "id": 254,
+   "slug": "band-pull-apart",
+   "name": "Band Pull-Apart",
+   "nameAr": "شد الاستيك للجناب",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/band-pull-apart.png",
+   "frames": [
+    "assets/exercises/guide/band-pull-apart.png",
+    "assets/exercises/guide/band-pull-apart-2.png",
+    "assets/exercises/guide/band-pull-apart-3.png"
+   ]
+  },
+  {
+   "id": 255,
+   "slug": "banded-face-pull",
+   "name": "Banded Face Pull",
+   "nameAr": "فيس بول بالاستيك",
+   "group": "back",
+   "muscle": "Upper Back",
+   "secondary": [
+    "Rear Delts",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-face-pull.png",
+   "frames": [
+    "assets/exercises/guide/banded-face-pull.png",
+    "assets/exercises/guide/banded-face-pull-2.png",
+    "assets/exercises/guide/banded-face-pull-3.png"
+   ]
+  },
+  {
+   "id": 256,
+   "slug": "banded-row",
+   "name": "Banded Row",
+   "nameAr": "تجديف بالاستيك",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Biceps",
+    "Upper Back"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-row.png",
+   "frames": [
+    "assets/exercises/guide/banded-row.png",
+    "assets/exercises/guide/banded-row-2.png",
+    "assets/exercises/guide/banded-row-3.png"
+   ]
+  },
+  {
+   "id": 257,
+   "slug": "banded-lat-pulldown",
+   "name": "Banded Lat Pulldown",
+   "nameAr": "سحب عالي بالاستيك",
+   "group": "back",
+   "muscle": "Lats",
+   "secondary": [
+    "Biceps",
+    "Core"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-lat-pulldown.png",
+   "frames": [
+    "assets/exercises/guide/banded-lat-pulldown.png",
+    "assets/exercises/guide/banded-lat-pulldown-2.png",
+    "assets/exercises/guide/banded-lat-pulldown-3.png"
+   ]
+  },
+  {
+   "id": 258,
+   "slug": "banded-pallof-press",
+   "name": "Banded Pallof Press",
+   "nameAr": "بالوف برس بالاستيك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-pallof-press.png",
+   "frames": [
+    "assets/exercises/guide/banded-pallof-press.png",
+    "assets/exercises/guide/banded-pallof-press-2.png",
+    "assets/exercises/guide/banded-pallof-press-3.png"
+   ]
+  },
+  {
+   "id": 259,
+   "slug": "banded-woodchop",
+   "name": "Banded Woodchop",
+   "nameAr": "قطع الخشب بالاستيك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Glutes"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-woodchop.png",
+   "frames": [
+    "assets/exercises/guide/banded-woodchop.png",
+    "assets/exercises/guide/banded-woodchop-2.png",
+    "assets/exercises/guide/banded-woodchop-3.png"
+   ]
+  },
+  {
+   "id": 260,
+   "slug": "banded-dead-bug",
+   "name": "Banded Dead Bug",
+   "nameAr": "ديد باج بالاستيك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Resistance Band"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/banded-dead-bug.png",
+   "frames": [
+    "assets/exercises/guide/banded-dead-bug.png",
+    "assets/exercises/guide/banded-dead-bug-2.png",
+    "assets/exercises/guide/banded-dead-bug-3.png"
+   ]
+  },
+  {
+   "id": 261,
+   "slug": "hollow-body-hold",
+   "name": "Hollow Body Hold",
+   "nameAr": "ثبات هولو",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hollow-body-hold.png",
+   "frames": [
+    "assets/exercises/guide/hollow-body-hold.png",
+    "assets/exercises/guide/hollow-body-hold-2.png",
+    "assets/exercises/guide/hollow-body-hold-3.png"
+   ]
+  },
+  {
+   "id": 262,
+   "slug": "hollow-rock",
+   "name": "Hollow Rock",
+   "nameAr": "هولو روك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/hollow-rock.png",
+   "frames": [
+    "assets/exercises/guide/hollow-rock.png",
+    "assets/exercises/guide/hollow-rock-2.png",
+    "assets/exercises/guide/hollow-rock-3.png"
+   ]
+  },
+  {
+   "id": 263,
+   "slug": "v-up",
+   "name": "V-Up",
+   "nameAr": "في أب",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/v-up.png",
+   "frames": [
+    "assets/exercises/guide/v-up.png",
+    "assets/exercises/guide/v-up-2.png",
+    "assets/exercises/guide/v-up-3.png"
+   ]
+  },
+  {
+   "id": 264,
+   "slug": "flutter-kick",
+   "name": "Flutter Kick",
+   "nameAr": "رفس الرجلين",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/flutter-kick.png",
+   "frames": [
+    "assets/exercises/guide/flutter-kick.png",
+    "assets/exercises/guide/flutter-kick-2.png",
+    "assets/exercises/guide/flutter-kick-3.png"
+   ]
+  },
+  {
+   "id": 265,
+   "slug": "lying-leg-raise",
+   "name": "Lying Leg Raise",
+   "nameAr": "رفع الرجل وانت نايم",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lying-leg-raise.png",
+   "frames": [
+    "assets/exercises/guide/lying-leg-raise.png",
+    "assets/exercises/guide/lying-leg-raise-2.png",
+    "assets/exercises/guide/lying-leg-raise-3.png"
+   ]
+  },
+  {
+   "id": 266,
+   "slug": "toe-touch",
+   "name": "Toe Touch",
+   "nameAr": "لمس الصوابع",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/toe-touch.png",
+   "frames": [
+    "assets/exercises/guide/toe-touch.png",
+    "assets/exercises/guide/toe-touch-2.png",
+    "assets/exercises/guide/toe-touch-3.png"
+   ]
+  },
+  {
+   "id": 267,
+   "slug": "heel-tap",
+   "name": "Heel Tap",
+   "nameAr": "لمس الكعب",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/heel-tap.png",
+   "frames": [
+    "assets/exercises/guide/heel-tap.png",
+    "assets/exercises/guide/heel-tap-2.png",
+    "assets/exercises/guide/heel-tap-3.png"
+   ]
+  },
+  {
+   "id": 268,
+   "slug": "plank-shoulder-tap",
+   "name": "Plank Shoulder Tap",
+   "nameAr": "بلانك مع لمس الكتف",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Chest"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/plank-shoulder-tap.png",
+   "frames": [
+    "assets/exercises/guide/plank-shoulder-tap.png",
+    "assets/exercises/guide/plank-shoulder-tap-2.png",
+    "assets/exercises/guide/plank-shoulder-tap-3.png"
+   ]
+  },
+  {
+   "id": 269,
+   "slug": "plank-jack",
+   "name": "Plank Jack",
+   "nameAr": "بلانك جاك",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/plank-jack.png",
+   "frames": [
+    "assets/exercises/guide/plank-jack.png",
+    "assets/exercises/guide/plank-jack-2.png",
+    "assets/exercises/guide/plank-jack-3.png"
+   ]
+  },
+  {
+   "id": 270,
+   "slug": "bear-plank",
+   "name": "Bear Plank",
+   "nameAr": "بلانك الدب",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bear-plank.png",
+   "frames": [
+    "assets/exercises/guide/bear-plank.png",
+    "assets/exercises/guide/bear-plank-2.png",
+    "assets/exercises/guide/bear-plank-3.png"
+   ]
+  },
+  {
+   "id": 271,
+   "slug": "bear-crawl",
+   "name": "Bear Crawl",
+   "nameAr": "زحف الدب",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Quads",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/bear-crawl.png",
+   "frames": [
+    "assets/exercises/guide/bear-crawl.png",
+    "assets/exercises/guide/bear-crawl-2.png",
+    "assets/exercises/guide/bear-crawl-3.png"
+   ]
+  },
+  {
+   "id": 272,
+   "slug": "crab-walk",
+   "name": "Crab Walk",
+   "nameAr": "مشي السلطعون",
+   "group": "triceps",
+   "muscle": "Triceps",
+   "secondary": [
+    "Glutes",
+    "Core",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/crab-walk.png",
+   "frames": [
+    "assets/exercises/guide/crab-walk.png",
+    "assets/exercises/guide/crab-walk-2.png",
+    "assets/exercises/guide/crab-walk-3.png"
+   ]
+  },
+  {
+   "id": 273,
+   "slug": "inchworm",
+   "name": "Inchworm",
+   "nameAr": "دودة القياس",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Hamstrings",
+    "Chest"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/inchworm.png",
+   "frames": [
+    "assets/exercises/guide/inchworm.png",
+    "assets/exercises/guide/inchworm-2.png",
+    "assets/exercises/guide/inchworm-3.png"
+   ]
+  },
+  {
+   "id": 274,
+   "slug": "l-sit-hold",
+   "name": "L-Sit Hold",
+   "nameAr": "ثبات L",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Triceps",
+    "Quads",
+    "Shoulders"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/l-sit-hold.png",
+   "frames": [
+    "assets/exercises/guide/l-sit-hold.png",
+    "assets/exercises/guide/l-sit-hold-2.png",
+    "assets/exercises/guide/l-sit-hold-3.png"
+   ]
+  },
+  {
+   "id": 275,
+   "slug": "seated-knee-tuck",
+   "name": "Seated Knee Tuck",
+   "nameAr": "ضم الركبة وانت قاعد",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seated-knee-tuck.png",
+   "frames": [
+    "assets/exercises/guide/seated-knee-tuck.png",
+    "assets/exercises/guide/seated-knee-tuck-2.png",
+    "assets/exercises/guide/seated-knee-tuck-3.png"
+   ]
+  },
+  {
+   "id": 276,
+   "slug": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "nameAr": "بلانك جانبي بنزول الحوض",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Shoulders",
+    "Glutes"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/side-plank-hip-dip.png",
+   "frames": [
+    "assets/exercises/guide/side-plank-hip-dip.png",
+    "assets/exercises/guide/side-plank-hip-dip-2.png",
+    "assets/exercises/guide/side-plank-hip-dip-3.png"
+   ]
+  },
+  {
+   "id": 277,
+   "slug": "copenhagen-plank",
+   "name": "Copenhagen Plank",
+   "nameAr": "بلانك كوبنهاجن",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Quads",
+    "Glutes"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/copenhagen-plank.png",
+   "frames": [
+    "assets/exercises/guide/copenhagen-plank.png",
+    "assets/exercises/guide/copenhagen-plank-2.png",
+    "assets/exercises/guide/copenhagen-plank-3.png"
+   ]
+  },
+  {
+   "id": 278,
+   "slug": "dragon-flag",
+   "name": "Dragon Flag",
+   "nameAr": "علم التنين",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Lats",
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/dragon-flag.png",
+   "frames": [
+    "assets/exercises/guide/dragon-flag.png",
+    "assets/exercises/guide/dragon-flag-2.png",
+    "assets/exercises/guide/dragon-flag-3.png"
+   ]
+  },
+  {
+   "id": 279,
+   "slug": "burpee",
+   "name": "Burpee",
+   "nameAr": "بيربي",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Chest",
+    "Shoulders",
+    "Core",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/burpee.png",
+   "frames": [
+    "assets/exercises/guide/burpee.png",
+    "assets/exercises/guide/burpee-2.png",
+    "assets/exercises/guide/burpee-3.png"
+   ]
+  },
+  {
+   "id": 280,
+   "slug": "half-burpee",
+   "name": "Half Burpee",
+   "nameAr": "نص بيربي",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Legs",
+    "Shoulders",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/half-burpee.png",
+   "frames": [
+    "assets/exercises/guide/half-burpee.png",
+    "assets/exercises/guide/half-burpee-2.png",
+    "assets/exercises/guide/half-burpee-3.png"
+   ]
+  },
+  {
+   "id": 281,
+   "slug": "squat-thrust",
+   "name": "Squat Thrust",
+   "nameAr": "سكوات ثرست",
+   "group": "abs",
+   "muscle": "Core",
+   "secondary": [
+    "Legs",
+    "Shoulders",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/squat-thrust.png",
+   "frames": [
+    "assets/exercises/guide/squat-thrust.png",
+    "assets/exercises/guide/squat-thrust-2.png",
+    "assets/exercises/guide/squat-thrust-3.png"
+   ]
+  },
+  {
+   "id": 282,
+   "slug": "high-knees",
+   "name": "High Knees",
+   "nameAr": "جري بركبة عالية",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Core",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/high-knees.png",
+   "frames": [
+    "assets/exercises/guide/high-knees.png",
+    "assets/exercises/guide/high-knees-2.png",
+    "assets/exercises/guide/high-knees-3.png"
+   ]
+  },
+  {
+   "id": 283,
+   "slug": "jumping-jack",
+   "name": "Jumping Jack",
+   "nameAr": "جامبينج جاك",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Shoulders",
+    "Calves",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/jumping-jack.png",
+   "frames": [
+    "assets/exercises/guide/jumping-jack.png",
+    "assets/exercises/guide/jumping-jack-2.png",
+    "assets/exercises/guide/jumping-jack-3.png"
+   ]
+  },
+  {
+   "id": 284,
+   "slug": "skater-hop",
+   "name": "Skater Hop",
+   "nameAr": "نط المتزلج",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Glutes",
+    "Calves",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/skater-hop.png",
+   "frames": [
+    "assets/exercises/guide/skater-hop.png",
+    "assets/exercises/guide/skater-hop-2.png",
+    "assets/exercises/guide/skater-hop-3.png"
+   ]
+  },
+  {
+   "id": 285,
+   "slug": "lateral-shuffle",
+   "name": "Lateral Shuffle",
+   "nameAr": "تحرك جانبي سريع",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Glutes",
+    "Calves",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/lateral-shuffle.png",
+   "frames": [
+    "assets/exercises/guide/lateral-shuffle.png",
+    "assets/exercises/guide/lateral-shuffle-2.png",
+    "assets/exercises/guide/lateral-shuffle-3.png"
+   ]
+  },
+  {
+   "id": 286,
+   "slug": "fast-feet",
+   "name": "Fast Feet",
+   "nameAr": "خطوات سريعة",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [
+    "Legs",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/fast-feet.png",
+   "frames": [
+    "assets/exercises/guide/fast-feet.png",
+    "assets/exercises/guide/fast-feet-2.png",
+    "assets/exercises/guide/fast-feet-3.png"
+   ]
+  },
+  {
+   "id": 287,
+   "slug": "sprawl",
+   "name": "Sprawl",
+   "nameAr": "سبرول",
+   "group": "legs",
+   "muscle": "Legs",
+   "secondary": [
+    "Core",
+    "Shoulders",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "bodyweight_reps",
+   "isStretch": false,
+   "image": "assets/exercises/guide/sprawl.png",
+   "frames": [
+    "assets/exercises/guide/sprawl.png",
+    "assets/exercises/guide/sprawl-2.png",
+    "assets/exercises/guide/sprawl-3.png"
+   ]
+  },
+  {
+   "id": 288,
+   "slug": "seal-jack",
+   "name": "Seal Jack",
+   "nameAr": "سيل جاك",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Legs",
+    "Cardio"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": false,
+   "image": "assets/exercises/guide/seal-jack.png",
+   "frames": [
+    "assets/exercises/guide/seal-jack.png",
+    "assets/exercises/guide/seal-jack-2.png",
+    "assets/exercises/guide/seal-jack-3.png"
+   ]
+  },
+  {
+   "id": 289,
+   "slug": "cat-cow-stretch",
+   "name": "Cat-Cow Stretch",
+   "nameAr": "تمدد القطة والبقرة",
+   "group": "legs",
+   "muscle": "Mobility",
+   "secondary": [
+    "Back",
+    "Core"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/cat-cow-stretch.png",
+   "frames": [
+    "assets/exercises/guide/cat-cow-stretch.png",
+    "assets/exercises/guide/cat-cow-stretch-2.png",
+    "assets/exercises/guide/cat-cow-stretch-3.png"
+   ]
+  },
+  {
+   "id": 290,
+   "slug": "arm-circles",
+   "name": "Arm Circles",
+   "nameAr": "دوائر الدراع",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Chest",
+    "Upper Back",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/arm-circles.png",
+   "frames": [
+    "assets/exercises/guide/arm-circles.png",
+    "assets/exercises/guide/arm-circles-2.png",
+    "assets/exercises/guide/arm-circles-3.png"
+   ]
+  },
+  {
+   "id": 291,
+   "slug": "worlds-greatest-stretch",
+   "name": "World's Greatest Stretch",
+   "nameAr": "أحسن تمدد في العالم",
+   "group": "legs",
+   "muscle": "Mobility",
+   "secondary": [
+    "Hips",
+    "Hamstrings",
+    "Upper Back"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/worlds-greatest-stretch.png",
+   "frames": [
+    "assets/exercises/guide/worlds-greatest-stretch.png",
+    "assets/exercises/guide/worlds-greatest-stretch-2.png",
+    "assets/exercises/guide/worlds-greatest-stretch-3.png"
+   ]
+  },
+  {
+   "id": 292,
+   "slug": "leg-swings-stretch",
+   "name": "Leg Swings",
+   "nameAr": "تمدد تمرير الرجل",
+   "group": "legs",
+   "muscle": "Mobility",
+   "secondary": [
+    "Hips",
+    "Hamstrings",
+    "Quads"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/leg-swings-stretch.png",
+   "frames": [
+    "assets/exercises/guide/leg-swings-stretch.png",
+    "assets/exercises/guide/leg-swings-stretch-2.png",
+    "assets/exercises/guide/leg-swings-stretch-3.png"
+   ]
+  },
+  {
+   "id": 293,
+   "slug": "torso-twist-stretch",
+   "name": "Torso Twists",
+   "nameAr": "تمدد لف الجذع",
+   "group": "legs",
+   "muscle": "Mobility",
+   "secondary": [
+    "Core",
+    "Back"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/torso-twist-stretch.png",
+   "frames": [
+    "assets/exercises/guide/torso-twist-stretch.png",
+    "assets/exercises/guide/torso-twist-stretch-2.png",
+    "assets/exercises/guide/torso-twist-stretch-3.png"
+   ]
+  },
+  {
+   "id": 294,
+   "slug": "doorway-chest-stretch",
+   "name": "Doorway Chest Stretch",
+   "nameAr": "تمدد الصدر على إطار الباب",
+   "group": "chest",
+   "muscle": "Chest",
+   "secondary": [
+    "Shoulders",
+    "Mobility"
+   ],
+   "equipment": [
+    "Doorway"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/doorway-chest-stretch.png",
+   "frames": [
+    "assets/exercises/guide/doorway-chest-stretch.png",
+    "assets/exercises/guide/doorway-chest-stretch-2.png",
+    "assets/exercises/guide/doorway-chest-stretch-3.png"
+   ]
+  },
+  {
+   "id": 295,
+   "slug": "childs-pose",
+   "name": "Child's Pose",
+   "nameAr": "وضعية الطفل",
+   "group": "back",
+   "muscle": "Back",
+   "secondary": [
+    "Shoulders",
+    "Hips",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/childs-pose.png",
+   "frames": [
+    "assets/exercises/guide/childs-pose.png",
+    "assets/exercises/guide/childs-pose-2.png",
+    "assets/exercises/guide/childs-pose-3.png"
+   ]
+  },
+  {
+   "id": 296,
+   "slug": "kneeling-hip-flexor-stretch",
+   "name": "Kneeling Hip Flexor Stretch",
+   "nameAr": "تمدد قابض الفخذ على ركبة",
+   "group": "legs",
+   "muscle": "Hips",
+   "secondary": [
+    "Quads",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/kneeling-hip-flexor-stretch.png",
+   "frames": [
+    "assets/exercises/guide/kneeling-hip-flexor-stretch.png",
+    "assets/exercises/guide/kneeling-hip-flexor-stretch-2.png",
+    "assets/exercises/guide/kneeling-hip-flexor-stretch-3.png"
+   ]
+  },
+  {
+   "id": 297,
+   "slug": "hamstring-stretch",
+   "name": "Hamstring Stretch",
+   "nameAr": "تمدد الفخذ الخلفي",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Calves",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/hamstring-stretch.png",
+   "frames": [
+    "assets/exercises/guide/hamstring-stretch.png",
+    "assets/exercises/guide/hamstring-stretch-2.png",
+    "assets/exercises/guide/hamstring-stretch-3.png"
+   ]
+  },
+  {
+   "id": 298,
+   "slug": "standing-quad-stretch",
+   "name": "Standing Quad Stretch",
+   "nameAr": "تمدد الفخذ الأمامي واقف",
+   "group": "legs",
+   "muscle": "Quads",
+   "secondary": [
+    "Hips",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/standing-quad-stretch.png",
+   "frames": [
+    "assets/exercises/guide/standing-quad-stretch.png",
+    "assets/exercises/guide/standing-quad-stretch-2.png",
+    "assets/exercises/guide/standing-quad-stretch-3.png"
+   ]
+  },
+  {
+   "id": 299,
+   "slug": "seated-forward-fold-stretch",
+   "name": "Seated Forward Fold",
+   "nameAr": "الانحناء للامام وانت قاعد",
+   "group": "legs",
+   "muscle": "Hamstrings",
+   "secondary": [
+    "Back",
+    "Calves",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/seated-forward-fold-stretch.png",
+   "frames": [
+    "assets/exercises/guide/seated-forward-fold-stretch.png",
+    "assets/exercises/guide/seated-forward-fold-stretch-2.png",
+    "assets/exercises/guide/seated-forward-fold-stretch-3.png"
+   ]
+  },
+  {
+   "id": 300,
+   "slug": "cross-body-shoulder-stretch",
+   "name": "Cross-Body Shoulder Stretch",
+   "nameAr": "تمدد الكتف أمام الجسم",
+   "group": "shoulders",
+   "muscle": "Shoulders",
+   "secondary": [
+    "Upper Back",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/cross-body-shoulder-stretch.png",
+   "frames": [
+    "assets/exercises/guide/cross-body-shoulder-stretch.png",
+    "assets/exercises/guide/cross-body-shoulder-stretch-2.png",
+    "assets/exercises/guide/cross-body-shoulder-stretch-3.png"
+   ]
+  },
+  {
+   "id": 301,
+   "slug": "wall-calf-stretch",
+   "name": "Wall Calf Stretch",
+   "nameAr": "تمدد السمانة على الحيطة",
+   "group": "calves",
+   "muscle": "Calves",
+   "secondary": [
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/wall-calf-stretch.png",
+   "frames": [
+    "assets/exercises/guide/wall-calf-stretch.png",
+    "assets/exercises/guide/wall-calf-stretch-2.png",
+    "assets/exercises/guide/wall-calf-stretch-3.png"
+   ]
+  },
+  {
+   "id": 302,
+   "slug": "butterfly-stretch",
+   "name": "Butterfly Stretch",
+   "nameAr": "تمدد الفراشة",
+   "group": "legs",
+   "muscle": "Hips",
+   "secondary": [
+    "Groin",
+    "Mobility"
+   ],
+   "equipment": [
+    "Bodyweight"
+   ],
+   "type": "duration",
+   "isStretch": true,
+   "image": "assets/exercises/guide/butterfly-stretch.png",
+   "frames": [
+    "assets/exercises/guide/butterfly-stretch.png",
+    "assets/exercises/guide/butterfly-stretch-2.png",
+    "assets/exercises/guide/butterfly-stretch-3.png"
+   ]
+  }
+ ]
+}

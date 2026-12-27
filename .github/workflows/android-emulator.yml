@@ -1,0 +1,120 @@
+name: The app on an Android emulator, against the Firebase emulators
+
+# The one run that proves the database path on the platform the app ships on.
+# It holds its own Firestore and auth emulators on the runner, with the repo's
+# rules, so nothing touches the owner's project and nothing is asked of him.
+#
+# Kept separate from the release build: this one is slow (an emulator boots,
+# the app installs) and a red run here must never block a handover build.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    name: Ads flow on an Android device
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install the Firebase CLI
+        # Pinned: the newest CLI refuses Java below 21 and the emulator jar is
+        # downloaded once here rather than inside a timed step.
+        run: |
+          npm i -g firebase-tools@13.35.1
+          firebase setup:emulators:firestore
+
+      - name: Start the Firebase emulators with the shipped rules
+        # The rules file is copied next to the emulator config and checked
+        # against the repo's own copy first, so the text under test is the text
+        # the app ships with.
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fb
+          cp firestore.rules /tmp/fb/firestore.rules
+          A="$(sha256sum firestore.rules | cut -d' ' -f1)"
+          B="$(sha256sum /tmp/fb/firestore.rules | cut -d' ' -f1)"
+          test "$A" = "$B"
+          cat > /tmp/fb/firebase.json <<'JSON'
+          {
+            "firestore": { "rules": "firestore.rules" },
+            "emulators": {
+              "firestore": { "port": 8181, "host": "127.0.0.1" },
+              "auth": { "port": 9199, "host": "127.0.0.1" },
+              "ui": { "enabled": false },
+              "singleProjectMode": true
+            }
+          }
+          JSON
+          cd /tmp/fb
+          nohup firebase emulators:start --only firestore,auth \
+            --project gymreach-app-eg --config firebase.json > /tmp/fb/emu.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8181/ >/dev/null && curl -sf http://127.0.0.1:9199/ >/dev/null; then
+              echo "emulators up"; break
+            fi
+            sleep 2
+          done
+          tail -5 /tmp/fb/emu.log
+
+      - name: Seed an admin and a member
+        # The owners document is written with the emulator's rules-bypassing
+        # token, which is how a real admin is made: by hand, never by a client.
+        run: |
+          set -euo pipefail
+          KEY=fake-key
+          ADMIN=$(curl -s -X POST -H 'Content-Type: application/json' \
+            -d '{"email":"admin@test.local","password":"Passw0rd-test","returnSecureToken":true}' \
+            "http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1/accounts:signUp?key=$KEY")
+          MEMBER=$(curl -s -X POST -H 'Content-Type: application/json' \
+            -d '{"email":"member@test.local","password":"Passw0rd-test","returnSecureToken":true}' \
+            "http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1/accounts:signUp?key=$KEY")
+          AUID=$(echo "$ADMIN" | python3 -c 'import json,sys;print(json.load(sys.stdin)["localId"])')
+          echo "admin uid $AUID"
+          curl -s -X PATCH -H 'Content-Type: application/json' -H 'Authorization: Bearer owner' \
+            -d '{"fields":{"role":{"stringValue":"platformAdmin"}}}' \
+            "http://127.0.0.1:8181/v1/projects/gymreach-app-eg/databases/(default)/documents/owners/$AUID"
+          echo "member uid $(echo "$MEMBER" | python3 -c 'import json,sys;print(json.load(sys.stdin)["localId"])')"
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Run the ads flow on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          # 10.0.2.2 is the runner as seen from inside the Android emulator.
+          script: |
+            flutter test integration_test/ads_flow_test.dart -d emulator-5554 \
+              --dart-define=EMULATOR_HOST=10.0.2.2 \
+              --dart-define=FIRESTORE_PORT=8181 \
+              --dart-define=AUTH_PORT=9199

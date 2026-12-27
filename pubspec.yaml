@@ -1,0 +1,100 @@
+name: gym_reach
+description: Forma Radar customer app - gym discovery, plans and memberships.
+publish_to: "none"
+version: 2.4.95+2492
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Accounts on the real project: sign-up, sign-in and one member document.
+  # Everything else stays on local data until the staged migration reaches it.
+  firebase_core: ^4.1.0
+  firebase_auth: ^6.0.1
+  cloud_firestore: ^6.0.1
+  audioplayers: 6.5.1
+  app_links: 6.4.1
+  image_picker: ^1.2.0
+  path_provider: ^2.1.4
+  # A camera we own: hardware zoom, tap to focus, focus state, and a
+  # full-resolution still. image_picker hands all of that to the system camera
+  # app and gives back a file we cannot influence.
+  camera: ^0.12.2
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.5.3
+  video_player: ^2.14.1
+  url_launcher: ^6.3.0
+  flutter_local_notifications: ^23.0.4
+  crypto: ^3.0.8
+  geolocator: ^14.0.1
+  google_mlkit_text_recognition: ^1.0.3
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  mobile_scanner: ^7.5.1
+  image: 4.13.1
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # Google's sign-in mark, exactly as Google supplies it. Not redrawn: their
+    # branding guidelines cover the mark, the wording and the minimum size.
+    - assets/branding/forma-radar-mark.png
+    # Demo imagery only: pictures that ship with the demo seed so a screen
+    # opens on a photograph instead of an empty frame. Never the path a real
+    # coach's upload is written to.
+    - assets/demo/
+    # The auth backdrop. One clip and its poster frame; swapping the real
+    # footage in is a file swap, not a code change.
+    - assets/video/auth_loop.mp4
+    - assets/video/auth_poster.jpg
+    # Geo ids for ad targeting: countries by ISO code, Egypt down to city.
+    # Generated lists, not typed by hand, so an id is never invented.
+    - assets/geo/countries.json
+    - assets/geo/egypt.json
+    - assets/exercises/catalog.json
+    # One library, one style: Workout Guide's line art (CC BY-SA 4.0), the
+    # first frame of each exercise, with the catalogue and its credit.
+    - assets/exercises/guide.json
+    - assets/exercises/guide/
+    - assets/exercises/UNLICENSE.txt
+    - assets/audio/workout_cue.wav
+
+
+  # Montserrat ships with the app, so type renders offline with no runtime
+  # download. The four files are not in git: tool/fetch_fonts.py writes them
+  # from a pinned upstream commit before `flutter pub get`, in CI and locally.
+  fonts:
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Montserrat-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Montserrat-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Montserrat-Bold.ttf
+          weight: 700
+    # The Arabic face. Montserrat has no Arabic at all, so without this every
+    # Arabic letter was drawn by whatever the phone fell back to, and three
+    # phones showed three faces for the same sentence. Noto Sans Arabic is
+    # geometric enough to sit beside Montserrat, and its three static weights
+    # match the type scale. Licensed under the SIL Open Font License; the text
+    # is at assets/fonts/OFL-NotoSansArabic.txt.
+    - family: Noto Sans Arabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+          weight: 700

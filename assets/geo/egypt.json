@@ -1,0 +1,1905 @@
+{
+  "version": 1,
+  "source": "CAPMAS (Central Agency for Public Mobilization and Statistics) administrative division listing, markaz/kism level, via citypopulation.de/en/egypt/admin/ (2017 census + 2023 estimates, native Arabic names)\nCAPMAS governorate code table (official governorate numbering) via metadata.capmas.gov.eg\nWikipedia: Governorates of Egypt (27 governorates; city-governorates vs markaz system) - en.wikipedia.org/wiki/Governorates_of_Egypt\nAhram Online, 8 Jun 2022: Cabinet approves decree redrawing Cairo's eastern border to include the New Administrative Capital - english.ahram.org.eg/News/467640.aspx\nWikipedia: قائمة المدن المصرية الجديدة (list of Egypt's new cities with their governorates, compiled from New Urban Communities Authority data) - https://ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة",
+  "governorates": [
+    {
+      "id": "cairo",
+      "nameAr": "القاهرة",
+      "nameEn": "Cairo",
+      "cities": [
+        {
+          "id": "cairo-15th-of-may-city",
+          "nameAr": "15 مايو",
+          "nameEn": "15th of May City"
+        },
+        {
+          "id": "cairo-azbakeya",
+          "nameAr": "الأزبكية",
+          "nameEn": "Azbakeya"
+        },
+        {
+          "id": "cairo-el-amiria",
+          "nameAr": "الأميرية",
+          "nameEn": "El Amiria"
+        },
+        {
+          "id": "cairo-bab-el-shaariya",
+          "nameAr": "باب الشعرية",
+          "nameEn": "Bab El Shaariya"
+        },
+        {
+          "id": "cairo-el-basatin",
+          "nameAr": "البساتين",
+          "nameEn": "El Basatin"
+        },
+        {
+          "id": "cairo-bulaq",
+          "nameAr": "بولاق",
+          "nameEn": "Bulaq"
+        },
+        {
+          "id": "cairo-el-tebbin",
+          "nameAr": "التبين",
+          "nameEn": "El Tebbin"
+        },
+        {
+          "id": "cairo-el-gamaliya",
+          "nameAr": "الجمالية",
+          "nameEn": "El Gamaliya"
+        },
+        {
+          "id": "cairo-capital-gardens",
+          "nameAr": "حدائق العاصمة",
+          "nameEn": "Capital Gardens",
+          "note": "New city that post-dates the CAPMAS division list; administered under Cairo Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "cairo-hadayek-el-kobba",
+          "nameAr": "حدائق القبة",
+          "nameEn": "Hadayek El Kobba"
+        },
+        {
+          "id": "cairo-helwan",
+          "nameAr": "حلوان",
+          "nameEn": "Helwan"
+        },
+        {
+          "id": "cairo-el-khalifa",
+          "nameAr": "الخليفة",
+          "nameEn": "El Khalifa"
+        },
+        {
+          "id": "cairo-dar-el-salam",
+          "nameAr": "دار السلام",
+          "nameEn": "Dar El Salam"
+        },
+        {
+          "id": "cairo-el-darb-el-ahmar",
+          "nameAr": "الدرب الأحمر",
+          "nameEn": "El Darb El Ahmar"
+        },
+        {
+          "id": "cairo-rod-el-farag",
+          "nameAr": "روض الفرج",
+          "nameEn": "Rod El Farag"
+        },
+        {
+          "id": "cairo-el-zawya-el-hamra",
+          "nameAr": "الزاوية الحمراء",
+          "nameEn": "El Zawya El Hamra"
+        },
+        {
+          "id": "cairo-zamalek",
+          "nameAr": "الزمالك",
+          "nameEn": "Zamalek"
+        },
+        {
+          "id": "cairo-el-zeitoun",
+          "nameAr": "الزيتون",
+          "nameEn": "El Zeitoun"
+        },
+        {
+          "id": "cairo-el-sahel",
+          "nameAr": "الساحل",
+          "nameEn": "El Sahel"
+        },
+        {
+          "id": "cairo-el-salam",
+          "nameAr": "السلام",
+          "nameEn": "El Salam"
+        },
+        {
+          "id": "cairo-el-sayeda-zeinab",
+          "nameAr": "السيدة زينب",
+          "nameEn": "El Sayeda Zeinab"
+        },
+        {
+          "id": "cairo-shubra",
+          "nameAr": "شبرا",
+          "nameEn": "Shubra"
+        },
+        {
+          "id": "cairo-el-sharabiya",
+          "nameAr": "الشرابية",
+          "nameEn": "El Sharabiya"
+        },
+        {
+          "id": "cairo-el-shorouk",
+          "nameAr": "الشروق",
+          "nameEn": "El Shorouk"
+        },
+        {
+          "id": "cairo-tura",
+          "nameAr": "طره",
+          "nameEn": "Tura"
+        },
+        {
+          "id": "cairo-el-zaher",
+          "nameAr": "الظاهر",
+          "nameEn": "El Zaher"
+        },
+        {
+          "id": "cairo-abdeen",
+          "nameAr": "عابدين",
+          "nameEn": "Abdeen"
+        },
+        {
+          "id": "cairo-new-administrative-capital",
+          "nameAr": "العاصمة الإدارية الجديدة",
+          "nameEn": "New Administrative Capital",
+          "note": "New city, not a CAPMAS district: the eastern boundary of Cairo Governorate was redrawn to include it by Presidential Decree 314/2022."
+        },
+        {
+          "id": "cairo-ain-shams",
+          "nameAr": "عين شمس",
+          "nameEn": "Ain Shams"
+        },
+        {
+          "id": "cairo-city",
+          "nameAr": "القاهرة",
+          "nameEn": "Cairo"
+        },
+        {
+          "id": "cairo-new-cairo",
+          "nameAr": "القاهرة الجديدة",
+          "nameEn": "New Cairo"
+        },
+        {
+          "id": "cairo-qasr-el-nil",
+          "nameAr": "قصر النيل",
+          "nameEn": "Qasr El Nil"
+        },
+        {
+          "id": "cairo-badr-city",
+          "nameAr": "مدينة بدر",
+          "nameEn": "Badr City"
+        },
+        {
+          "id": "cairo-nasr-city",
+          "nameAr": "مدينة نصر",
+          "nameEn": "Nasr City"
+        },
+        {
+          "id": "cairo-el-marg",
+          "nameAr": "المرج",
+          "nameEn": "El Marg"
+        },
+        {
+          "id": "cairo-heliopolis",
+          "nameAr": "مصر الجديدة",
+          "nameEn": "Heliopolis"
+        },
+        {
+          "id": "cairo-old-cairo",
+          "nameAr": "مصر القديمة",
+          "nameEn": "Old Cairo"
+        },
+        {
+          "id": "cairo-el-matareya",
+          "nameAr": "المطرية",
+          "nameEn": "El Matareya"
+        },
+        {
+          "id": "cairo-maadi",
+          "nameAr": "المعادي",
+          "nameEn": "Maadi"
+        },
+        {
+          "id": "cairo-el-maasara",
+          "nameAr": "المعصرة",
+          "nameEn": "El Maasara"
+        },
+        {
+          "id": "cairo-el-mokattam",
+          "nameAr": "المقطم",
+          "nameEn": "El Mokattam"
+        },
+        {
+          "id": "cairo-manshiyat-naser",
+          "nameAr": "منشأة ناصر",
+          "nameEn": "Manshiyat Naser"
+        },
+        {
+          "id": "cairo-el-mosky",
+          "nameAr": "الموسكي",
+          "nameEn": "El Mosky"
+        },
+        {
+          "id": "cairo-el-nozha",
+          "nameAr": "النزهة",
+          "nameEn": "El Nozha"
+        },
+        {
+          "id": "cairo-el-weili",
+          "nameAr": "الوايلي",
+          "nameEn": "El Weili"
+        }
+      ]
+    },
+    {
+      "id": "alexandria",
+      "nameAr": "الإسكندرية",
+      "nameEn": "Alexandria",
+      "cities": [
+        {
+          "id": "alexandria-city",
+          "nameAr": "الإسكندرية",
+          "nameEn": "Alexandria"
+        },
+        {
+          "id": "alexandria-bab-sharqi",
+          "nameAr": "باب شرقي",
+          "nameEn": "Bab Sharqi"
+        },
+        {
+          "id": "alexandria-borg-el-arab",
+          "nameAr": "برج العرب",
+          "nameEn": "Borg El Arab"
+        },
+        {
+          "id": "alexandria-new-borg-el-arab",
+          "nameAr": "برج العرب الجديدة",
+          "nameEn": "New Borg El Arab"
+        },
+        {
+          "id": "alexandria-el-gomrok",
+          "nameAr": "الجمرك",
+          "nameEn": "El Gomrok"
+        },
+        {
+          "id": "alexandria-el-dekheila",
+          "nameAr": "الدخيلة",
+          "nameEn": "El Dekheila"
+        },
+        {
+          "id": "alexandria-el-raml",
+          "nameAr": "الرمل",
+          "nameEn": "El Raml"
+        },
+        {
+          "id": "alexandria-sidi-gaber",
+          "nameAr": "سيدي جابر",
+          "nameEn": "Sidi Gaber"
+        },
+        {
+          "id": "alexandria-el-amreya",
+          "nameAr": "العامرية",
+          "nameEn": "El Amreya"
+        },
+        {
+          "id": "alexandria-el-attarin",
+          "nameAr": "العطارين",
+          "nameEn": "El Attarin"
+        },
+        {
+          "id": "alexandria-karmouz",
+          "nameAr": "كرموز",
+          "nameEn": "Karmouz"
+        },
+        {
+          "id": "alexandria-el-labban",
+          "nameAr": "اللبان",
+          "nameEn": "El Labban"
+        },
+        {
+          "id": "alexandria-moharam-bek",
+          "nameAr": "محرم بك",
+          "nameEn": "Moharam Bek"
+        },
+        {
+          "id": "alexandria-el-montazah",
+          "nameAr": "المنتزة",
+          "nameEn": "El Montazah"
+        },
+        {
+          "id": "alexandria-el-manshiya",
+          "nameAr": "المنشية",
+          "nameEn": "El Manshiya"
+        },
+        {
+          "id": "alexandria-mina-el-basal",
+          "nameAr": "مينا البصل",
+          "nameEn": "Mina El Basal"
+        }
+      ]
+    },
+    {
+      "id": "portsaid",
+      "nameAr": "بورسعيد",
+      "nameEn": "Port Said",
+      "cities": [
+        {
+          "id": "portsaid-city",
+          "nameAr": "بورسعيد",
+          "nameEn": "Port Said"
+        },
+        {
+          "id": "portsaid-port-fouad",
+          "nameAr": "بورفؤاد",
+          "nameEn": "Port Fouad"
+        },
+        {
+          "id": "portsaid-el-ganoub",
+          "nameAr": "الجنوب",
+          "nameEn": "El Ganoub"
+        },
+        {
+          "id": "portsaid-el-zohour",
+          "nameAr": "الزهور",
+          "nameEn": "El Zohour"
+        },
+        {
+          "id": "portsaid-salam-misr",
+          "nameAr": "سلام مصر",
+          "nameEn": "Salam Misr",
+          "note": "New city that post-dates the CAPMAS division list; administered under Port Said Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة). Located on the Sinai side, east of Port Said city."
+        },
+        {
+          "id": "portsaid-el-sharq",
+          "nameAr": "الشرق",
+          "nameEn": "El Sharq"
+        },
+        {
+          "id": "portsaid-el-dawahy",
+          "nameAr": "الضواحي",
+          "nameEn": "El Dawahy"
+        },
+        {
+          "id": "portsaid-el-arab",
+          "nameAr": "العرب",
+          "nameEn": "El Arab"
+        },
+        {
+          "id": "portsaid-mubarak-sharq-el-tafriya",
+          "nameAr": "مبارك - شرق التفريعة",
+          "nameEn": "Mubarak - Sharq El Tafriya"
+        },
+        {
+          "id": "portsaid-el-manakh",
+          "nameAr": "المناخ",
+          "nameEn": "El Manakh"
+        },
+        {
+          "id": "portsaid-el-manasra",
+          "nameAr": "المناصرة",
+          "nameEn": "El Manasra"
+        }
+      ]
+    },
+    {
+      "id": "suez",
+      "nameAr": "السويس",
+      "nameEn": "Suez",
+      "cities": [
+        {
+          "id": "suez-el-arbaeen",
+          "nameAr": "الأربعين",
+          "nameEn": "El Arbaeen"
+        },
+        {
+          "id": "suez-el-ganayen",
+          "nameAr": "الجناين",
+          "nameEn": "El Ganayen"
+        },
+        {
+          "id": "suez-city",
+          "nameAr": "السويس",
+          "nameEn": "Suez"
+        },
+        {
+          "id": "suez-new-suez",
+          "nameAr": "السويس الجديدة",
+          "nameEn": "New Suez",
+          "note": "New city that post-dates the CAPMAS division list; administered under Suez Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "suez-attaka",
+          "nameAr": "عتاقة",
+          "nameEn": "Attaka"
+        },
+        {
+          "id": "suez-faisal",
+          "nameAr": "فيصل",
+          "nameEn": "Faisal"
+        },
+        {
+          "id": "suez-galala-city",
+          "nameAr": "مدينة الجلالة",
+          "nameEn": "Galala City",
+          "note": "New city that post-dates the CAPMAS division list; administered under Suez Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة). On the Galala plateau above the Gulf of Suez."
+        }
+      ]
+    },
+    {
+      "id": "damietta",
+      "nameAr": "دمياط",
+      "nameEn": "Damietta",
+      "cities": [
+        {
+          "id": "damietta-city",
+          "nameAr": "دمياط",
+          "nameEn": "Damietta"
+        },
+        {
+          "id": "damietta-new-damietta",
+          "nameAr": "دمياط الجديدة",
+          "nameEn": "New Damietta"
+        },
+        {
+          "id": "damietta-ras-el-bar",
+          "nameAr": "رأس البر",
+          "nameEn": "Ras El Bar"
+        },
+        {
+          "id": "damietta-el-zarqa",
+          "nameAr": "الزرقا",
+          "nameEn": "El Zarqa"
+        },
+        {
+          "id": "damietta-faraskour",
+          "nameAr": "فارسكور",
+          "nameEn": "Faraskour"
+        },
+        {
+          "id": "damietta-kafr-el-battikh",
+          "nameAr": "كفر البطيخ",
+          "nameEn": "Kafr El Battikh"
+        },
+        {
+          "id": "damietta-kafr-saad",
+          "nameAr": "كفر سعد",
+          "nameEn": "Kafr Saad"
+        }
+      ]
+    },
+    {
+      "id": "dakahlia",
+      "nameAr": "الدقهلية",
+      "nameEn": "Dakahlia",
+      "cities": [
+        {
+          "id": "dakahlia-aga",
+          "nameAr": "أجا",
+          "nameEn": "Aga"
+        },
+        {
+          "id": "dakahlia-belqas",
+          "nameAr": "بلقاس",
+          "nameEn": "Belqas"
+        },
+        {
+          "id": "dakahlia-beni-ebeid",
+          "nameAr": "بني عبيد",
+          "nameEn": "Beni Ebeid"
+        },
+        {
+          "id": "dakahlia-timay-el-amdid",
+          "nameAr": "تمي الأمديد",
+          "nameEn": "Timay El Amdid"
+        },
+        {
+          "id": "dakahlia-el-gamaliya",
+          "nameAr": "الجمالية",
+          "nameEn": "El Gamaliya"
+        },
+        {
+          "id": "dakahlia-gamasa",
+          "nameAr": "جمصة",
+          "nameEn": "Gamasa"
+        },
+        {
+          "id": "dakahlia-dekernes",
+          "nameAr": "دكرنس",
+          "nameEn": "Dekernes"
+        },
+        {
+          "id": "dakahlia-el-senbellawein",
+          "nameAr": "السنبلاوين",
+          "nameEn": "El Senbellawein"
+        },
+        {
+          "id": "dakahlia-sherbin",
+          "nameAr": "شربين",
+          "nameEn": "Sherbin"
+        },
+        {
+          "id": "dakahlia-talkha",
+          "nameAr": "طلخا",
+          "nameEn": "Talkha"
+        },
+        {
+          "id": "dakahlia-el-kurdy",
+          "nameAr": "الكردي",
+          "nameEn": "El Kurdy"
+        },
+        {
+          "id": "dakahlia-mahallat-damanah",
+          "nameAr": "محلة دمنة",
+          "nameEn": "Mahallat Damanah"
+        },
+        {
+          "id": "dakahlia-el-matareya",
+          "nameAr": "المطرية",
+          "nameEn": "El Matareya"
+        },
+        {
+          "id": "dakahlia-manzala",
+          "nameAr": "المنزلة",
+          "nameEn": "Manzala"
+        },
+        {
+          "id": "dakahlia-mansoura",
+          "nameAr": "المنصورة",
+          "nameEn": "Mansoura"
+        },
+        {
+          "id": "dakahlia-new-mansoura",
+          "nameAr": "المنصورة الجديدة",
+          "nameEn": "New Mansoura",
+          "note": "New city that post-dates the CAPMAS division list; administered under Dakahlia Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة). On the Mediterranean coast at Gamasa."
+        },
+        {
+          "id": "dakahlia-minyat-el-nasr",
+          "nameAr": "منية النصر",
+          "nameEn": "Minyat El Nasr"
+        },
+        {
+          "id": "dakahlia-mit-salsil",
+          "nameAr": "ميت سلسيل",
+          "nameEn": "Mit Salsil"
+        },
+        {
+          "id": "dakahlia-mit-ghamr",
+          "nameAr": "ميت غمر",
+          "nameEn": "Mit Ghamr"
+        },
+        {
+          "id": "dakahlia-nabroh",
+          "nameAr": "نبروة",
+          "nameEn": "Nabroh"
+        }
+      ]
+    },
+    {
+      "id": "sharqia",
+      "nameAr": "الشرقية",
+      "nameEn": "Sharqia",
+      "cities": [
+        {
+          "id": "sharqia-el-ibrahimia",
+          "nameAr": "الأبراهيمية",
+          "nameEn": "El Ibrahimia"
+        },
+        {
+          "id": "sharqia-abu-hammad",
+          "nameAr": "أبو حماد",
+          "nameEn": "Abu Hammad"
+        },
+        {
+          "id": "sharqia-abu-kebir",
+          "nameAr": "أبوكبير",
+          "nameEn": "Abu Kebir"
+        },
+        {
+          "id": "sharqia-awlad-saqr",
+          "nameAr": "أولاد صقر",
+          "nameEn": "Awlad Saqr"
+        },
+        {
+          "id": "sharqia-bilbeis",
+          "nameAr": "بلبيس",
+          "nameEn": "Bilbeis"
+        },
+        {
+          "id": "sharqia-el-husseiniya",
+          "nameAr": "الحسينية",
+          "nameEn": "El Husseiniya"
+        },
+        {
+          "id": "sharqia-diarb-negm",
+          "nameAr": "ديرب نجم",
+          "nameEn": "Diarb Negm"
+        },
+        {
+          "id": "sharqia-zagazig",
+          "nameAr": "الزقازيق",
+          "nameEn": "Zagazig"
+        },
+        {
+          "id": "sharqia-new-salhia",
+          "nameAr": "الصالحية الجديدة",
+          "nameEn": "New Salhia"
+        },
+        {
+          "id": "sharqia-san-el-hagar",
+          "nameAr": "صان الحجر",
+          "nameEn": "San El Hagar"
+        },
+        {
+          "id": "sharqia-10th-of-ramadan-city",
+          "nameAr": "العاشر من رمضان",
+          "nameEn": "10th of Ramadan City"
+        },
+        {
+          "id": "sharqia-faqous",
+          "nameAr": "فاقوس",
+          "nameEn": "Faqous"
+        },
+        {
+          "id": "sharqia-el-qurein",
+          "nameAr": "القرين",
+          "nameEn": "El Qurein"
+        },
+        {
+          "id": "sharqia-el-qanayat",
+          "nameAr": "القنايات",
+          "nameEn": "El Qanayat"
+        },
+        {
+          "id": "sharqia-kafr-saqr",
+          "nameAr": "كفر صقر",
+          "nameEn": "Kafr Saqr"
+        },
+        {
+          "id": "sharqia-mashtoul-el-souq",
+          "nameAr": "مشتول السوق",
+          "nameEn": "Mashtoul El Souq"
+        },
+        {
+          "id": "sharqia-monshaat-abu-omar",
+          "nameAr": "منشأة أبو عمر",
+          "nameEn": "Monshaat Abu Omar"
+        },
+        {
+          "id": "sharqia-minya-el-qamh",
+          "nameAr": "منيا القمح",
+          "nameEn": "Minya El Qamh"
+        },
+        {
+          "id": "sharqia-hehia",
+          "nameAr": "ههيا",
+          "nameEn": "Hehia"
+        }
+      ]
+    },
+    {
+      "id": "qalyubia",
+      "nameAr": "القليوبية",
+      "nameEn": "Qalyubia",
+      "cities": [
+        {
+          "id": "qalyubia-banha",
+          "nameAr": "بنها",
+          "nameEn": "Banha"
+        },
+        {
+          "id": "qalyubia-el-khanka",
+          "nameAr": "الخانكة",
+          "nameEn": "El Khanka"
+        },
+        {
+          "id": "qalyubia-el-khosous",
+          "nameAr": "الخصوص",
+          "nameEn": "El Khosous"
+        },
+        {
+          "id": "qalyubia-shubra-el-kheima",
+          "nameAr": "شبرا الخيمة",
+          "nameEn": "Shubra El Kheima"
+        },
+        {
+          "id": "qalyubia-shibin-el-qanater",
+          "nameAr": "شبين القناطر",
+          "nameEn": "Shibin El Qanater"
+        },
+        {
+          "id": "qalyubia-toukh",
+          "nameAr": "طوخ",
+          "nameEn": "Toukh"
+        },
+        {
+          "id": "qalyubia-el-obour",
+          "nameAr": "العبور",
+          "nameEn": "El Obour"
+        },
+        {
+          "id": "qalyubia-new-obour",
+          "nameAr": "العبور الجديدة",
+          "nameEn": "New Obour",
+          "note": "New city that post-dates the CAPMAS division list; administered under Qalyubia Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "qalyubia-qalyub",
+          "nameAr": "قليوب",
+          "nameEn": "Qalyub"
+        },
+        {
+          "id": "qalyubia-el-qanater-el-khayreya",
+          "nameAr": "القناطر الخيرية",
+          "nameEn": "El Qanater El Khayreya"
+        },
+        {
+          "id": "qalyubia-qaha",
+          "nameAr": "قها",
+          "nameEn": "Qaha"
+        },
+        {
+          "id": "qalyubia-kafr-shukr",
+          "nameAr": "كفر شكر",
+          "nameEn": "Kafr Shukr"
+        }
+      ]
+    },
+    {
+      "id": "kafrelsheikh",
+      "nameAr": "كفر الشيخ",
+      "nameEn": "Kafr El Sheikh",
+      "cities": [
+        {
+          "id": "kafrelsheikh-el-borullus",
+          "nameAr": "البرلس",
+          "nameEn": "El Borullus"
+        },
+        {
+          "id": "kafrelsheikh-bila",
+          "nameAr": "بيلا",
+          "nameEn": "Bila"
+        },
+        {
+          "id": "kafrelsheikh-el-hamool",
+          "nameAr": "الحامول",
+          "nameEn": "El Hamool"
+        },
+        {
+          "id": "kafrelsheikh-desouk",
+          "nameAr": "دسوق",
+          "nameEn": "Desouk"
+        },
+        {
+          "id": "kafrelsheikh-el-riyadh",
+          "nameAr": "الرياض",
+          "nameEn": "El Riyadh"
+        },
+        {
+          "id": "kafrelsheikh-sidi-salem",
+          "nameAr": "سيدي سالم",
+          "nameEn": "Sidi Salem"
+        },
+        {
+          "id": "kafrelsheikh-fuwwah",
+          "nameAr": "فوه",
+          "nameEn": "Fuwwah"
+        },
+        {
+          "id": "kafrelsheikh-qallin",
+          "nameAr": "قلين",
+          "nameEn": "Qallin"
+        },
+        {
+          "id": "kafrelsheikh-city",
+          "nameAr": "كفر الشيخ",
+          "nameEn": "Kafr El Sheikh"
+        },
+        {
+          "id": "kafrelsheikh-metoubes",
+          "nameAr": "مطوبس",
+          "nameEn": "Metoubes"
+        }
+      ]
+    },
+    {
+      "id": "gharbia",
+      "nameAr": "الغربية",
+      "nameEn": "Gharbia",
+      "cities": [
+        {
+          "id": "gharbia-basyoun",
+          "nameAr": "بسيون",
+          "nameEn": "Basyoun"
+        },
+        {
+          "id": "gharbia-zefta",
+          "nameAr": "زفتي",
+          "nameEn": "Zefta"
+        },
+        {
+          "id": "gharbia-samannoud",
+          "nameAr": "سمنود",
+          "nameEn": "Samannoud"
+        },
+        {
+          "id": "gharbia-el-santa",
+          "nameAr": "السنطة",
+          "nameEn": "El Santa"
+        },
+        {
+          "id": "gharbia-tanta",
+          "nameAr": "طنطا",
+          "nameEn": "Tanta"
+        },
+        {
+          "id": "gharbia-qutour",
+          "nameAr": "قطور",
+          "nameEn": "Qutour"
+        },
+        {
+          "id": "gharbia-kafr-el-zayat",
+          "nameAr": "كفر الزيات",
+          "nameEn": "Kafr El Zayat"
+        },
+        {
+          "id": "gharbia-el-mahalla-el-kubra",
+          "nameAr": "المحلة الكبري",
+          "nameEn": "El Mahalla El Kubra"
+        }
+      ]
+    },
+    {
+      "id": "monufia",
+      "nameAr": "المنوفية",
+      "nameEn": "Monufia",
+      "cities": [
+        {
+          "id": "monufia-ashmoun",
+          "nameAr": "أشمون",
+          "nameEn": "Ashmoun"
+        },
+        {
+          "id": "monufia-el-bagour",
+          "nameAr": "الباجور",
+          "nameEn": "El Bagour"
+        },
+        {
+          "id": "monufia-birket-el-sab",
+          "nameAr": "بركة السبع",
+          "nameEn": "Birket El Sab"
+        },
+        {
+          "id": "monufia-tala",
+          "nameAr": "تلا",
+          "nameEn": "Tala"
+        },
+        {
+          "id": "monufia-sadat-city",
+          "nameAr": "السادات",
+          "nameEn": "Sadat City"
+        },
+        {
+          "id": "monufia-sirs-el-layan",
+          "nameAr": "سرس الليانة",
+          "nameEn": "Sirs El Layan"
+        },
+        {
+          "id": "monufia-shibin-el-kom",
+          "nameAr": "شبين الكوم",
+          "nameEn": "Shibin El Kom"
+        },
+        {
+          "id": "monufia-el-shohada",
+          "nameAr": "الشهداء",
+          "nameEn": "El Shohada"
+        },
+        {
+          "id": "monufia-quweisna",
+          "nameAr": "قويسنا",
+          "nameEn": "Quweisna"
+        },
+        {
+          "id": "monufia-menouf",
+          "nameAr": "منوف",
+          "nameEn": "Menouf"
+        }
+      ]
+    },
+    {
+      "id": "beheira",
+      "nameAr": "البحيرة",
+      "nameEn": "Beheira",
+      "cities": [
+        {
+          "id": "beheira-abu-el-matamir",
+          "nameAr": "أبو المطامير",
+          "nameEn": "Abu El Matamir"
+        },
+        {
+          "id": "beheira-abu-hummus",
+          "nameAr": "أبو حمص",
+          "nameEn": "Abu Hummus"
+        },
+        {
+          "id": "beheira-edko",
+          "nameAr": "إدكو",
+          "nameEn": "Edko"
+        },
+        {
+          "id": "beheira-itay-el-barud",
+          "nameAr": "إيتاي البارود",
+          "nameEn": "Itay El Barud"
+        },
+        {
+          "id": "beheira-badr",
+          "nameAr": "بدر",
+          "nameEn": "Badr"
+        },
+        {
+          "id": "beheira-hosh-issa",
+          "nameAr": "حوش عيسي",
+          "nameEn": "Hosh Issa"
+        },
+        {
+          "id": "beheira-el-delengat",
+          "nameAr": "الدلنجات",
+          "nameEn": "El Delengat"
+        },
+        {
+          "id": "beheira-damanhour",
+          "nameAr": "دمنهور",
+          "nameEn": "Damanhour"
+        },
+        {
+          "id": "beheira-rahmaniya",
+          "nameAr": "الرحمانية",
+          "nameEn": "Rahmaniya"
+        },
+        {
+          "id": "beheira-rashid",
+          "nameAr": "رشيد",
+          "nameEn": "Rashid"
+        },
+        {
+          "id": "beheira-new-rashid",
+          "nameAr": "رشيد الجديدة",
+          "nameEn": "New Rashid",
+          "note": "New city that post-dates the CAPMAS division list; administered under Beheira Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "beheira-shubrakhit",
+          "nameAr": "شبراخيت",
+          "nameEn": "Shubrakhit"
+        },
+        {
+          "id": "beheira-west-nubariya",
+          "nameAr": "غرب النوبارية",
+          "nameEn": "West Nubariya"
+        },
+        {
+          "id": "beheira-kafr-el-dawwar",
+          "nameAr": "كفر الدوار",
+          "nameEn": "Kafr El Dawwar"
+        },
+        {
+          "id": "beheira-kom-hamada",
+          "nameAr": "كوم حمادة",
+          "nameEn": "Kom Hamada"
+        },
+        {
+          "id": "beheira-mahmoudiyah",
+          "nameAr": "المحمودية",
+          "nameEn": "Mahmoudiyah"
+        },
+        {
+          "id": "beheira-new-nubariya",
+          "nameAr": "النوبارية الجديدة",
+          "nameEn": "New Nubariya",
+          "note": "New city that post-dates the CAPMAS division list; administered under Beheira Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "beheira-wadi-el-natrun",
+          "nameAr": "وادي النطرون",
+          "nameEn": "Wadi El Natrun"
+        }
+      ]
+    },
+    {
+      "id": "ismailia",
+      "nameAr": "الإسماعيلية",
+      "nameEn": "Ismailia",
+      "cities": [
+        {
+          "id": "ismailia-abu-suweir",
+          "nameAr": "أبو صوير",
+          "nameEn": "Abu Suweir"
+        },
+        {
+          "id": "ismailia-city",
+          "nameAr": "الإسماعيلية",
+          "nameEn": "Ismailia"
+        },
+        {
+          "id": "ismailia-new-ismailia",
+          "nameAr": "الإسماعيلية الجديدة",
+          "nameEn": "New Ismailia",
+          "note": "New city that post-dates the CAPMAS division list; administered under Ismailia Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "ismailia-el-tel-el-kebir",
+          "nameAr": "التل الكبير",
+          "nameEn": "El Tel El Kebir"
+        },
+        {
+          "id": "ismailia-fayid",
+          "nameAr": "فايد",
+          "nameEn": "Fayid"
+        },
+        {
+          "id": "ismailia-el-qassasin-el-gadida",
+          "nameAr": "القصاصين الجديدة",
+          "nameEn": "El Qassasin El Gadida"
+        },
+        {
+          "id": "ismailia-el-qantara",
+          "nameAr": "القنطرة",
+          "nameEn": "El Qantara"
+        },
+        {
+          "id": "ismailia-el-qantara-east",
+          "nameAr": "القنطرة شرق",
+          "nameEn": "El Qantara East"
+        }
+      ]
+    },
+    {
+      "id": "giza",
+      "nameAr": "الجيزة",
+      "nameEn": "Giza",
+      "cities": [
+        {
+          "id": "giza-6th-of-october-city",
+          "nameAr": "6 أكتوبر",
+          "nameEn": "6th of October City"
+        },
+        {
+          "id": "giza-atfih",
+          "nameAr": "أطفيح",
+          "nameEn": "Atfih"
+        },
+        {
+          "id": "giza-imbaba",
+          "nameAr": "إمبابة",
+          "nameEn": "Imbaba"
+        },
+        {
+          "id": "giza-el-haram",
+          "nameAr": "الأهرام",
+          "nameEn": "El Haram"
+        },
+        {
+          "id": "giza-ausim",
+          "nameAr": "أوسيم",
+          "nameEn": "Ausim"
+        },
+        {
+          "id": "giza-badrashin",
+          "nameAr": "البدرشين",
+          "nameEn": "Badrashin"
+        },
+        {
+          "id": "giza-bulaq-el-dakrour",
+          "nameAr": "بولاق الدكرور",
+          "nameEn": "Bulaq El Dakrour"
+        },
+        {
+          "id": "giza-city",
+          "nameAr": "الجيزة",
+          "nameEn": "Giza"
+        },
+        {
+          "id": "giza-hadayek-october",
+          "nameAr": "حدائق أكتوبر",
+          "nameEn": "Hadayek October",
+          "note": "New city that post-dates the CAPMAS division list; administered under Giza Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "giza-el-hawamdeya",
+          "nameAr": "الحوامدية",
+          "nameEn": "El Hawamdeya"
+        },
+        {
+          "id": "giza-dokki",
+          "nameAr": "الدقي",
+          "nameEn": "Dokki"
+        },
+        {
+          "id": "giza-new-6th-of-october-city",
+          "nameAr": "السادس من أكتوبر الجديدة",
+          "nameEn": "New 6th of October City",
+          "note": "New city that post-dates the CAPMAS division list; administered under Giza Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "giza-new-sphinx-city",
+          "nameAr": "سفنكس الجديدة",
+          "nameEn": "New Sphinx City",
+          "note": "New city that post-dates the CAPMAS division list; administered under Giza Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "giza-sheikh-zayed-city",
+          "nameAr": "الشيخ زايد",
+          "nameEn": "Sheikh Zayed City"
+        },
+        {
+          "id": "giza-el-saff",
+          "nameAr": "الصف",
+          "nameEn": "El Saff"
+        },
+        {
+          "id": "giza-el-talbiya",
+          "nameAr": "الطالبية",
+          "nameEn": "El Talbiya"
+        },
+        {
+          "id": "giza-agouza",
+          "nameAr": "العجوزة",
+          "nameEn": "Agouza"
+        },
+        {
+          "id": "giza-el-omraniya",
+          "nameAr": "العمرانية",
+          "nameEn": "El Omraniya"
+        },
+        {
+          "id": "giza-el-ayat",
+          "nameAr": "العياط",
+          "nameEn": "El Ayat"
+        },
+        {
+          "id": "giza-kerdasa",
+          "nameAr": "كرداسة",
+          "nameEn": "Kerdasa"
+        },
+        {
+          "id": "giza-bahariya-oasis",
+          "nameAr": "الواحات البحرية",
+          "nameEn": "Bahariya Oasis"
+        },
+        {
+          "id": "giza-el-warraq",
+          "nameAr": "الوراق",
+          "nameEn": "El Warraq"
+        }
+      ]
+    },
+    {
+      "id": "benisuef",
+      "nameAr": "بني سويف",
+      "nameEn": "Beni Suef",
+      "cities": [
+        {
+          "id": "benisuef-ihnasya",
+          "nameAr": "أهناسيا",
+          "nameEn": "Ihnasya"
+        },
+        {
+          "id": "benisuef-biba",
+          "nameAr": "ببا",
+          "nameEn": "Biba"
+        },
+        {
+          "id": "benisuef-city",
+          "nameAr": "بني سويف",
+          "nameEn": "Beni Suef"
+        },
+        {
+          "id": "benisuef-new-beni-suef",
+          "nameAr": "بني سويف الجديدة",
+          "nameEn": "New Beni Suef"
+        },
+        {
+          "id": "benisuef-sumusta",
+          "nameAr": "سمسطا",
+          "nameEn": "Sumusta"
+        },
+        {
+          "id": "benisuef-el-fashn",
+          "nameAr": "الفشن",
+          "nameEn": "El Fashn"
+        },
+        {
+          "id": "benisuef-new-fashn",
+          "nameAr": "الفشن الجديدة",
+          "nameEn": "New Fashn",
+          "note": "New city that post-dates the CAPMAS division list; administered under Beni Suef Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "benisuef-nasser",
+          "nameAr": "ناصر",
+          "nameEn": "Nasser"
+        },
+        {
+          "id": "benisuef-el-wasta",
+          "nameAr": "الواسطي",
+          "nameEn": "El Wasta"
+        }
+      ]
+    },
+    {
+      "id": "fayoum",
+      "nameAr": "الفيوم",
+      "nameEn": "Fayoum",
+      "cities": [
+        {
+          "id": "fayoum-abshway",
+          "nameAr": "أبشواي",
+          "nameEn": "Abshway"
+        },
+        {
+          "id": "fayoum-itsa",
+          "nameAr": "أطسا",
+          "nameEn": "Itsa"
+        },
+        {
+          "id": "fayoum-sinnuris",
+          "nameAr": "سنورس",
+          "nameEn": "Sinnuris"
+        },
+        {
+          "id": "fayoum-tamiya",
+          "nameAr": "طامية",
+          "nameEn": "Tamiya"
+        },
+        {
+          "id": "fayoum-city",
+          "nameAr": "الفيوم",
+          "nameEn": "Fayoum"
+        },
+        {
+          "id": "fayoum-new-fayoum",
+          "nameAr": "الفيوم الجديدة",
+          "nameEn": "New Fayoum"
+        },
+        {
+          "id": "fayoum-youssef-el-seddik",
+          "nameAr": "يوسف الصديق",
+          "nameEn": "Youssef El Seddik"
+        }
+      ]
+    },
+    {
+      "id": "minya",
+      "nameAr": "المنيا",
+      "nameEn": "Minya",
+      "cities": [
+        {
+          "id": "minya-abu-qirqas",
+          "nameAr": "أبو قرقاص",
+          "nameEn": "Abu Qirqas"
+        },
+        {
+          "id": "minya-beni-mazar",
+          "nameAr": "بني مزار",
+          "nameEn": "Beni Mazar"
+        },
+        {
+          "id": "minya-new-beni-mazar",
+          "nameAr": "بني مزار الجديدة",
+          "nameEn": "New Beni Mazar",
+          "note": "New city that post-dates the CAPMAS division list; administered under Minya Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "minya-deir-mawas",
+          "nameAr": "دير مواس",
+          "nameEn": "Deir Mawas"
+        },
+        {
+          "id": "minya-samalut",
+          "nameAr": "سمالوط",
+          "nameEn": "Samalut"
+        },
+        {
+          "id": "minya-samalut-west",
+          "nameAr": "سمالوط غرب",
+          "nameEn": "Samalut West"
+        },
+        {
+          "id": "minya-el-adwa",
+          "nameAr": "العدوة",
+          "nameEn": "El Adwa"
+        },
+        {
+          "id": "minya-matai",
+          "nameAr": "مطاي",
+          "nameEn": "Matai"
+        },
+        {
+          "id": "minya-maghagha",
+          "nameAr": "مغاغة",
+          "nameEn": "Maghagha"
+        },
+        {
+          "id": "minya-mallawi",
+          "nameAr": "ملوي",
+          "nameEn": "Mallawi"
+        },
+        {
+          "id": "minya-new-mallawi",
+          "nameAr": "ملوي الجديدة",
+          "nameEn": "New Mallawi",
+          "note": "New city that post-dates the CAPMAS division list; administered under Minya Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "minya-city",
+          "nameAr": "المنيا",
+          "nameEn": "Minya"
+        },
+        {
+          "id": "minya-new-minya",
+          "nameAr": "المنيا الجديدة",
+          "nameEn": "New Minya"
+        }
+      ]
+    },
+    {
+      "id": "asyut",
+      "nameAr": "أسيوط",
+      "nameEn": "Asyut",
+      "cities": [
+        {
+          "id": "asyut-abnoub",
+          "nameAr": "أبنوب",
+          "nameEn": "Abnoub"
+        },
+        {
+          "id": "asyut-abu-tig",
+          "nameAr": "أبو تيج",
+          "nameEn": "Abu Tig"
+        },
+        {
+          "id": "asyut-city",
+          "nameAr": "أسيوط",
+          "nameEn": "Asyut"
+        },
+        {
+          "id": "asyut-new-asyut",
+          "nameAr": "أسيوط الجديدة",
+          "nameEn": "New Asyut"
+        },
+        {
+          "id": "asyut-el-badari",
+          "nameAr": "البداري",
+          "nameEn": "El Badari"
+        },
+        {
+          "id": "asyut-dairut",
+          "nameAr": "ديروط",
+          "nameEn": "Dairut"
+        },
+        {
+          "id": "asyut-sahel-selim",
+          "nameAr": "ساحل سليم",
+          "nameEn": "Sahel Selim"
+        },
+        {
+          "id": "asyut-sodfa",
+          "nameAr": "صدفا",
+          "nameEn": "Sodfa"
+        },
+        {
+          "id": "asyut-el-ghanayem",
+          "nameAr": "الغنايم",
+          "nameEn": "El Ghanayem"
+        },
+        {
+          "id": "asyut-el-fath",
+          "nameAr": "الفتح",
+          "nameEn": "El Fath"
+        },
+        {
+          "id": "asyut-el-qusiya",
+          "nameAr": "القوصية",
+          "nameEn": "El Qusiya"
+        },
+        {
+          "id": "asyut-manfalut",
+          "nameAr": "منفلوط",
+          "nameEn": "Manfalut"
+        },
+        {
+          "id": "asyut-new-nasser-city",
+          "nameAr": "ناصر الجديدة",
+          "nameEn": "New Nasser City",
+          "note": "New city that post-dates the CAPMAS division list; administered under Asyut Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة). Also known as غرب أسيوط (West Asyut)."
+        }
+      ]
+    },
+    {
+      "id": "sohag",
+      "nameAr": "سوهاج",
+      "nameEn": "Sohag",
+      "cities": [
+        {
+          "id": "sohag-akhmim",
+          "nameAr": "أخميم",
+          "nameEn": "Akhmim"
+        },
+        {
+          "id": "sohag-new-akhmim",
+          "nameAr": "أخميم الجديدة",
+          "nameEn": "New Akhmim"
+        },
+        {
+          "id": "sohag-el-balyana",
+          "nameAr": "البلينا",
+          "nameEn": "El Balyana"
+        },
+        {
+          "id": "sohag-girga",
+          "nameAr": "جرجا",
+          "nameEn": "Girga"
+        },
+        {
+          "id": "sohag-new-girga",
+          "nameAr": "جرجا الجديدة",
+          "nameEn": "New Girga",
+          "note": "New city that post-dates the CAPMAS division list; administered under Sohag Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "sohag-juhayna-el-gharbiya",
+          "nameAr": "جهينة الغربية",
+          "nameEn": "Juhayna El Gharbiya"
+        },
+        {
+          "id": "sohag-dar-el-salam",
+          "nameAr": "دار السلام",
+          "nameEn": "Dar El Salam"
+        },
+        {
+          "id": "sohag-saqulta",
+          "nameAr": "ساقلته",
+          "nameEn": "Saqulta"
+        },
+        {
+          "id": "sohag-city",
+          "nameAr": "سوهاج",
+          "nameEn": "Sohag"
+        },
+        {
+          "id": "sohag-new-sohag",
+          "nameAr": "سوهاج الجديدة",
+          "nameEn": "New Sohag"
+        },
+        {
+          "id": "sohag-tima",
+          "nameAr": "طما",
+          "nameEn": "Tima"
+        },
+        {
+          "id": "sohag-tahta",
+          "nameAr": "طهطا",
+          "nameEn": "Tahta"
+        },
+        {
+          "id": "sohag-el-usayrat",
+          "nameAr": "العسيرات",
+          "nameEn": "El Usayrat"
+        },
+        {
+          "id": "sohag-el-kawthar",
+          "nameAr": "الكوثر",
+          "nameEn": "El Kawthar"
+        },
+        {
+          "id": "sohag-el-maragha",
+          "nameAr": "المراغة",
+          "nameEn": "El Maragha"
+        },
+        {
+          "id": "sohag-el-monshaa",
+          "nameAr": "المنشأة",
+          "nameEn": "El Monshaa"
+        }
+      ]
+    },
+    {
+      "id": "qena",
+      "nameAr": "قنا",
+      "nameEn": "Qena",
+      "cities": [
+        {
+          "id": "qena-abu-tisht",
+          "nameAr": "أبو طشت",
+          "nameEn": "Abu Tisht"
+        },
+        {
+          "id": "qena-dishna",
+          "nameAr": "دشنا",
+          "nameEn": "Dishna"
+        },
+        {
+          "id": "qena-west-qena",
+          "nameAr": "غرب قنا",
+          "nameEn": "West Qena",
+          "note": "New city that post-dates the CAPMAS division list; administered under Qena Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "qena-farshut",
+          "nameAr": "فرشوط",
+          "nameEn": "Farshut"
+        },
+        {
+          "id": "qena-qift",
+          "nameAr": "قفط",
+          "nameEn": "Qift"
+        },
+        {
+          "id": "qena-city",
+          "nameAr": "قنا",
+          "nameEn": "Qena"
+        },
+        {
+          "id": "qena-new-qena",
+          "nameAr": "قنا الجديدة",
+          "nameEn": "New Qena"
+        },
+        {
+          "id": "qena-qus",
+          "nameAr": "قوص",
+          "nameEn": "Qus"
+        },
+        {
+          "id": "qena-nag-hammadi",
+          "nameAr": "نجع حمادي",
+          "nameEn": "Nag Hammadi"
+        },
+        {
+          "id": "qena-new-nag-hammadi",
+          "nameAr": "نجع حمادي الجديدة",
+          "nameEn": "New Nag Hammadi",
+          "note": "New city that post-dates the CAPMAS division list; administered under Qena Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "qena-naqada",
+          "nameAr": "نقادة",
+          "nameEn": "Naqada"
+        },
+        {
+          "id": "qena-el-waqf",
+          "nameAr": "الوقف",
+          "nameEn": "El Waqf"
+        }
+      ]
+    },
+    {
+      "id": "aswan",
+      "nameAr": "أسوان",
+      "nameEn": "Aswan",
+      "cities": [
+        {
+          "id": "aswan-abu-simbel",
+          "nameAr": "أبو سنبل",
+          "nameEn": "Abu Simbel"
+        },
+        {
+          "id": "aswan-edfu",
+          "nameAr": "أدفو",
+          "nameEn": "Edfu"
+        },
+        {
+          "id": "aswan-city",
+          "nameAr": "أسوان",
+          "nameEn": "Aswan"
+        },
+        {
+          "id": "aswan-new-aswan",
+          "nameAr": "أسوان الجديدة",
+          "nameEn": "New Aswan"
+        },
+        {
+          "id": "aswan-new-tushka",
+          "nameAr": "توشكي الجديدة",
+          "nameEn": "New Tushka"
+        },
+        {
+          "id": "aswan-daraw",
+          "nameAr": "دراو",
+          "nameEn": "Daraw"
+        },
+        {
+          "id": "aswan-kom-ombo",
+          "nameAr": "كوم امبو",
+          "nameEn": "Kom Ombo"
+        },
+        {
+          "id": "aswan-nasr",
+          "nameAr": "نصر",
+          "nameEn": "Nasr"
+        }
+      ]
+    },
+    {
+      "id": "luxor",
+      "nameAr": "الأقصر",
+      "nameEn": "Luxor",
+      "cities": [
+        {
+          "id": "luxor-armant",
+          "nameAr": "أرمنت",
+          "nameEn": "Armant"
+        },
+        {
+          "id": "luxor-esna",
+          "nameAr": "إسنا",
+          "nameEn": "Esna"
+        },
+        {
+          "id": "luxor-city",
+          "nameAr": "الأقصر",
+          "nameEn": "Luxor"
+        },
+        {
+          "id": "luxor-new-luxor",
+          "nameAr": "الأقصر الجديدة",
+          "nameEn": "New Luxor",
+          "note": "New city that post-dates the CAPMAS division list; administered under Luxor Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "luxor-tiba",
+          "nameAr": "طيبة",
+          "nameEn": "Tiba"
+        },
+        {
+          "id": "luxor-new-tiba",
+          "nameAr": "طيبة الجديدة",
+          "nameEn": "New Tiba",
+          "note": "New city that post-dates the CAPMAS division list; administered under Luxor Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "luxor-el-qarna",
+          "nameAr": "القرنة",
+          "nameEn": "El Qarna"
+        }
+      ]
+    },
+    {
+      "id": "redsea",
+      "nameAr": "البحر الأحمر",
+      "nameEn": "Red Sea",
+      "cities": [
+        {
+          "id": "redsea-halayeb",
+          "nameAr": "حلايب",
+          "nameEn": "Halayeb"
+        },
+        {
+          "id": "redsea-ras-gharib",
+          "nameAr": "رأس غارب",
+          "nameEn": "Ras Gharib"
+        },
+        {
+          "id": "redsea-safaga",
+          "nameAr": "سفاجا",
+          "nameEn": "Safaga"
+        },
+        {
+          "id": "redsea-shalateen",
+          "nameAr": "الشلاتين",
+          "nameEn": "Shalateen"
+        },
+        {
+          "id": "redsea-hurghada",
+          "nameAr": "الغردقة",
+          "nameEn": "Hurghada"
+        },
+        {
+          "id": "redsea-el-quseir",
+          "nameAr": "القصير",
+          "nameEn": "El Quseir"
+        },
+        {
+          "id": "redsea-marsa-alam",
+          "nameAr": "مرسي علم",
+          "nameEn": "Marsa Alam"
+        }
+      ]
+    },
+    {
+      "id": "newvalley",
+      "nameAr": "الوادي الجديد",
+      "nameEn": "New Valley",
+      "cities": [
+        {
+          "id": "newvalley-baris",
+          "nameAr": "باريس",
+          "nameEn": "Baris"
+        },
+        {
+          "id": "newvalley-balat",
+          "nameAr": "بلاط",
+          "nameEn": "Balat"
+        },
+        {
+          "id": "newvalley-kharga",
+          "nameAr": "الخارجة",
+          "nameEn": "Kharga"
+        },
+        {
+          "id": "newvalley-dakhla",
+          "nameAr": "الداخلة",
+          "nameEn": "Dakhla"
+        },
+        {
+          "id": "newvalley-new-east-owainat",
+          "nameAr": "شرق العوينات الجديدة",
+          "nameEn": "New East Owainat",
+          "note": "New city that post-dates the CAPMAS division list; administered under New Valley Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "newvalley-farafra",
+          "nameAr": "الفرافرة",
+          "nameEn": "Farafra"
+        }
+      ]
+    },
+    {
+      "id": "matrouh",
+      "nameAr": "مطروح",
+      "nameEn": "Matrouh",
+      "cities": [
+        {
+          "id": "matrouh-el-hammam",
+          "nameAr": "الحمام",
+          "nameEn": "El Hammam"
+        },
+        {
+          "id": "matrouh-north-coast",
+          "nameAr": "الساحل الشمالي",
+          "nameEn": "North Coast",
+          "note": "CAPMAS lists this division as a partial area (الساحل الشمالي - جزء); the North Coast also runs into Alexandria Governorate, whose fragment of it is not listed separately here."
+        },
+        {
+          "id": "matrouh-sallum",
+          "nameAr": "السلوم",
+          "nameEn": "Sallum"
+        },
+        {
+          "id": "matrouh-sidi-barrani",
+          "nameAr": "سيدي براني",
+          "nameEn": "Sidi Barrani"
+        },
+        {
+          "id": "matrouh-siwa",
+          "nameAr": "سيوة",
+          "nameEn": "Siwa"
+        },
+        {
+          "id": "matrouh-el-dabaa",
+          "nameAr": "الضبعة",
+          "nameEn": "El Dabaa"
+        },
+        {
+          "id": "matrouh-el-alamein",
+          "nameAr": "العلمين",
+          "nameEn": "El Alamein"
+        },
+        {
+          "id": "matrouh-new-alamein",
+          "nameAr": "العلمين الجديدة",
+          "nameEn": "New Alamein",
+          "note": "New city that post-dates the CAPMAS division list; administered under Matrouh Governorate (New Urban Communities Authority new-city list, via ar.wikipedia.org/wiki/قائمة_المدن_المصرية_الجديدة)."
+        },
+        {
+          "id": "matrouh-mersa-matruh",
+          "nameAr": "مرسي مطروح",
+          "nameEn": "Mersa Matruh"
+        },
+        {
+          "id": "matrouh-el-negaila",
+          "nameAr": "النجيلة",
+          "nameEn": "El Negaila"
+        }
+      ]
+    },
+    {
+      "id": "northsinai",
+      "nameAr": "شمال سيناء",
+      "nameEn": "North Sinai",
+      "cities": [
+        {
+          "id": "northsinai-bir-el-abd",
+          "nameAr": "بئر العبد",
+          "nameEn": "Bir El Abd"
+        },
+        {
+          "id": "northsinai-el-hasana",
+          "nameAr": "الحسنة",
+          "nameEn": "El Hasana"
+        },
+        {
+          "id": "northsinai-rafah",
+          "nameAr": "رفح",
+          "nameEn": "Rafah"
+        },
+        {
+          "id": "northsinai-romana",
+          "nameAr": "رمانة",
+          "nameEn": "Romana"
+        },
+        {
+          "id": "northsinai-sheikh-zuweid",
+          "nameAr": "الشيخ زويد",
+          "nameEn": "Sheikh Zuweid"
+        },
+        {
+          "id": "northsinai-el-arish",
+          "nameAr": "العريش",
+          "nameEn": "El Arish"
+        },
+        {
+          "id": "northsinai-el-qasima",
+          "nameAr": "القسيمة",
+          "nameEn": "El Qasima"
+        },
+        {
+          "id": "northsinai-nakhl",
+          "nameAr": "نخل",
+          "nameEn": "Nakhl"
+        }
+      ]
+    },
+    {
+      "id": "southsinai",
+      "nameAr": "جنوب سيناء",
+      "nameEn": "South Sinai",
+      "cities": [
+        {
+          "id": "southsinai-abu-redis",
+          "nameAr": "أبو رديس",
+          "nameEn": "Abu Redis"
+        },
+        {
+          "id": "southsinai-dahab",
+          "nameAr": "دهب",
+          "nameEn": "Dahab"
+        },
+        {
+          "id": "southsinai-ras-sedr",
+          "nameAr": "رأس سدر",
+          "nameEn": "Ras Sedr"
+        },
+        {
+          "id": "southsinai-saint-catherine",
+          "nameAr": "سانت كاترين",
+          "nameEn": "Saint Catherine"
+        },
+        {
+          "id": "southsinai-sharm-el-sheikh",
+          "nameAr": "شرم الشيخ",
+          "nameEn": "Sharm El Sheikh"
+        },
+        {
+          "id": "southsinai-taba",
+          "nameAr": "طابا",
+          "nameEn": "Taba"
+        },
+        {
+          "id": "southsinai-el-tor",
+          "nameAr": "الطور",
+          "nameEn": "El Tor"
+        },
+        {
+          "id": "southsinai-nuweiba",
+          "nameAr": "نويبع",
+          "nameEn": "Nuweiba"
+        }
+      ]
+    }
+  ]
+}

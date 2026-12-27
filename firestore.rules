@@ -1,0 +1,396 @@
+rules_version = '2';
+
+// Accounts only, for now.
+//
+// One collection, `members`, one document per Firebase Auth uid, written by the
+// account holder and readable by them alone. Everything else in the app still
+// reads its own local data, so there is nothing else here to protect yet — and
+// nothing else is open. A rule that is not written is a closed door.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The account's own record: it exists, it is theirs, and nobody else can
+    // read or write it.
+    match /members/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.email is string
+                    && request.resource.data.keys().hasOnly(
+                         ['email', 'name', 'city', 'area', 'createdAt', 'codeHash']);
+      allow update: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.diff(resource.data)
+                         .affectedKeys()
+                         .hasOnly(['email', 'name', 'city', 'area', 'codeHash']);
+      // An account deleting its own record is not a flow this app has.
+      allow delete: if false;
+    }
+
+    // The platform's own role record for an account: `owners/{uid}`.
+    //
+    // Written by hand in the console, or by a script holding a service account
+    // key, and refused to every client write. The account may read its own so
+    // the app can answer "is this a super admin" at sign-in; nobody may write
+    // it from the app, which is the property that keeps a member from promoting
+    // himself.
+    match /owners/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // The platform admin, as the server records it: a document under
+    // `owners/{uid}` that no client can write. Every admin door below is this
+    // function and nothing else, so a member cannot open one for himself.
+    function isPlatformAdmin() {
+      return request.auth != null
+          && exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+
+    // Ads: the platform admin writes them, every signed-in member reads them.
+    //
+    // A member reads the whole ad, including its audience, because his own
+    // screen is what decides whether it may show it to him. Nothing in the ad
+    // is another member's data.
+    match /ads/{adId} {
+      allow read: if request.auth != null;
+      allow create, update: if isPlatformAdmin();
+      // An ad is paused, never deleted: the impressions it earned are still a
+      // true record of what he paid for.
+      allow delete: if false;
+    }
+
+    // Impressions: one document per ad, per member, per day.
+    //
+    // The id carries the day, so the same member opening the same ad again
+    // today writes the same id, and only a create is allowed. He can only
+    // write a document naming his own uid. He could still write one by hand
+    // from a modified client: this counts honestly what the app reports, it
+    // does not prove a human saw the card.
+    match /adStats/{docId} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && get(/databases/$(database)/documents/ads/$(resource.data.adId))
+                           .data.gymId
+                         == get(/databases/$(database)/documents/providerInvites/$(request.auth.uid))
+                           .data.providerId);
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.adId is string
+                    && request.resource.data.day is string
+                    && request.resource.data.keys()
+                         .hasOnly(['adId', 'uid', 'day', 'at']);
+      allow update, delete: if false;
+    }
+
+    // Taps: one document per ad, per member, per day, exactly like an
+    // impression. A member writes only his own; the platform admin reads them
+    // all, and an advertiser reads the taps on his own ad and no one else's.
+    match /adTaps/{docId} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && get(/databases/$(database)/documents/ads/$(resource.data.adId))
+                           .data.gymId
+                         == get(/databases/$(database)/documents/providerInvites/$(request.auth.uid))
+                           .data.providerId);
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.adId is string
+                    && request.resource.data.day is string
+                    && request.resource.data.keys()
+                         .hasOnly(['adId', 'uid', 'day', 'at']);
+      allow update, delete: if false;
+    }
+
+    // Provider applications.
+    //
+    // The applicant writes one document, with his own uid on it, while it is
+    // pending. He can read his own to see what happened; only the platform
+    // admin reads the queue and only he can move an application out of it.
+    // Nobody can approve himself, and an application is never deleted: a
+    // refusal is a decision worth keeping.
+    match /applications/{applicationId} {
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.kind is string
+                    && request.resource.data.name is string
+                    && request.resource.data.area is string
+                    && request.resource.data.keys().hasOnly([
+                         'uid', 'email', 'kind', 'name', 'area', 'phone',
+                         'answers', 'note', 'lat', 'lng', 'status', 'createdAt'
+                       ]);
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && resource.data.uid == request.auth.uid);
+      // The admin decides; the applicant may not touch it again.
+      allow update: if isPlatformAdmin();
+      allow delete: if false;
+    }
+
+    // Providers and their invites.
+    //
+    // An approval writes both: `providers/{id}` is the account the platform
+    // manages, `providerInvites/{id}` names the account that opens it. Only
+    // the admin writes either, and only the account the invite names may read
+    // its own, so the door opens for the applicant and for nobody else. A
+    // provider is suspended, never deleted: its record is what the platform
+    // switched off, and the reason it can switch it back on.
+    match /providers/{providerId} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && resource.data.uid == request.auth.uid);
+      allow create, update: if isPlatformAdmin()
+                            && request.resource.data.uid is string
+                            && request.resource.data.kind is string
+                            && request.resource.data.active is bool;
+      allow delete: if false;
+    }
+
+    // The invite is keyed by the account it opens, so the applicant reads one
+    // document he owns by its id, and the rule needs no trust in a query
+    // filter to know it is his.
+    match /providerInvites/{uid} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if isPlatformAdmin()
+                            && request.resource.data.uid == uid
+                            && request.resource.data.kind is string
+                            && request.resource.data.providerId is string;
+      allow delete: if false;
+    }
+
+    // ---- The catalogue --------------------------------------------------
+    //
+    // Gyms, their branches and plans, and coaches. Every signed-in member
+    // reads them; only the provider who owns a document writes it, or the
+    // platform admin. `seed` marks a document we put there to stand in for a
+    // provider who has not registered yet: it stays true until a real provider
+    // takes the document over, so a seeded gym can always be told from a real
+    // one and the app stops inventing providers the day a real one registers.
+    match /gyms/{gymId} {
+      allow read: if request.auth != null;
+      // A provider creates his own document, and it cannot claim to be seed.
+      // The platform admin may create a seeded one, which is how the catalogue
+      // we wrote gets into the database in the first place.
+      allow create: if (isPlatformAdmin()
+                        && request.resource.data.name is string)
+                    || (request.auth != null
+                        && request.resource.data.ownerUid == request.auth.uid
+                        && request.resource.data.seed == false
+                        && request.resource.data.name is string);
+      allow update: if isPlatformAdmin()
+                    || (request.auth != null
+                        && resource.data.ownerUid == request.auth.uid
+                        && request.resource.data.ownerUid
+                             == resource.data.ownerUid);
+      allow delete: if false;
+
+      match /branches/{branchId} {
+        allow read: if request.auth != null;
+        // The platform activates a branch and sets the day it runs out. Those
+        // two fields are the platform's alone: an owner who could write them
+        // would give himself the subscription he is supposed to pay for.
+        allow create: if isPlatformAdmin()
+                      || (request.auth != null
+                          && get(/databases/$(database)/documents/gyms/$(gymId))
+                               .data.ownerUid == request.auth.uid
+                          && !request.resource.data.keys()
+                                .hasAny(['activatedUntil', 'activatedDays']));
+        allow update: if isPlatformAdmin()
+                      || (request.auth != null
+                          && get(/databases/$(database)/documents/gyms/$(gymId))
+                               .data.ownerUid == request.auth.uid
+                          && !request.resource.data.diff(resource.data)
+                                .affectedKeys()
+                                .hasAny(['activatedUntil', 'activatedDays']));
+        allow delete: if false;
+      }
+
+      match /plans/{planId} {
+        allow read: if request.auth != null;
+        allow write: if isPlatformAdmin()
+                     || (request.auth != null
+                         && get(/databases/$(database)/documents/gyms/$(gymId))
+                              .data.ownerUid == request.auth.uid);
+      }
+    }
+
+    match /coaches/{coachId} {
+      allow read: if request.auth != null;
+      allow create: if (isPlatformAdmin()
+                        && request.resource.data.name is string)
+                    || (request.auth != null
+                        && request.resource.data.ownerUid == request.auth.uid
+                        && request.resource.data.seed == false
+                        && request.resource.data.name is string);
+      allow update: if isPlatformAdmin()
+                    || (request.auth != null
+                        && resource.data.ownerUid == request.auth.uid
+                        && request.resource.data.ownerUid
+                             == resource.data.ownerUid);
+      allow delete: if false;
+    }
+
+    // ---- His own records ------------------------------------------------
+    //
+    // Memberships, bookings and visits. These are the collections the member's
+    // own data lives in, and the ones the scan and the review rule wait on: a
+    // provider may only read a member he has a membership, a booking or a visit
+    // with, and a member may only read his own.
+    match /memberships/{uid} {
+      // The member reads his own. His gym reads the memberships at its own gym,
+      // because the rule is evaluated per document and the document names the
+      // gym: a query filtered by gymId passes, a query for everybody does not.
+      allow read: if request.auth != null
+                  && (request.auth.uid == uid
+                      || isPlatformAdmin()
+                      || get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                           .data.ownerUid == request.auth.uid);
+      // Written by the gym, for a member at its own gym, when he pays there.
+      // The member cannot grant himself one: the check is that the caller owns
+      // the gym the document names, and the member is not its owner.
+      allow create, update: if request.auth != null
+                            && request.resource.data.memberId is string
+                            && request.resource.data.gymId is string
+                            && get(/databases/$(database)/documents/gyms/$(request.resource.data.gymId))
+                                 .data.ownerUid == request.auth.uid;
+      allow delete: if false;
+
+      // The periods the member bought himself. He writes them under his own
+      // uid, which is what makes a purchase survive a restart and reach a
+      // second phone; the gym may read them because the gym is the party he
+      // bought from. A member cannot write a period for anybody else, and he
+      // cannot edit one after the fact except to end it early.
+      match /periods/{periodId} {
+        allow read: if request.auth != null
+                    && (request.auth.uid == uid
+                        || isPlatformAdmin()
+                        || get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                             .data.ownerUid == request.auth.uid);
+        // The uid in the path is the caller. That is the boundary: without it
+        // a member could file a purchase under somebody else's uid. The
+        // memberId inside the document is the app's own member id, which is
+        // not the account id, so it is only checked to be present.
+        allow create: if request.auth != null
+                      && uid == request.auth.uid
+                      && request.resource.data.memberId is string
+                      && request.resource.data.gymId is string
+                      && request.resource.data.startedAt is string
+                      && request.resource.data.endsAt is string;
+        // Ending early is the one edit a member makes to a period he bought.
+        allow update: if request.auth != null
+                      && uid == request.auth.uid
+                      && request.resource.data.memberId is string
+                      && request.resource.data.gymId == resource.data.gymId
+                      && request.resource.data.startedAt == resource.data.startedAt
+                      && request.resource.data.endsAt == resource.data.endsAt;
+        allow delete: if false;
+      }
+    }
+
+    // A member asking to join a gym. He pays at the desk, so the app does not
+    // sell him a membership: he asks, the gym sees it, and the gym opens the
+    // membership when the money is in hand. The member creates his own and
+    // reads his own; the gym reads the ones addressed to it and answers them.
+    match /membershipRequests/{requestId} {
+      allow read: if request.auth != null
+                  && (resource.data.memberId == request.auth.uid
+                      || isPlatformAdmin()
+                      || get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                           .data.ownerUid == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.resource.data.memberId == request.auth.uid
+                    && request.resource.data.gymId is string
+                    && request.resource.data.status == 'مستني';
+      // The gym answers: it may only move the status, and only its own gym's
+      // requests. A member cannot answer his own request.
+      allow update: if request.auth != null
+                    && request.resource.data.memberId == resource.data.memberId
+                    && request.resource.data.gymId == resource.data.gymId
+                    && request.resource.data.createdAt == resource.data.createdAt
+                    && get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                         .data.ownerUid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // What a scan creates. The member's code is never stored and never
+    // resolves to a person on its own: the document holds a hash of the code,
+    // the provider who scanned it, and a state. The member sees the request on
+    // his own device and confirms it; only then does the document name him, and
+    // only then can the provider write anything against him. A code in a
+    // screenshot grants nothing, which is the property the code was asked for.
+    match /providerLinks/{linkId} {
+      // The provider who scanned reads the link he created. The member reads a
+      // link whose hash is his own, which is how the request reaches his phone.
+      //
+      // The hash on the member's own document is written by his own device, by
+      // `ProviderLinksRepository.publishCodeHash`, before it asks for the list.
+      // Only the hash is stored, never the code, so a member's document cannot
+      // be used to present his code.
+      allow read: if request.auth != null
+                  && (get(/databases/$(database)/documents/providers/$(resource.data.providerId))
+                        .data.uid == request.auth.uid
+                      || (resource.data.codeHash is string
+                          && get(/databases/$(database)/documents/members/$(request.auth.uid))
+                               .data.codeHash == resource.data.codeHash));
+      // Created by the provider's own dashboard, at the scan, in the pending
+      // state, and for a provider he owns.
+      allow create: if request.auth != null
+                    && request.resource.data.state == 'pending'
+                    && request.resource.data.codeHash is string
+                    && get(/databases/$(database)/documents/providers/$(request.resource.data.providerId))
+                         .data.uid == request.auth.uid;
+      // Only the member himself may move it off pending, and only to a state
+      // that names him. The provider cannot confirm his own request.
+      allow update: if request.auth != null
+                    && resource.data.state == 'pending'
+                    && request.resource.data.memberId == request.auth.uid
+                    && request.resource.data.codeHash == resource.data.codeHash
+                    && request.resource.data.providerId == resource.data.providerId
+                    && request.resource.data.state == 'confirmed';
+      allow delete: if false;
+    }
+
+    match /visits/{visitId} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && (resource.data.memberId == request.auth.uid
+                          || get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                               .data.ownerUid == request.auth.uid));
+      // The gym records the visit, for a member it actually has a membership
+      // with. A gym cannot check in a stranger.
+      allow create: if request.auth != null
+                    && request.resource.data.memberId is string
+                    && request.resource.data.gymId is string
+                    && get(/databases/$(database)/documents/gyms/$(request.resource.data.gymId))
+                         .data.ownerUid == request.auth.uid
+                    && exists(/databases/$(database)/documents/memberships/$(request.resource.data.memberId));
+      allow update, delete: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isPlatformAdmin()
+                  || (request.auth != null
+                      && (resource.data.memberId == request.auth.uid
+                          || get(/databases/$(database)/documents/gyms/$(resource.data.gymId))
+                               .data.ownerUid == request.auth.uid));
+      allow create: if request.auth != null
+                    && request.resource.data.memberId == request.auth.uid
+                    && request.resource.data.gymId is string
+                    && request.resource.data.status is string;
+      // A booking's payment state is written by a payment, never by the member
+      // who made it, so the member cannot move it to «مؤكد».
+      allow update: if isPlatformAdmin()
+                    || (request.auth != null
+                        && resource.data.memberId == request.auth.uid
+                        && request.resource.data.status == resource.data.status);
+      allow delete: if false;
+    }
+
+    // Anything not named above is refused.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

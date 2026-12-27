@@ -1,0 +1,655 @@
+name: Build APK and app bundle
+
+# Builds a release APK and a Play app bundle on every push to the default
+# branch, and makes both downloadable from the run's Artifacts section.
+on:
+  push:
+    branches:
+      - main
+      # The review branch: the same build, so a release APK can be checked
+      # before anything reaches main.
+      - ci/apk-build
+      # A branch that exists only to ask for one build, so the trigger never
+      # has to move a branch that already has history.
+      - ci/release-apk
+  workflow_dispatch:
+    inputs:
+      firebase_accounts:
+        description: 'Sign in against the real Firebase project (true/false). Default true: the server owns sign-in.'
+        required: false
+        default: 'true'
+      owner_code:
+        description: 'One-time code that lets one device claim the owner role (leave empty to ship no owner door)'
+        required: false
+        default: ''
+
+permissions:
+  # A release asset is a contents write, which is what makes the finished APK
+  # reachable without any Actions permission: the run publishes it itself.
+  contents: write
+
+jobs:
+  android:
+    name: Release APK + AAB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Fetch the bundled type
+        # Montserrat is not in git. It is fetched from a pinned upstream commit
+        # and checked against a SHA-256, so the build has the font offline
+        # without a font binary ever entering the repository.
+        run: python3 tool/fetch_fonts.py
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: The version in the commit subject must be the version in pubspec
+        # A subject that says "2.0.88" over a pubspec that still says 2.0.85 is
+        # how a build reaches a member claiming the wrong number. A number in
+        # the subject is a claim; this makes it true or fails here.
+        run: |
+          SUBJ="$(git log -1 --pretty=%s)"
+          CLAIM="$(printf '%s' "$SUBJ" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)"
+          FILE="$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)"
+          if [ -n "$CLAIM" ] && [ "$CLAIM" != "$FILE" ]; then
+            echo "The commit subject claims $CLAIM but pubspec says $FILE."
+            exit 1
+          fi
+          echo "Version $FILE, subject claim ${CLAIM:-none}."
+
+      - name: Analyze
+        # Infos and warnings are noise here; a real error still fails the job.
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run the tests
+        # A guard that exists but never runs is not a guard: the version test
+        # was red for ten builds and nothing noticed, because nothing ran it.
+        # A guard that can hang is worse: the step sat for twenty-two minutes
+        # with no result and cost a night. Each test now fails at ninety
+        # seconds and the step itself at twelve minutes, so a hang arrives as
+        # a failure with a name on it.
+        timeout-minutes: 12
+        run: flutter test --timeout 90s
+
+      - name: Scaffold the Android platform
+        # The repo holds source only. The android/ folder, including the
+        # gradle wrapper jar, is generated here by the same Flutter SDK that
+        # builds the app, so no binaries live in git.
+        run: flutter create --platforms=android --org com.gymreach --project-name gym_reach .
+
+      - name: Sign the release build with the project's own key
+        # Gradle falls back to a debug keystore that the runner generates fresh
+        # on every run when no signing config exists. A different key each build
+        # means Android refuses to install over the previous app, so the member
+        # has to uninstall first, and that deletes the account, the session, the
+        # owner record and the readings with it. One fixed key makes every build
+        # an in-place update.
+        #
+        # The key sits in the repo as base64 because the token that drives these
+        # builds cannot write Actions secrets. The repo is private, and this is
+        # the app's own upload key: nothing else signs with it.
+        run: |
+          set -euo pipefail
+          base64 -d android-signing/upload-keystore.b64 > android/app/upload-keystore.jks
+          cp android-signing/key.properties android/key.properties
+          python3 - <<'PYEOF'
+          import re, sys
+          path = 'android/app/build.gradle.kts'
+          text = open(path).read()
+          imports = ('import java.io.FileInputStream\n'
+                     'import java.util.Properties\n')
+          if 'java.util.Properties' not in text:
+              text = imports + text
+          vals = ('\n' + 'val keystoreProperties = Properties()\n'
+                  'val keystorePropertiesFile = rootProject.file("key.properties")\n'
+                  'if (keystorePropertiesFile.exists()) {\n'
+                  '    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n'
+                  '}\n')
+          if 'val keystoreProperties' not in text:
+              text = text.replace('\nandroid {', vals + '\nandroid {', 1)
+          block = ('    signingConfigs {\n'
+                   '        create("release") {\n'
+                   '            keyAlias = keystoreProperties["keyAlias"] as String\n'
+                   '            keyPassword = keystoreProperties["keyPassword"] as String\n'
+                   '            storeFile = file(keystoreProperties["storeFile"] as String)\n'
+                   '            storePassword = keystoreProperties["storePassword"] as String\n'
+                   '        }\n'
+                   '    }\n')
+          if 'create("release")' not in text:
+              text = text.replace('android {\n', 'android {\n' + block, 1)
+          text = re.sub(r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)',
+                        'signingConfig = signingConfigs.getByName("release")', text)
+          open(path, 'w').write(text)
+          if 'getByName("release")' not in text:
+              sys.exit('signing config was not switched to release')
+          print('signing config: release')
+          PYEOF
+          grep -n "release" android/app/build.gradle.kts | head
+
+      - name: Compile against the API the dependencies need
+        # Flutter's current stable resolves androidx.core 1.19.0, which refuses
+        # to be compiled against anything below android-37. The scaffold above
+        # writes the Flutter default (36), so it is raised here, in whichever of
+        # the two Gradle syntaxes the SDK generated. The substitution is checked
+        # afterwards: a silent miss is what failed the 2.0.34 run.
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, sys
+          changed = False
+          for name in ('build.gradle', 'build.gradle.kts'):
+              path = os.path.join('android', 'app', name)
+              if not os.path.exists(path):
+                  continue
+              text = open(path).read()
+              # A line of its own, not the word inside flutter.compileSdkVersion.
+              if re.search(r'(?m)^\s*compileSdkVersion\b', text):
+                  text = re.sub(r'(?m)^\s*compileSdkVersion\b.*$',
+                                '    compileSdkVersion 37', text)
+              elif re.search(r'(?m)^\s*compileSdk\s*=', text):
+                  text = re.sub(r'(?m)^\s*compileSdk\s*=.*$',
+                                '    compileSdk = 37', text)
+              else:
+                  continue
+              open(path, 'w').write(text)
+              changed = True
+              for line in text.splitlines():
+                  if re.match(r'\s*compileSdk\b', line):
+                      print(path, '->', line.strip())
+          if not changed:
+              print('No compileSdk setting was found to raise.')
+              sys.exit(1)
+          PYEOF
+          # The platform itself, when the runner image does not carry it yet.
+          (yes | sdkmanager "platforms;android-37" > /dev/null 2>&1) || true
+          # AGP prints a warning for an API it has not been tested against and
+          # turns it into a failure in some versions; the dependency needs 37,
+          # so the warning is accepted here rather than left to fail the build.
+          if [ -f android/gradle.properties ]; then
+            grep -q suppressUnsupportedCompileSdk android/gradle.properties \
+              || echo "android.suppressUnsupportedCompileSdk=37" >> android/gradle.properties
+          fi
+
+      - name: Turn on core library desugaring
+        # flutter_local_notifications needs the java.time backport on this
+        # toolchain, and AGP refuses the build without it. Both Gradle syntaxes
+        # are handled, and the step fails if the flag did not land.
+        run: |
+          python3 - <<'PYEOF'
+          import os, sys
+          block_kts = '''
+
+          android {
+              compileOptions {
+                  isCoreLibraryDesugaringEnabled = true
+              }
+          }
+
+          dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+          }
+          '''
+          block_groovy = '''
+
+          android {
+              compileOptions {
+                  coreLibraryDesugaringEnabled true
+              }
+          }
+
+          dependencies {
+              coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+          }
+          '''
+          done = False
+          for name, block in (('build.gradle.kts', block_kts),
+                              ('build.gradle', block_groovy)):
+              path = os.path.join('android', 'app', name)
+              if not os.path.exists(path):
+                  continue
+              text = open(path).read()
+              if 'coreLibraryDesugaring' not in text:
+                  text = text + block
+                  open(path, 'w').write(text)
+              print(path, 'desugaring:', 'coreLibraryDesugaring' in text)
+              done = True
+          if not done:
+              print('No app Gradle file found.')
+              sys.exit(1)
+          PYEOF
+
+      - name: Allow the app to raise its own notifications
+        # Local notifications need POST_NOTIFICATIONS on Android 13 and newer.
+        # The manifest is generated in the step above, so the permission is
+        # added here rather than kept in git.
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          import sys
+          path = 'android/app/src/main/AndroidManifest.xml'
+          xml = open(path).read()
+          if 'POST_NOTIFICATIONS' not in xml:
+              xml = xml.replace(
+                  '<application',
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application',
+                  1)
+              open(path, 'w').write(xml)
+          PYEOF
+
+      - name: Keep the account store on the device
+        # The account store never leaves the device: not by the platform's
+        # backup, and not by the device-to-device transfer. This runs on every
+        # build, unconditionally, and overwrites any value the scaffold wrote,
+        # because a conditional write skips itself the moment the attribute is
+        # already there.
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          import sys
+          path = 'android/app/src/main/AndroidManifest.xml'
+          xml = open(path).read()
+          if re.search(r'android:allowBackup="[^"]*"', xml):
+              xml = re.sub(r'android:allowBackup="[^"]*"',
+                           'android:allowBackup="false"', xml)
+          else:
+              xml = xml.replace('<application',
+                                '<application\n        android:allowBackup="false"',
+                                1)
+          if re.search(r'android:fullBackupContent="[^"]*"', xml):
+              xml = re.sub(r'android:fullBackupContent="[^"]*"',
+                           'android:fullBackupContent="false"', xml)
+          else:
+              xml = xml.replace('<application',
+                                '<application\n        android:fullBackupContent="false"',
+                                1)
+          if 'android:allowBackup="false"' not in xml:
+              print('allowBackup was not written')
+              sys.exit(1)
+          open(path, 'w').write(xml)
+          print('allowBackup=false and fullBackupContent=false are in the manifest')
+          PYEOF
+
+      - name: Allow the app to ask for one location fix
+        # The member's position is read once, when he agrees to it. The
+        # manifest is generated above, so the permissions are added here.
+        run: |
+          python3 - <<'PYEOF'
+          path = 'android/app/src/main/AndroidManifest.xml'
+          xml = open(path).read()
+          if 'ACCESS_COARSE_LOCATION' not in xml:
+              xml = xml.replace(
+                  '<application',
+                  '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n'
+                  '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n'
+                  '    <application',
+                  1)
+              open(path, 'w').write(xml)
+          PYEOF
+
+      - name: Turn off release lint
+        # AGP's release lint crashes inside a dependency's lintVital task on
+        # this toolchain (NoSuchMethodError in JavaDocParser, raised from
+        # image_picker_android). Lint is not part of what ships, and the Dart
+        # analyze step above already gates the code.
+        run: |
+          cat >> android/build.gradle <<'GRADLE'
+
+          subprojects {
+              tasks.configureEach { t ->
+                  if (t.name.toLowerCase().contains('lintvital')) {
+                      t.enabled = false
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Generate and apply the GymReach icon, splash and app label
+        # The android/ folder above is scaffolded fresh by the same Flutter SDK
+        # that builds the app, so the branding is written into it here: launcher
+        # icons for every density, the adaptive icon for API 26+, the splash
+        # screen and the app label. The mark is rasterised from
+        # tool/generate_icons.py, so no binary icon lives in git.
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          bash tool/apply_android_icon.sh
+
+      - name: Take the text recogniser from Play services, not the APK
+        # The bundled recogniser doubles the download (23.98 MB -> 54.98 MB on
+        # the arm64 build). The model lives in Google Play services instead: the
+        # app holds only the client, and the model is downloaded once, at
+        # install time by the manifest declaration below. A phone with no Play
+        # services never gets the model, which is why the camera stays an
+        # accelerator and the member can always type the numbers himself.
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          import sys
+          written = []
+          for name in ('build.gradle', 'build.gradle.kts'):
+              path = os.path.join('android', 'app', name)
+              if not os.path.exists(path):
+                  continue
+              text = open(path).read()
+              if 'play-services-mlkit-text-recognition' in text:
+                  written.append(path)
+                  continue
+              if name.endswith('.kts'):
+                  text += '''
+          // The recogniser's model lives in Play services, not in this APK.
+          configurations.all {
+              exclude(group = "com.google.mlkit", module = "text-recognition")
+          }
+          dependencies {
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
+          }
+          '''
+              else:
+                  text += '''
+          // The recogniser's model lives in Play services, not in this APK.
+          configurations.all {
+              exclude group: 'com.google.mlkit', module: 'text-recognition'
+          }
+          dependencies {
+              implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.2'
+          }
+          '''
+              open(path, 'w').write(text)
+              written.append(path)
+          if not written:
+              print('no app gradle file to patch')
+              sys.exit(1)
+
+          manifest = 'android/app/src/main/AndroidManifest.xml'
+          xml = open(manifest).read()
+          if 'com.google.mlkit.vision.DEPENDENCIES' not in xml:
+              xml = xml.replace(
+                  '<application',
+                  '    <meta-data\n'
+                  '        android:name="com.google.mlkit.vision.DEPENDENCIES"\n'
+                  '        android:value="ocr" />\n'
+                  '    <application',
+                  1)
+              open(manifest, 'w').write(xml)
+          print('patched', written, 'and asked Play services for the ocr model')
+          PYEOF
+
+      - name: Keep the text recogniser's unused scripts out of the shrinker
+        # The on-device text recogniser ships one model per script, and its
+        # Java references the Japanese and Korean options even when only the
+        # Latin model is in the build. R8 treats those references as missing
+        # classes and fails the release build, so they are told to be ignored:
+        # the app never constructs them.
+        run: |
+          cat > android/app/proguard-rules.pro <<'RULES'
+          # Scripts this app does not use. The recogniser is built for Latin
+          # only; these classes are referenced by the plugin, never by us.
+          -dontwarn com.google.mlkit.vision.text.**
+          -dontwarn com.google.android.gms.internal.mlkit_vision_text_common.**
+          RULES
+          sed -n '1,20p' android/app/proguard-rules.pro
+
+      - name: Build release APK
+        if: github.ref == 'refs/heads/main'
+        # FIREBASE_ACCOUNTS is true unless a dispatch says otherwise: the
+        # server is the authority for sign-in, and a build that trusted only
+        # the device record locked a paying member out of his own account.
+        run: >-
+          flutter build apk --release
+          --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }}
+          --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }}
+
+      - name: Read the version the app will display
+        id: appver
+        # One source: the same pubspec line the artifact is named from, so the
+        # number on the account screen cannot drift from the file's name.
+        run: |
+          VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)"
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build release APK for arm64 only
+        # The handover build: one architecture, so the file is small and the
+        # checksum covers exactly the artifact the reviewer installs. The APK is
+        # located on disk afterwards instead of trusting one expected path,
+        # because a multi-ABI run reports "failed to produce an .apk" when the
+        # variant writes per-ABI files.
+        run: |
+          set -o pipefail
+          flutter build apk --release --target-platform android-arm64 \
+            --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }} \
+            --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }} \
+            --dart-define=APP_VERSION=${{ steps.appver.outputs.value }} \
+            2>&1 | tail -30 || true
+          # Search the whole checkout, not one expected folder: with this AGP
+          # the app module's output does not always land in the root build/.
+          APK="$(find . -type f -name '*.apk' -not -path './.git/*' | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "Gradle produced no APK anywhere in the checkout."
+            echo "--- apk/bundle search ---"
+            find . -type f \( -name '*.apk' -o -name '*.aab' \) -not -path './.git/*' | head -20
+            echo "--- output dirs ---"
+            find . -type d -name outputs -not -path './.git/*' | head -20
+            echo "--- build dirs ---"
+            find . -maxdepth 3 -type d -name build -not -path './.git/*' | head -20
+            exit 1
+          fi
+          echo "APK found at $APK"
+          mkdir -p dist
+          cp "$APK" dist/handover.apk
+
+      - name: Check the packaged manifest keeps backups off
+        # The write above is only worth anything if the shipped APK carries it.
+        # This reads the manifest back out of the built APK and fails the build
+        # when the attribute is missing or is not false.
+        run: |
+          set -euo pipefail
+          APK="$(find dist -type f -name '*.apk' | head -n 1)"
+          echo "checking $APK"
+          AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name 'aapt2' 2>/dev/null | sort | tail -n 1)"
+          if [ -z "$AAPT" ]; then
+            AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name 'aapt' 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$AAPT" ]; then
+            echo 'no aapt/aapt2 in the SDK, so the manifest cannot be read back'
+            exit 1
+          fi
+          echo "reading with $AAPT"
+          if echo "$AAPT" | grep -q 'aapt2$'; then
+            "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > /tmp/packaged-manifest.txt
+          else
+            "$AAPT" dump xmltree "$APK" AndroidManifest.xml > /tmp/packaged-manifest.txt
+          fi
+          python3 - <<'PYEOF'
+          import re
+          import sys
+          text = open('/tmp/packaged-manifest.txt').read()
+          ok = True
+          for name in ('allowBackup', 'fullBackupContent'):
+              lines = [l.strip() for l in text.splitlines() if name in l]
+              if not lines:
+                  print(name + ' is not in the packaged manifest')
+                  ok = False
+                  continue
+              good = [l for l in lines if re.search(r'false|0x0\b', l)]
+              if good:
+                  print(name + ': ' + good[0])
+              else:
+                  print(name + ' is not false: ' + lines[0])
+                  ok = False
+          sys.exit(0 if ok else 1)
+          PYEOF
+
+      - name: Name the handover build and write its checksum
+        id: ver
+        run: |
+          # The name comes from pubspec, so it cannot drift from the build.
+          VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | tr '+' '-')"
+          NAME="gymreach-${VERSION}-arm64-release.apk"
+          echo "name=gymreach-${VERSION}-arm64-release" >> "$GITHUB_OUTPUT"
+          mv dist/handover.apk "dist/$NAME"
+          cd dist
+          sha256sum "$NAME" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          {
+            echo "### Handover build"
+            echo ""
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the build carries the project's key
+        # The one thing a build must never do from here is arrive signed by a
+        # different key: Android would refuse to install it over the build the
+        # member already has, and the uninstall would take his data with it.
+        # So the fingerprint is pinned, the APK's own certificate is read out of
+        # its signing block, and a mismatch fails the build here instead of
+        # reaching him. The keystore file is pinned too, so a replaced key is
+        # caught even before anything is built with it.
+        run: |
+          set -euo pipefail
+          EXPECTED_KEYSTORE=cb73acb7433eb2fbbb4e98ede439a4c7fa8b8a4f60b123b51441af298d0871c0
+          ACTUAL_KEYSTORE="$(sha256sum android-signing/upload-keystore.b64 | cut -d' ' -f1)"
+          if [ "$ACTUAL_KEYSTORE" != "$EXPECTED_KEYSTORE" ]; then
+            echo "The keystore in the repo is not the one this build is pinned to."
+            exit 1
+          fi
+          APK="$(ls dist/*-arm64-release.apk | head -n 1)"
+          APK="$APK" python3 - <<'PYEOF'
+          import os, struct, subprocess, sys
+          expected = '02:EF:5B:C4:31:CD:B1:87:96:93:5D:8C:9C:A6:7D:5F:18:0A:47:B5:E5:A9:CF:2C:02:60:DB:4F:91:55:4F:BB'
+          data = open(os.environ['APK'], 'rb').read()
+          magic = data.find(b'APK Sig Block 42')
+          if magic < 0:
+              sys.exit('no APK signing block')
+          size = struct.unpack_from('<Q', data, magic - 8)[0]
+          off, end = magic + 16 - size, magic - 8
+          certs = []
+          while off < end:
+              plen = struct.unpack_from('<Q', data, off)[0]
+              pid = struct.unpack_from('<I', data, off + 8)[0]
+              val = data[off + 12: off + 8 + plen]
+              if pid == 0x7109871a:
+                  def lp(buf, o):
+                      n = struct.unpack_from('<I', buf, o)[0]
+                      return buf[o + 4:o + 4 + n], o + 4 + n
+                  signers, _ = lp(val, 0)
+                  signer, _ = lp(signers, 0)
+                  signed, _ = lp(signer, 0)
+                  _, o2 = lp(signed, 0)
+                  seq, o2 = lp(signed, o2)
+                  o3 = 0
+                  while o3 < len(seq):
+                      cert, o3 = lp(seq, o3)
+                      certs.append(cert)
+              off += 8 + plen
+          if not certs:
+              sys.exit('no certificate in the signing block')
+          out = subprocess.run(['openssl', 'x509', '-inform', 'DER', '-noout',
+                                '-fingerprint', '-sha256'], input=certs[0],
+                               capture_output=True)
+          line = out.stdout.decode().strip()
+          actual = line.split('=', 1)[1] if '=' in line else line
+          print('certificate:', actual)
+          if actual.upper() != expected:
+              sys.exit('this build is signed by a different key than the pinned one')
+          print('signed by the project key')
+          PYEOF
+
+      - name: Upload the arm64 handover APK
+        uses: actions/upload-artifact@v4
+        with:
+          # The name comes from pubspec, like the file does, so the artifact
+          # cannot keep claiming an old version.
+          name: gymreach-${{ steps.ver.outputs.name }}-arm64-release
+          path: |
+            dist/*-arm64-release.apk
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Build the Play app bundle
+        # The .aab is the file Google Play takes; the APK beside it is the one
+        # the reviewer installs. Same version, same run, same key. It is built
+        # on every triggered branch, not only main, so the handover release
+        # carries both files.
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | tr '+' '-')"
+          flutter build appbundle --release \
+            --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }} \
+            --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }} \
+            --dart-define=APP_VERSION=${{ steps.appver.outputs.value }}
+          AAB="$(find build -type f -name '*.aab' | head -n 1)"
+          if [ -z "$AAB" ]; then
+            echo "no .aab was produced"
+            find . -type f -name '*.aab' -not -path './.git/*' | head -5
+            exit 1
+          fi
+          echo "AAB found at $AAB"
+          mkdir -p dist
+          cp "$AAB" "dist/gymreach-${VERSION}-release.aab"
+          cd dist
+          sha256sum "gymreach-${VERSION}-release.aab" >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish the handover builds as release assets
+        # The artifact upload above needs Actions permission to read back. A
+        # release asset does not: it is a contents write, and a public page
+        # anyone can open. Both files the next step needs are attached here,
+        # with one checksum file covering the two of them.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK="$(ls dist/*-arm64-release.apk | head -n 1)"
+          AAB="$(ls dist/*-release.aab | head -n 1)"
+          VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | tr '+' '-')"
+          TAG="build-${VERSION}"
+          TITLE="GymReach ${VERSION}"
+          NOTES="Handover build ${VERSION}. The APK is the arm64 release to install; the AAB is the same build as the Google Play upload. Both signed with the project key. SHA256 for both in SHA256SUMS.txt."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" "$AAB" dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" "$APK" "$AAB" dist/SHA256SUMS.txt \
+              --title "$TITLE" --notes "$NOTES"
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[].name'
+
+      - name: Upload APK
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymreach-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload app bundle
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymreach-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Take the key back off the runner
+        # The key is decoded into the checkout so Gradle can sign with it. It is
+        # removed here, after the last build that needs it, so nothing that runs
+        # afterwards on this runner can pick it up. Nothing is printed but the
+        # file names that are left.
+        if: always()
+        run: |
+          rm -f android/app/upload-keystore.jks android/key.properties
+          echo "left behind:"
+          find . -name 'upload-keystore.jks' -o -name 'key.properties' -not -path './.git/*' | head

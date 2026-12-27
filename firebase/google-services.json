@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "522898521555",
+    "project_id": "gymreach-app-eg",
+    "storage_bucket": "gymreach-app-eg.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522898521555:android:16dac384c03e6f3eac8326",
+        "android_client_info": {
+          "package_name": "com.gymreach.gym_reach"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBK5suGqcr0lQya_haU9VJNjt17wYoAg94"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

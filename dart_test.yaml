@@ -1,0 +1,15 @@
+# Render harnesses are not tests.
+#
+# The files under test/ named shot_*_test.dart pump a screen, draw it to a PNG
+# and write it to /downloads, loading fonts from the machine that runs them.
+# That is how a screen gets looked at before it is reported. It is not a check
+# that can pass or fail on a clean runner: there is no /downloads there, and one
+# of them can sit at shutdown after it has written its image, which is exactly
+# what a CI job must not do with its time.
+#
+# They stay in the suite, tagged and skipped by default, so they are still built
+# and still compile. Run one by hand with:
+#   flutter test --run-skipped test/shot_home_test.dart
+tags:
+  shots:
+    skip: "render harness: writes an image and loads host fonts. Run with --run-skipped."
