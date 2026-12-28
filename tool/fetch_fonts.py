@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -46,6 +47,26 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def fetch(url: str) -> bytes:
+    """Fetch one file, retrying the transient failures GitHub raw throws.
+
+    A shared runner can be told 503 "Backend.max_conn reached" for a moment,
+    and that is not a reason to fail a build: three tries with a short wait
+    either get the bytes or say plainly that they could not.
+    """
+    last = "no attempt"
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                return response.read()
+        except Exception as error:  # noqa: BLE001 - retried, then reported
+            last = f"{error}"
+            print(f"  attempt {attempt} failed: {last}", file=sys.stderr)
+            if attempt < 3:
+                time.sleep(5 * attempt)
+    raise RuntimeError(last)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, expected in FILES.items():
@@ -56,8 +77,7 @@ def main() -> int:
         url = f"{BASE}/{name}"
         print(f"{name}: fetching")
         try:
-            with urllib.request.urlopen(url, timeout=60) as response:
-                data = response.read()
+            data = fetch(url)
         except Exception as error:  # noqa: BLE001 - report and stop, never guess
             print(f"  failed: {error}", file=sys.stderr)
             return 1
