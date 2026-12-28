@@ -2,7 +2,7 @@
 //
 // The bug this guards: a member record could be made before his name was
 // known, and it then carried the first part of his address as his name for
-// good. He signed up with his name and the app called him member.example.
+// good. He signed up with his name and the app called him member.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/mock_api_client.dart';

@@ -5,6 +5,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/inbody/inbody_parser.dart';
 import 'package:gym_reach/data/inbody/inbody_reader.dart';
@@ -34,6 +36,11 @@ class _FakeReader implements InBodyReader {
     onPass?.call(ReadPass.raw);
     return result;
   }
+
+  /// No words of its own: this fake has no recogniser, so the picture cannot
+  /// be checked and is never sent.
+  @override
+  Future<List<TextRow>> rowsOf(Uint8List bytes) async => const <TextRow>[];
 
   @override
   Future<void> close() async {}

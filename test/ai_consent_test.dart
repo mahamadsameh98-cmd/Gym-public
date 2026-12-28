@@ -21,7 +21,8 @@ void main() {
     await tester.pumpWidget(_app(const AiConsentScreen()));
     expect(find.textContaining('ذكاء اصطناعي من جوجل'), findsOneWidget);
     expect(find.textContaining('تحسين نماذجهم'), findsOneWidget);
-    expect(find.textContaining('من غير اسمك ولا كودك'), findsOneWidget);
+    expect(find.textContaining('بيتقص قبل الإرسال'), findsOneWidget);
+    expect(find.textContaining('مش بتتبعت خالص'), findsOneWidget);
     expect(find.byKey(const Key('ai-consent-accept')), findsOneWidget);
     expect(find.byKey(const Key('ai-consent-decline')), findsOneWidget);
   });

@@ -16,6 +16,7 @@ import '../../data/inbody/inbody_parser.dart';
 import '../../data/inbody/ai_reader.dart';
 import '../../data/inbody/document_scan.dart';
 import '../../data/inbody/inbody_reader.dart';
+import '../../data/inbody/personal_header.dart';
 import '../../data/inbody/last_read_store.dart';
 import '../../models/inbody.dart';
 import '../../theme/app_theme.dart';
@@ -271,16 +272,26 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     if (!mounted) {
       return;
     }
-    // The phone's reader came up short: ask before the picture leaves the
-    // phone, and only fill what it missed. A «لأ» changes nothing else.
+    // The phone's reader came up short: the picture is cut down to the numbers
+    // first, and only then is the member asked. If the block with his name
+    // cannot be found and removed, there is nothing to agree to and nothing is
+    // sent: the sentence on the consent screen has to be true.
     if (readIsShort(read) && _ai != null) {
-      final bool agreed = await _askAboutAi();
+      final Uint8List? toSend = await _pictureToSend(path);
       if (!mounted) {
         return;
       }
-      if (agreed) {
-        setState(() => _stage = InBodyReadStage.placing);
-        read = mergeMissingFields(read, await _readWithAi(path));
+      if (toSend == null) {
+        debugPrint('InBody AI skipped: the personal block could not be cut');
+      } else {
+        final bool agreed = await _askAboutAi();
+        if (!mounted) {
+          return;
+        }
+        if (agreed) {
+          setState(() => _stage = InBodyReadStage.placing);
+          read = mergeMissingFields(read, await _readWithAi(toSend));
+        }
       }
     }
     if (!mounted) {
@@ -319,14 +330,29 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     return agreed ?? false;
   }
 
-  /// The same picture, prepared the way the on-device reader prepares it: the
-  /// paper is found, straightened and scaled, so the model is sent the report
-  /// and not the room around it.
-  Future<InBodyRead> _readWithAi(String path) async {
+  /// The picture to send, or null when there is none that may be sent.
+  ///
+  /// Two steps: the paper is found, straightened and scaled so the model gets
+  /// the report and not the room around it; then the block the sheet prints
+  /// about the member is located by the words that label it, cut away, and the
+  /// cut picture is read again to check nothing personal is left. No block
+  /// found, or a cut that would take the numbers with it, means no picture.
+  Future<Uint8List?> _pictureToSend(String path) async {
     try {
-      final Uint8List prepared =
-          await const DocumentScan().prepare(await XFile(path).readAsBytes());
-      return await _ai!.read(prepared);
+      final Uint8List prepared = await const DocumentScan()
+          .prepare(await XFile(path).readAsBytes());
+      return await const PersonalHeader().forSending(prepared, _reader.rowsOf);
+    } catch (e) {
+      debugPrint('InBody AI picture step failed: $e');
+      return null;
+    }
+  }
+
+  /// The picture already cut down to the numbers: the model is sent that and
+  /// nothing else.
+  Future<InBodyRead> _readWithAi(Uint8List bytes) async {
+    try {
+      return await _ai!.read(bytes);
     } catch (e) {
       // A model that did not answer is the same as a model that found nothing:
       // the member types the numbers, and the screen says so.

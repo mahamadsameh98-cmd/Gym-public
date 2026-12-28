@@ -74,8 +74,7 @@ void main() {
     await tester.enterText(
         find.byKey(const Key('signup-password')), 'gymreach2026');
     // The city and the area are no longer typed here: the screen asks for the
-    // location, and the address comes from it. What this holds is that the name
-    // and the phone he typed are the ones kept.
+    // location, and the address comes from it.
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('signup-submit')));

@@ -23,6 +23,14 @@ abstract class InBodyReader {
     void Function(ReadPass pass)? onPass,
   });
 
+  /// Where the words sit in a picture handed straight to the model.
+  ///
+  /// The picture that would be sent to an AI reader is cut down first, and
+  /// finding what to cut means reading the exact bytes that would leave. A
+  /// reader with no recogniser of its own returns nothing, and the caller then
+  /// sends nothing rather than sending a picture it could not check.
+  Future<List<TextRow>> rowsOf(Uint8List bytes) async => const <TextRow>[];
+
   /// Releases the model. Called when the screen that used it goes away.
   Future<void> close();
 }
@@ -73,7 +81,27 @@ class OnDeviceInBodyReader implements InBodyReader {
     ).run(imagePath, onPass: onPass);
   }
 
+  @override
+  Future<List<TextRow>> rowsOf(Uint8List bytes) async {
+    final Directory dir = Directory.systemTemp.createTempSync('inbody-rows');
+    final File file = File('${dir.path}/sheet.png')..writeAsBytesSync(bytes);
+    try {
+      return await _rowsAt(file.path);
+    } finally {
+      try {
+        dir.deleteSync(recursive: true);
+      } catch (_) {
+        // A temp directory that will not go is the system's business.
+      }
+    }
+  }
+
   Future<InBodyRead> _readPath(String path) async {
+    final List<TextRow> rows = await _rowsAt(path);
+    return parseInBody(rows).withRows(rows);
+  }
+
+  Future<List<TextRow>> _rowsAt(String path) async {
     final InputImage input = InputImage.fromFilePath(path);
     final RecognizedText text = await _recognizer.processImage(input);
     // The words and where they sat, not just the words: on a three-column
@@ -112,7 +140,7 @@ class OnDeviceInBodyReader implements InBodyReader {
         }
       }
     }
-    return parseInBody(rows).withRows(rows);
+    return rows;
   }
 
   /// The prepared copy, written where the recogniser can read it. The original

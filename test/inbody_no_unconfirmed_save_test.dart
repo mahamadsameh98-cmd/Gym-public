@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/inbody/inbody_parser.dart';
 import 'package:gym_reach/data/inbody/inbody_reader.dart';
@@ -23,6 +25,11 @@ class _Reader implements InBodyReader {
       text: 'synthetic',
     );
   }
+
+  /// No words of its own: this fake has no recogniser, so the picture cannot
+  /// be checked and is never sent.
+  @override
+  Future<List<TextRow>> rowsOf(Uint8List bytes) async => const <TextRow>[];
 
   @override
   Future<void> close() async {}
