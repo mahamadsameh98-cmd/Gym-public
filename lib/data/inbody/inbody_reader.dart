@@ -149,7 +149,7 @@ class OnDeviceInBodyReader implements InBodyReader {
   Future<String> _prepare(String path) async {
     try {
       final Uint8List original = await File(path).readAsBytes();
-      final Uint8List prepared = await _scan.prepare(original);
+      final Uint8List prepared = await _scan.prepare(original, cacheKey: path);
       if (prepared.isEmpty || identical(prepared, original)) {
         return path;
       }

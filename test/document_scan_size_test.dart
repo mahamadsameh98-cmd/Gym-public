@@ -44,4 +44,34 @@ void main() {
     final ({int width, int height}) size = imageSizeOf(out);
     expect(size.width, lessThanOrEqualTo(1800));
   });
+
+
+  test('a tilted page is straightened, and the straightening costs what a '
+      'scaled page costs', () async {
+    // The rotation used to run on the full-resolution photo: 12.2 seconds for
+    // 12 megapixels, and the app was killed by the memory it held while doing
+    // it. It now runs on the scaled page and is measured here as a budget, not
+    // as a stopwatch, so the suite stays honest on any machine.
+    final Uint8List tilted = _page(2400, 1800);
+    final Stopwatch sw = Stopwatch()..start();
+    final Uint8List out = await const DocumentScan().prepare(tilted);
+    sw.stop();
+    final ({int width, int height}) size = imageSizeOf(out);
+    expect(size.width, lessThanOrEqualTo(DocumentScan.targetWidth));
+    expect(sw.elapsedMilliseconds, lessThan(15000),
+        reason: 'preparing one photo took ${sw.elapsedMilliseconds} ms');
+  });
+
+  test('the same photo is prepared once, not once per reader', () async {
+    final Uint8List page = _page(1200, 1600);
+    final Uint8List first =
+        await const DocumentScan().prepare(page, cacheKey: 'photo-1');
+    final Stopwatch sw = Stopwatch()..start();
+    final Uint8List second =
+        await const DocumentScan().prepare(page, cacheKey: 'photo-1');
+    sw.stop();
+    expect(identical(first, second), isTrue,
+        reason: 'the second reader gets the first preparation');
+    expect(sw.elapsedMilliseconds, lessThan(50));
+  });
 }

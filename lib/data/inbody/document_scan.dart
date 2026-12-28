@@ -16,6 +16,14 @@ import 'package:image/image.dart' as img;
 class DocumentScan {
   const DocumentScan();
 
+  /// The last picture prepared, keyed by the photo it came from.
+  ///
+  /// One photo was being prepared twice - once for the second read and again
+  /// before the AI step - and at 12 megapixels each preparation holds six
+  /// full-size copies of the page at once. The second one now gets the first
+  /// one's result instead of doing the work and paying the memory again.
+  static ({String key, Uint8List bytes})? _last;
+
   /// The width the sheet is scaled to before it is read. A printed InBody
   /// report is dense; below this the small print stops being letters.
   static const int targetWidth = 1800;
@@ -28,7 +36,11 @@ class DocumentScan {
   /// Returns the prepared picture as PNG bytes, or the original bytes when the
   /// picture cannot be decoded at all: a scan step that throws is worse than a
   /// photo that was not improved.
-  Future<Uint8List> prepare(Uint8List bytes) async {
+  Future<Uint8List> prepare(Uint8List bytes, {String? cacheKey}) async {
+    final ({String key, Uint8List bytes})? remembered = _last;
+    if (cacheKey != null && remembered != null && remembered.key == cacheKey) {
+      return remembered.bytes;
+    }
     img.Image? source = img.decodeImage(bytes);
     if (source == null) {
       return bytes;
@@ -49,18 +61,24 @@ class DocumentScan {
         img.copyCrop(grey, x: paper.x, y: paper.y, width: paper.w, height: paper.h);
 
     final double angle = _bestAngle(cropped);
-    final img.Image upright = angle.abs() < 0.25
-        ? cropped
-        : img.copyRotate(cropped, angle: angle, interpolation: img.Interpolation.cubic);
 
     // The page is only ever left as it is or shrunk to the target width. A
     // capture narrower than the target keeps its own pixels: they are the only
     // detail that exists.
-    final int width = math.min(targetWidth, upright.width);
-    final img.Image scaled = width == upright.width
-        ? upright
-        : img.copyResize(upright,
+    final int width = math.min(targetWidth, cropped.width);
+    final img.Image scaled = width == cropped.width
+        ? cropped
+        : img.copyResize(cropped,
             width: width, interpolation: img.Interpolation.cubic);
+
+    // The straightening happens on the scaled page, not on the full-resolution
+    // one. Rotating 12 megapixels with cubic interpolation took 12.2 seconds on
+    // a desktop; the same rotation on the 1800-pixel page takes 0.7 and the
+    // print is what the recogniser reads either way.
+    final img.Image upright = angle.abs() < 0.25
+        ? scaled
+        : img.copyRotate(scaled,
+            angle: angle, interpolation: img.Interpolation.linear);
     // A histogram stretch, not a brightness knob: the photo is grey because it
     // was shot in room light, and what the recogniser needs is the full range
     // from paper to ink. The one percent at each end is ignored so a glare
@@ -76,8 +94,12 @@ class DocumentScan {
     // stays because the arithmetic is right and only the parameters are
     // unproven, and an unused private method is cheaper than losing it.
     final img.Image contrast =
-        img.adjustColor(scaled, contrast: 1.25, saturation: 0);
-    return Uint8List.fromList(img.encodePng(contrast, level: 1));
+        img.adjustColor(upright, contrast: 1.25, saturation: 0);
+    final Uint8List out = Uint8List.fromList(img.encodePng(contrast, level: 1));
+    if (cacheKey != null) {
+      _last = (key: cacheKey, bytes: out);
+    }
+    return out;
   }
 
   /// An unsharp mask: the picture plus the difference between itself and a
@@ -215,13 +237,21 @@ class DocumentScan {
       final img.Image rotated = img.copyRotate(small, angle: angle);
       final int h = rotated.height;
       final int w = rotated.width;
+      // Read the bytes, not one Pixel object per pixel: the old loop made
+      // about a million of them and took eight seconds on its own.
+      final Uint8List data = rotated.toUint8List();
+      final int channels = rotated.numChannels;
+      final int rowBytes = w * channels;
       final List<double> means = List<double>.filled(h, 0);
       for (int y = 0; y < h; y++) {
         double sum = 0;
+        int counted = 0;
+        final int rowStart = y * rowBytes;
         for (int x = 0; x < w; x += 2) {
-          sum += rotated.getPixel(x, y).luminance;
+          sum += data[rowStart + x * channels];
+          counted++;
         }
-        means[y] = sum / (w / 2);
+        means[y] = counted == 0 ? 0 : sum / counted;
       }
       double variance = 0;
       for (int y = 1; y < h; y++) {

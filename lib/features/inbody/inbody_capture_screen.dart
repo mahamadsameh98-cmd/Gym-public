@@ -158,11 +158,17 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       if (injected != null) {
         path = await injected(source);
       } else {
-        // No maxWidth and no imageQuality: both of those make image_picker
-        // resize and re-encode the capture, and re-encoding is detail thrown
-        // away before anything has read it. The file the camera produced is
-        // the file that gets read.
-        final XFile? shot = await _picker.pickImage(source: source);
+        // Capped at 2400 pixels wide. A modern camera hands back 12 to 48
+        // megapixels, and the reading pipeline then holds six full-size copies
+        // of the page at once: on a 48 MP capture that is over a gigabyte
+        // before the recogniser runs, and Android kills the app. The reader
+        // scales the page to 1800 wide anyway, so 2400 keeps more detail than
+        // it uses and costs a third of the memory.
+        final XFile? shot = await _picker.pickImage(
+          source: source,
+          maxWidth: 2400,
+          imageQuality: 92,
+        );
         path = shot?.path;
       }
       if (path == null) {
@@ -340,7 +346,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   Future<Uint8List?> _pictureToSend(String path) async {
     try {
       final Uint8List prepared = await const DocumentScan()
-          .prepare(await XFile(path).readAsBytes());
+          .prepare(await XFile(path).readAsBytes(), cacheKey: path);
       return await const PersonalHeader().forSending(prepared, _reader.rowsOf);
     } catch (e) {
       debugPrint('InBody AI picture step failed: $e');
