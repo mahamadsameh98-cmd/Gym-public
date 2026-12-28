@@ -12,6 +12,7 @@ import '../../theme/tokens.dart';
 import '../../util/format.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/entitlement_gate.dart';
+import '../../data/inbody/ai_reader.dart';
 import 'inbody_capture_screen.dart';
 import 'inbody_send_screen.dart';
 import '../../widgets/screen_header.dart';
@@ -630,6 +631,7 @@ class InBodyScreen extends StatelessWidget {
         title: 'قراءة إن بودي',
         subtitle: 'اقرا تقريرك، راجع الأرقام، واحفظهم في تاريخك',
         builder: (BuildContext context) => InBodyCaptureScreen(
+            aiReader: GeminiInBodyReader(),
           api: api,
           memberId: memberId,
         ),

@@ -10,6 +10,7 @@ import '../../widgets/app_button.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
 import 'compare_reports_screen.dart';
+import '../../data/inbody/ai_reader.dart';
 import 'inbody_capture_screen.dart';
 
 /// The member's own weigh-ins, newest first.
@@ -46,6 +47,7 @@ class _InBodyHistoryScreenState extends State<InBodyHistoryScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => InBodyCaptureScreen(
+            aiReader: GeminiInBodyReader(),
           api: widget.api,
           memberId: widget.memberId,
         ),

@@ -10,6 +10,7 @@ import '../../util/format.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
+import '../../data/inbody/ai_reader.dart';
 import 'inbody_capture_screen.dart';
 import 'inbody_history_screen.dart';
 
@@ -121,6 +122,7 @@ class _InBodyDashboardScreenState extends State<InBodyDashboardScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => InBodyCaptureScreen(
+            aiReader: GeminiInBodyReader(),
           api: widget.api,
           memberId: widget.memberId,
         ),

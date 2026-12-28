@@ -80,7 +80,9 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   CaptureScore? _quality;
 
   late InBodyReader _reader = widget.reader ?? OnDeviceInBodyReader();
-  late InBodyAiReader _ai = widget.aiReader ?? GeminiInBodyReader();
+  /// Null unless the caller handed one in: a capture screen with no AI
+  /// reader asks nothing and sends nothing.
+  InBodyAiReader? get _ai => widget.aiReader;
 
   String? _path;
   Uint8List? _bytes;
@@ -109,7 +111,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // The model is a device resource; a screen that keeps it open keeps the
     // camera feature's memory for nothing.
     _reader.close();
-    _ai.close();
+    widget.aiReader?.close();
     super.dispose();
   }
 
@@ -271,7 +273,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     }
     // The phone's reader came up short: ask before the picture leaves the
     // phone, and only fill what it missed. A «لأ» changes nothing else.
-    if (readIsShort(read)) {
+    if (readIsShort(read) && _ai != null) {
       final bool agreed = await _askAboutAi();
       if (!mounted) {
         return;
@@ -324,7 +326,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     try {
       final Uint8List prepared =
           await const DocumentScan().prepare(await XFile(path).readAsBytes());
-      return await _ai.read(prepared);
+      return await _ai!.read(prepared);
     } catch (e) {
       // A model that did not answer is the same as a model that found nothing:
       // the member types the numbers, and the screen says so.

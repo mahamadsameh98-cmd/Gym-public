@@ -73,8 +73,9 @@ void main() {
         find.byKey(const Key('signup-email')), 'new.member@gymreach.test');
     await tester.enterText(
         find.byKey(const Key('signup-password')), 'gymreach2026');
-    await tester.enterText(find.byKey(const Key('signup-city')), 'الجيزة');
-    await tester.enterText(find.byKey(const Key('signup-area')), 'الدقي');
+    // The city and the area are no longer typed here: the screen asks for the
+    // location, and the address comes from it. What this holds is that the name
+    // and the phone he typed are the ones kept.
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('signup-submit')));
@@ -87,6 +88,6 @@ void main() {
         reason: 'the name he typed, not the part of the email before the @');
     expect(me.phone, '01001234567',
         reason: 'edit profile reads this back instead of asking again');
-    expect(me.city, 'الجيزة');
+    expect(me.phone, '01001234567');
   });
 }
