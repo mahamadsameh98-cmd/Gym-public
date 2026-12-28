@@ -14,6 +14,7 @@ import '../../models/member.dart';
 import '../../models/visit.dart';
 import '../../data/profile_photo.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/motion.dart';
 import '../../theme/gym_icons.dart';
 import '../../theme/tokens.dart';
 import '../../util/gym_identity.dart';
@@ -440,7 +441,26 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
               if (snap.hasError) {
                 return _ErrorView(tokens: t, onRetry: _reload);
               }
-              return Center(child: CircularProgressIndicator(color: t.action));
+              // The page's own shape, standing in for the page: the screen
+              // does not jump when the data lands, and a slow connection looks
+              // like loading rather than like a stall.
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(
+                    AppSpace.lg, AppSpace.lg, AppSpace.lg, AppSpace.xxl),
+                children: <Widget>[
+                  const Skeleton(height: 132, radius: AppRadius.card),
+                  const SizedBox(height: AppSpace.lg),
+                  const Skeleton(height: 18, width: 120),
+                  const SizedBox(height: AppSpace.md),
+                  const Skeleton(height: 96, radius: AppRadius.card),
+                  const SizedBox(height: AppSpace.md),
+                  const Skeleton(height: 96, radius: AppRadius.card),
+                  const SizedBox(height: AppSpace.lg),
+                  const Skeleton(height: 18, width: 160),
+                  const SizedBox(height: AppSpace.md),
+                  const Skeleton(height: 96, radius: AppRadius.card),
+                ],
+              );
             }
             return NotificationListener<ScrollNotification>(
               onNotification: (ScrollNotification n) {
@@ -476,12 +496,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                     // People first: a member who types a trainer's name is
                     // looking for a person, not a gym that happens to share a
                     // word with it.
-                    ...feed.searchCoaches
-                        .map((Coach c) => _buildPersonResult(t, c)),
+                    ...feed.searchCoaches.toList().asMap().entries.map(
+                          (MapEntry<int, Coach> e) => StaggeredIn(
+                            index: e.key,
+                            child: _buildPersonResult(t, e.value),
+                          ),
+                        ),
                     if (feed.gyms.isEmpty && feed.searchCoaches.isEmpty)
                       _emptyGyms(t, searching: true)
                     else
-                      ...feed.gyms.map((Gym g) => _buildGymCard(t, g)),
+                      ...feed.gyms.toList().asMap().entries.map(
+                            (MapEntry<int, Gym> e) => StaggeredIn(
+                              index: e.key + feed.searchCoaches.length,
+                              child: _buildGymCard(t, e.value),
+                            ),
+                          ),
                   ] else ...<Widget>[
                     // The page reads top to bottom as: what the platform is
                     // showing him, what he can go and find, and then the gyms.
@@ -661,14 +690,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                           // scrolled down to the results.
                           suffixIcon: _search.text.isEmpty
                               ? null
-                              : GestureDetector(
-                                  key: const Key('search-clear'),
-                                  onTap: _clearSearch,
-                                  behavior: HitTestBehavior.opaque,
-                                  child: Icon(
-                                    Icons.close,
-                                    size: 17,
-                                    color: t.onBannerMuted,
+                              : Semantics(
+                                  button: true,
+                                  label: 'مسح البحث',
+                                  child: GestureDetector(
+                                    key: const Key('search-clear'),
+                                    onTap: _clearSearch,
+                                    behavior: HitTestBehavior.opaque,
+                                    child: Icon(
+                                      Icons.close,
+                                      size: 17,
+                                      color: t.onBannerMuted,
+                                    ),
                                   ),
                                 ),
                           suffixIconConstraints: const BoxConstraints(
@@ -1019,21 +1052,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
         children: <Widget>[
           Text(
             searching
-                ? 'مفيش جيم بالاسم ده. جرّب كلمة تانية.'
-                : 'مفيش جيم مطابق للفلتر ده. جرّب تشيل فلتر.',
+                ? 'لا توجد صالات بهذا الاسم. البحث بكلمة أقصر أو باسم المنطقة '
+                    'يعطي نتائج أكثر.'
+                : 'لا توجد صالات مطابقة لهذا الفلتر.',
             style: AppText.meta(t),
           ),
-          if (searching) ...<Widget>[
-            const SizedBox(height: 10),
-            AppButton(
-              label: 'امسح البحث',
-              tone: AppButtonTone.outline,
-              expand: false,
-              height: 40,
-              arrow: false,
-              onPressed: _clearSearch,
-            ),
-          ],
+          // A state with nothing in it still owes the member a next step.
+          const SizedBox(height: 10),
+          AppButton(
+            label: searching ? 'امسح البحث' : 'امسح الفلتر',
+            tone: AppButtonTone.outline,
+            expand: false,
+            height: 44,
+            arrow: false,
+            onPressed: searching ? _clearSearch : _clearFilters,
+          ),
         ],
       ),
     );
@@ -1187,6 +1220,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   void _clearSearch() {
     _search.clear();
     _setQuery(_query.copyWith(search: ''));
+  }
+
+  /// Every narrowing filter back to nothing, so an empty result has a way out
+  /// that does not mean hunting for the chips that caused it.
+  void _clearFilters() {
+    _setQuery(GymQuery(favouriteIds: _query.favouriteIds));
   }
 
   /// Opens the rating screen for the newest visit that has no rating yet, and
@@ -2169,13 +2208,20 @@ class _ErrorView extends StatelessWidget {
             Icon(Icons.wifi_off, size: 32, color: tokens.textMuted),
             const SizedBox(height: 12),
             Text(
-              'مش قادرين نجيب البيانات دلوقتي',
+              'تعذّر تحميل البيانات',
               style: TextStyle(color: tokens.text, fontSize: 15),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'تحقّق من الاتصال بالإنترنت، ثم أعد المحاولة.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: tokens.textMuted, fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 12),
             TextButton(
               onPressed: onRetry,
-              child: Text('جرّب تاني', style: TextStyle(color: tokens.action)),
+              child: Text('إعادة المحاولة',
+                  style: TextStyle(color: tokens.action)),
             ),
           ],
         ),

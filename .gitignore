@@ -34,15 +34,6 @@ assets/fonts/*.ttf
 !assets/fonts/NotoSansArabic-Regular.ttf
 !assets/fonts/NotoSansArabic-SemiBold.ttf
 !assets/fonts/NotoSansArabic-Bold.ttf
-# This snapshot commits the four Montserrat files too. Fetching them from
-# GitHub at build time made the build fail whenever that host answered 503, and
-# a build that depends on someone else's rate limit is not a build. The licence
-# is beside them (OFL.txt) and the sha256 in tool/fetch_fonts.py still checks
-# whatever is on disk.
-!assets/fonts/Montserrat-Regular.ttf
-!assets/fonts/Montserrat-Medium.ttf
-!assets/fonts/Montserrat-SemiBold.ttf
-!assets/fonts/Montserrat-Bold.ttf
 
 # Web scaffolding, generated for the preview harness only
 /web/

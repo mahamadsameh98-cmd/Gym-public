@@ -17,6 +17,7 @@ import '../../data/referral_store.dart';
 import '../../models/app_notice.dart';
 import '../../models/member.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/gym_icons.dart';
 import '../../theme/tokens.dart';
 import '../../util/format.dart';
 import '../../widgets/avatar.dart';
@@ -172,7 +173,7 @@ class _AccountScreenState extends State<AccountScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               SelectableText(
-                text ?? 'لسه مفيش قراءة على الجهاز ده.',
+                text ?? 'لا توجد قراءة محفوظة على هذا الجهاز بعد.',
                 key: const Key('last-read-text'),
                 style: AppText.meta(t, size: 13),
               ),
@@ -180,7 +181,7 @@ class _AccountScreenState extends State<AccountScreen> {
               // The words with their boxes and the picture's size, so the
               // phone's own grouping can be read instead of guessed at.
               SelectableText(
-                dump ?? 'مفيش بيانات كلمات محفوظة.',
+                dump ?? 'لا توجد بيانات كلمات محفوظة.',
                 key: const Key('last-read-dump'),
                 style: AppText.meta(t, size: 11),
               ),
@@ -216,7 +217,9 @@ class _AccountScreenState extends State<AccountScreen> {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.cardAll),
         content: Text(
-          'هتخرج من الحساب وترجع لشاشة الدخول. تحب تكمّل؟',
+          'سيتم الخروج من الحساب والعودة إلى شاشة الدخول. '
+          'البيانات المحفوظة على هذا الجهاز تبقى كما هي، وستحتاج بيانات الدخول '
+          'مرة أخرى. هل تريد المتابعة؟',
           style: AppText.body(t, size: 14),
         ),
         actions: <Widget>[
@@ -407,32 +410,45 @@ class _AccountScreenState extends State<AccountScreen> {
                       0,
                     ),
                     child: Text(
-                      'البيانات هنا تجريبية بالكامل: الجيمات، الفروع، الأسعار '
-                      'والاشتراكات كلها وهمية. الدفع تجريبي ومفيش فلوس بتتحول.',
+                      'هذه النسخة تجريبية: الصالات والفروع والأسعار والاشتراكات '
+                      'بيانات تجريبية، والدفع لا يتم ولا تُحوَّل أي مبالغ.',
                       style: AppText.caption(t, size: 13).copyWith(
                         color: t.textFaint,
                         height: 1.5,
                       ),
                     ),
                   ),
+                // A destructive row is not one more row in the list: it sits
+                // apart, under its own rule, in the danger colour.
+                const SizedBox(height: AppSpace.lg),
+                Container(height: 1, color: t.border),
+                const SizedBox(height: AppSpace.sm),
                 _Row(
                   rowKey: const Key('account-sign-out'),
                   icon: Icons.logout,
                   label: 'الخروج من الحساب',
+                  hint: 'تحتاج بيانات الدخول مرة أخرى',
                   danger: true,
                   onTap: _confirmSignOut,
                 ),
                 const SizedBox(height: AppSpace.lg),
                 Center(
-                  child: GestureDetector(
-                    // A long press here shows what the last InBody read saw,
-                    // for a screenshot when a reading comes out wrong. Nobody
-                    // taps a version line, so it is not a debug panel.
-                    key: const Key('account-version'),
+                  child: Semantics(
+                    // A long press is invisible to a screen reader, so the
+                    // action is announced by name as well.
+                    label: 'نسخة التطبيق $appVersion. اضغط مطوّلًا لعرض آخر قراءة.',
+                    button: true,
                     onLongPress: () => _showLastRead(t),
-                    child: Text(
-                      'Forma Radar · نسخة $appVersion',
-                      style: AppText.caption(t, size: 13),
+                    child: GestureDetector(
+                      // A long press here shows what the last InBody read saw,
+                      // for a screenshot when a reading comes out wrong.
+                      // Nobody taps a version line, so it is not a debug panel.
+                      key: const Key('account-version'),
+                      onLongPress: () => _showLastRead(t),
+                      child: Text(
+                        'Forma Radar · نسخة $appVersion',
+                        style: AppText.caption(t, size: 13),
+                      ),
                     ),
                   ),
                 ),
@@ -490,7 +506,10 @@ class _Row extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         label,
-                        maxLines: 1,
+                        // Two lines, not one: an Arabic label is longer than
+                        // its English and an ellipsis in the middle of a word
+                        // reads as a different word.
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.label(t, size: 14.5).copyWith(color: ink),
                       ),
@@ -498,14 +517,19 @@ class _Row extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           hint!,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppText.caption(t),
+                          style: AppText.caption(t, size: 13)
+                              .copyWith(height: 1.5),
                         ),
                       ],
                     ],
                   ),
                 ),
+                const SizedBox(width: AppSpace.sm),
+                // A row that opens a screen has to look like it opens one.
+                // Directional, so it mirrors itself for RTL.
+                GymIcon(GymIcons.chevron, size: 16, color: t.textMuted),
               ],
             ),
           ),

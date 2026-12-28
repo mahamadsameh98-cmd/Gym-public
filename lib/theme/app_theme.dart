@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import 'motion.dart';
 import 'tokens.dart';
 
 /// Makes the active token set reachable from any widget.
@@ -159,6 +160,8 @@ ThemeData buildAppTheme(AppTokens tokens) {
     canvasColor: tokens.background,
     dividerColor: tokens.border,
     splashFactory: InkSparkle.splashFactory,
+    // One transition for every screen in the app, in both directions.
+    pageTransitionsTheme: AppMotionOf.pageTransitions(),
     iconTheme: IconThemeData(color: tokens.textMuted, size: 22),
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: tokens.action,

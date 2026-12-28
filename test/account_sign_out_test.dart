@@ -61,7 +61,9 @@ void main() {
     // The handler fires: the confirmation sheet is the proof, not a dead tap.
     await tester.tap(signOut);
     await tester.pumpAndSettle();
-    expect(find.text('هتخرج من الحساب وترجع لشاشة الدخول. تحب تكمّل؟'), findsOneWidget);
+    expect(find.text('سيتم الخروج من الحساب والعودة إلى شاشة الدخول. '
+        'البيانات المحفوظة على هذا الجهاز تبقى كما هي، وستحتاج بيانات الدخول '
+        'مرة أخرى. هل تريد المتابعة؟'), findsOneWidget);
     await tester.tap(find.text('لا'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('account-sign-out')), findsOneWidget);
