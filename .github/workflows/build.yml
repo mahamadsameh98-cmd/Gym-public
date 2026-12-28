@@ -589,6 +589,11 @@ jobs:
         # the reviewer installs. Same version, same run, same key. It is built
         # on every triggered branch, not only main, so the handover release
         # carries both files.
+        #
+        # In this snapshot the same AGP reports "failed to produce an .aab"
+        # after writing one, so this step must not stop the run: the arm64 APK
+        # above is the file that ships, and no Play upload happens here.
+        continue-on-error: true
         run: |
           set -euo pipefail
           VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | tr '+' '-')"
