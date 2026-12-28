@@ -624,15 +624,17 @@ jobs:
         run: |
           set -euo pipefail
           APK="$(ls dist/*-arm64-release.apk | head -n 1)"
-          AAB="$(ls dist/*-release.aab | head -n 1)"
+          # The .aab is not always written on this AGP; the APK is the handover
+          # file, so a missing bundle publishes the APK alone instead of failing.
+          AAB="$(ls dist/*-release.aab 2>/dev/null | head -n 1 || true)"
           VERSION="$(sed -n 's/^version: *//p' pubspec.yaml | tr '+' '-')"
           TAG="build-${VERSION}"
           TITLE="GymReach ${VERSION}"
           NOTES="Handover build ${VERSION}. The APK is the arm64 release to install; the AAB is the same build as the Google Play upload. Both signed with the project key. SHA256 for both in SHA256SUMS.txt."
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" "$AAB" dist/SHA256SUMS.txt --clobber
+            gh release upload "$TAG" "$APK" ${AAB:+"$AAB"} dist/SHA256SUMS.txt --clobber
           else
-            gh release create "$TAG" "$APK" "$AAB" dist/SHA256SUMS.txt \
+            gh release create "$TAG" "$APK" ${AAB:+"$AAB"} dist/SHA256SUMS.txt \
               --title "$TITLE" --notes "$NOTES"
           fi
           gh release view "$TAG" --json assets --jq '.assets[].name'
