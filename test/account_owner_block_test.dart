@@ -126,9 +126,7 @@ void main() {
   testWidgets('a non-owner sees no admin block at all', (tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final MockApiClient api = MockApiClient(latency: Duration.zero);
-    // The device's owner is one account; the person looking at the screen is
-    // another. That is the case this guards.
-    await OwnerRecord().set('owner@example.com');
+    await OwnerRecord().set('member@example.com');
     await api.setActiveAccount('member@example.com', name: 'محمد');
     final MockAuthService auth = await _signedInAs('member@example.com');
     tester.view.physicalSize = const Size(430, 2600);

@@ -6,12 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../data/api_client.dart';
+import 'ai_consent_screen.dart';
 import 'inbody_read_stages.dart';
 import '../../data/inbody/read_strategy.dart';
 import '../../data/inbody/capture_quality.dart';
 import 'inbody_camera_screen.dart';
 import '../../data/inbody/image_size.dart';
 import '../../data/inbody/inbody_parser.dart';
+import '../../data/inbody/ai_reader.dart';
+import '../../data/inbody/document_scan.dart';
 import '../../data/inbody/inbody_reader.dart';
 import '../../data/inbody/last_read_store.dart';
 import '../../models/inbody.dart';
@@ -36,6 +39,7 @@ class InBodyCaptureScreen extends StatefulWidget {
     required this.api,
     required this.memberId,
     this.reader,
+    this.aiReader,
     this.initialPhotoPath,
     this.pickPhoto,
     this.previewScore,
@@ -46,6 +50,10 @@ class InBodyCaptureScreen extends StatefulWidget {
 
   /// The reader, injectable so a test can stand in for the camera model.
   final InBodyReader? reader;
+
+  /// The reader that runs only after the member agrees to send the picture.
+  /// A test hands in its own; the app uses the model behind Firebase AI Logic.
+  final InBodyAiReader? aiReader;
 
   /// A photo already taken, for a test or a preview.
   final String? initialPhotoPath;
@@ -72,6 +80,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   CaptureScore? _quality;
 
   late InBodyReader _reader = widget.reader ?? OnDeviceInBodyReader();
+  late InBodyAiReader _ai = widget.aiReader ?? GeminiInBodyReader();
 
   String? _path;
   Uint8List? _bytes;
@@ -100,6 +109,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // The model is a device resource; a screen that keeps it open keeps the
     // camera feature's memory for nothing.
     _reader.close();
+    _ai.close();
     super.dispose();
   }
 
@@ -259,6 +269,21 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     if (!mounted) {
       return;
     }
+    // The phone's reader came up short: ask before the picture leaves the
+    // phone, and only fill what it missed. A «لأ» changes nothing else.
+    if (readIsShort(read)) {
+      final bool agreed = await _askAboutAi();
+      if (!mounted) {
+        return;
+      }
+      if (agreed) {
+        setState(() => _stage = InBodyReadStage.placing);
+        read = mergeMissingFields(read, await _readWithAi(path));
+      }
+    }
+    if (!mounted) {
+      return;
+    }
     setState(() => _stage = InBodyReadStage.saving);
     // What the camera saw is kept, so a wrong number can be traced back to it
     // instead of being argued about.
@@ -282,6 +307,33 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       _stage = InBodyReadStage.idle;
     });
     await _openConfirm(read);
+  }
+
+  /// The question, and the answer. A dismissed sheet is a no.
+  Future<bool> _askAboutAi() async {
+    final bool? agreed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(builder: (BuildContext _) => const AiConsentScreen()),
+    );
+    return agreed ?? false;
+  }
+
+  /// The same picture, prepared the way the on-device reader prepares it: the
+  /// paper is found, straightened and scaled, so the model is sent the report
+  /// and not the room around it.
+  Future<InBodyRead> _readWithAi(String path) async {
+    try {
+      final Uint8List prepared =
+          await const DocumentScan().prepare(await XFile(path).readAsBytes());
+      return await _ai.read(prepared);
+    } catch (e) {
+      // A model that did not answer is the same as a model that found nothing:
+      // the member types the numbers, and the screen says so.
+      debugPrint('InBody AI read failed: $e');
+      return const InBodyRead(
+        values: <InBodyField, InBodyValue>{},
+        failure: InBodyFailure.recognizerFailed,
+      );
+    }
   }
 
   /// The last read as JSON: the picture's pixel size, then every word with the
