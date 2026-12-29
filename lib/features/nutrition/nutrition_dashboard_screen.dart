@@ -159,7 +159,7 @@ class _NutritionDashboardScreenState extends State<NutritionDashboardScreen> {
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (BuildContext context) =>
-                                  const MealPlanScreen(),
+                                  MealPlanScreen(api: widget.api),
                             ),
                           ),
                         ),

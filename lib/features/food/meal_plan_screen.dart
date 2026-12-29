@@ -8,9 +8,12 @@ import '../../widgets/app_button.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
 import '../../widgets/tag.dart';
+import '../../data/api_client.dart';
+import '../nutrition/nutrition_follow_up_screen.dart';
 import 'food_catalog.dart';
 import 'food_exclusions.dart';
 import 'food_search_screen.dart';
+import 'health_gate.dart';
 import 'meal_plan.dart';
 
 /// A day of meals on a calorie target, built from the table.
@@ -23,11 +26,20 @@ class MealPlanScreen extends StatefulWidget {
     super.key,
     this.catalog,
     this.exclusions,
+    this.api,
+    this.conditions,
     this.initialGoal = PlanGoal.keep,
   });
 
   final Future<FoodCatalog>? catalog;
   final FoodExclusionStore? exclusions;
+
+  /// Used to read the member's recorded conditions, and to open the
+  /// specialist's screen when there are any.
+  final ApiClient? api;
+
+  /// Injected by tests; the app reads the intake through [api].
+  final Future<List<String>>? conditions;
   final PlanGoal initialGoal;
 
   @override
@@ -42,6 +54,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
   late PlanGoal _goal = widget.initialGoal;
   late int _target = _goal.targets[1];
   Set<String> _excluded = <String>{};
+  List<String> _conditions = const <String>[];
   bool _ready = false;
 
   @override
@@ -52,9 +65,15 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
 
   Future<void> _load() async {
     final Set<String> ids = await _store.read();
+    final ApiClient? api = widget.api;
+    final List<String> conditions = await (widget.conditions ??
+        (api == null
+            ? Future<List<String>>.value(const <String>[])
+            : loadRecordedConditions(api)));
     if (mounted) {
       setState(() {
         _excluded = ids;
+        _conditions = conditions;
         _ready = true;
       });
     }
@@ -80,6 +99,12 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
             final FoodCatalog? catalog = snap.data;
             if (catalog == null || !_ready) {
               return const Center(child: CircularProgressIndicator());
+            }
+            // A condition on the intake is the end of the automatic plan. The
+            // table cannot answer for a body it does not know, so the screen
+            // says that instead of printing a day that looks authoritative.
+            if (needsSpecialist(_conditions)) {
+              return _blocked(t);
             }
             final MealPlan plan = buildMealPlan(
               items: catalog.items,
@@ -172,6 +197,84 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
           },
         ),
       ),
+    );
+  }
+
+  Widget _blocked(AppTokens t) {
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 40),
+      children: <Widget>[
+        const ScreenHeader(
+          title: 'خطة على هدفك',
+          subtitle: 'بتتحدد مع أخصائي تغذية',
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+          child: SurfaceCard(
+            padding: const EdgeInsets.all(AppSpace.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'الخطة التلقائية مش متاحة لحالتك',
+                  key: const Key('plan-blocked-title'),
+                  style: AppText.label(t),
+                ),
+                const SizedBox(height: AppSpace.sm),
+                Text(
+                  'عندك حالة صحية مسجّلة في استمارة التغذية، والخطة دي مش مناسبة '
+                  'لحالتك: هي حساب من جدول أكل، والجدول ما يعرفش السكر ولا الضغط '
+                  'ولا الكلى ولا أي حالة تانية. الخطة بتتحدد مع أخصائي تغذية.',
+                  key: const Key('plan-blocked-body'),
+                  style: AppText.body(t, size: 14).copyWith(color: t.textMuted),
+                ),
+                const SizedBox(height: AppSpace.md),
+                Wrap(
+                  spacing: AppSpace.sm,
+                  runSpacing: AppSpace.sm,
+                  children: <Widget>[
+                    for (final String condition in _conditions)
+                      Tag(label: condition, tone: TagTone.danger),
+                  ],
+                ),
+                const SizedBox(height: AppSpace.lg),
+                if (widget.api != null)
+                  AppButton(
+                    label: 'كلّم أخصائي تغذية',
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) =>
+                            NutritionFollowUpScreen(api: widget.api!),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: AppSpace.sm),
+                AppButton(
+                  label: 'بحث الأكل شغال عادي',
+                  tone: AppButtonTone.ghost,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) => FoodSearchScreen(
+                        catalog: _catalog,
+                        exclusions: _store,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpace.md),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+          child: Text(
+            'جدول الأكل والبحث بيفضلوا شغالين: تشوف سعرات أي صنف من غير ما '
+            'تاخد خطة.',
+            style: AppText.caption(t, size: 12),
+          ),
+        ),
+      ],
     );
   }
 

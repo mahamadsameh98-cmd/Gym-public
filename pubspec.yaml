@@ -1,7 +1,7 @@
 name: gym_reach
 description: Forma Radar customer app - gym discovery, plans and memberships.
 publish_to: "none"
-version: 2.5.0+2500
+version: 2.5.1+2501
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
