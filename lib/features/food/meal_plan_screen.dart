@@ -100,10 +100,11 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     spacing: AppSpace.sm,
                     children: <Widget>[
                       for (final PlanGoal goal in PlanGoal.values)
-                        ChoiceChip(
-                          label: Text(goal.label),
-                          selected: _goal == goal,
-                          onSelected: (_) => _pickGoal(goal),
+                        _pill(
+                          t,
+                          goal.label,
+                          _goal == goal,
+                          () => _pickGoal(goal),
                         ),
                     ],
                   ),
@@ -120,10 +121,11 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                     runSpacing: AppSpace.sm,
                     children: <Widget>[
                       for (final int kcal in _goal.targets)
-                        ChoiceChip(
-                          label: Text('${arabicDigits(kcal)} سعرة'),
-                          selected: _target == kcal,
-                          onSelected: (_) => setState(() => _target = kcal),
+                        _pill(
+                          t,
+                          '${arabicDigits(kcal)} سعرة',
+                          _target == kcal,
+                          () => setState(() => _target = kcal),
                         ),
                     ],
                   ),
@@ -168,6 +170,34 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+
+  /// The app's own pill, not the platform chip: the chip takes the accent
+  /// colour for its selected state, and gold is reserved for what is premium.
+  /// A choice is an action, so it wears the action colour like every other one.
+  Widget _pill(AppTokens t, String label, bool on, VoidCallback onTap) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.lg,
+          vertical: AppSpace.sm,
+        ),
+        decoration: BoxDecoration(
+          color: on ? t.actionSoft : t.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: on ? t.action : t.border),
+        ),
+        child: Text(
+          label,
+          style: AppText.caption(t, size: 14).copyWith(
+            color: on ? t.text : t.textMuted,
+            fontWeight: on ? FontWeight.w600 : FontWeight.w400,
+          ),
         ),
       ),
     );

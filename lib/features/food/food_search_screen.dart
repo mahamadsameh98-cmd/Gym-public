@@ -96,7 +96,7 @@ class _FoodSearchScreenState extends State<FoodSearchScreen> {
               children: <Widget>[
                 ScreenHeader(
                   title: 'بحث الأكل',
-                  subtitle: '${arabicDigits(catalog.items.length)} صنف بالسعرات',
+                  subtitle: '${countLabel(catalog.items.length, 'أصناف', 'صنف', 'صنفين')} بالسعرات',
                   trailing: _excluded.isEmpty
                       ? null
                       : TextButton(
