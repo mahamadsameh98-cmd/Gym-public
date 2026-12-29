@@ -1,7 +1,7 @@
 name: gym_reach
 description: Forma Radar customer app - gym discovery, plans and memberships.
 publish_to: "none"
-version: 2.4.99+2495
+version: 2.5.0+2500
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -69,6 +69,10 @@ flutter:
     - assets/exercises/guide/
     - assets/exercises/UNLICENSE.txt
     - assets/audio/workout_cue.wav
+    # The Egyptian food table: USDA FoodData Central numbers per 100 g, with
+    # our Arabic names, Egyptian synonyms and household measures. One asset, so
+    # the search works offline and costs no request per keystroke.
+    - assets/food/foods_eg.json
 
 
   # Montserrat ships with the app, so type renders offline with no runtime

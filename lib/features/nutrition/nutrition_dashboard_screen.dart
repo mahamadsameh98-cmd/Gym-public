@@ -16,6 +16,8 @@ import '../../widgets/app_button.dart';
 import '../../widgets/progress.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
+import '../food/food_search_screen.dart';
+import '../food/meal_plan_screen.dart';
 import 'food_log_screen.dart';
 import 'macro_tracking_screen.dart';
 import 'meal_plans_screen.dart';
@@ -125,6 +127,42 @@ class _NutritionDashboardScreenState extends State<NutritionDashboardScreen> {
                             ),
                           ),
                         ],
+                      ],
+                    ),
+                  ),
+                ),
+                // The table the app ships with, and the day it can build from
+                // it. Two rows, one per thing the member came here to do.
+                const SectionHeader(title: 'جدول الأكل'),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+                  child: SurfaceCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: <Widget>[
+                        FoodTableRow(
+                          icon: GymIcons.search,
+                          title: 'بحث الأكل',
+                          subtitle: 'بالسعرات لكل 100 جم وبالمقياس اللي بتقيس بيه',
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext context) =>
+                                  const FoodSearchScreen(),
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1, color: t.border),
+                        FoodTableRow(
+                          icon: GymIcons.nutrition,
+                          title: 'خطة على هدفك',
+                          subtitle: 'وجبات بسعرات محسوبة من هدفك اليومي',
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext context) =>
+                                  const MealPlanScreen(),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -497,6 +535,51 @@ class _NutritionDashboardScreenState extends State<NutritionDashboardScreen> {
         const SizedBox(height: 6),
         ProgressBar(value: m.progress, height: 6),
       ],
+    );
+  }
+}
+
+/// One door into the food table. The same row twice, so the two ways in read
+/// as one block instead of two unrelated buttons.
+class FoodTableRow extends StatelessWidget {
+  const FoodTableRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final GymIconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppTokens t = TokensScope.of(context);
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpace.lg),
+        child: Row(
+          children: <Widget>[
+            GymIcon(icon, size: 20, color: t.action),
+            const SizedBox(width: AppSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(title, style: AppText.label(t)),
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: AppText.caption(t, size: 12)),
+                ],
+              ),
+            ),
+            GymIcon(GymIcons.chevron, size: 16, color: t.textMuted),
+          ],
+        ),
+      ),
     );
   }
 }
