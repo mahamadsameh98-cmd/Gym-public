@@ -46,6 +46,7 @@ class FoodCatalog {
       items.add(FoodItem(
         id: map['id'] as String? ?? '',
         name: name,
+        nameEn: (map['nameEn'] as String? ?? '').trim(),
         synonyms: synonyms,
         category: map['category'] as String? ?? '',
         categoryName: map['categoryName'] as String? ?? '',
@@ -62,6 +63,8 @@ class FoodCatalog {
         ],
         searchName: normalizeFoodText(name),
         searchSynonyms: normalizeFoodText(synonyms.join(' ')),
+        searchNameEn:
+            normalizeFoodText((map['nameEn'] as String? ?? '').trim()),
       ));
     }
     return FoodCatalog._(FoodTable(

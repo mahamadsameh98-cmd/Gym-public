@@ -15,6 +15,7 @@ import '../../util/format.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/screen_header.dart';
 import '../../data/inbody/ai_reader.dart';
+import '../food/meal_log_screen.dart';
 import '../inbody/inbody_capture_screen.dart';
 import 'achievements_screen.dart';
 import 'body_analytics_screen.dart';
@@ -114,6 +115,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 StaggeredIn(index: 5, child: _numbers(t, data)),
                 StaggeredIn(index: 6, child: _sectionTitle(t, 'آخر قياس')),
                 StaggeredIn(index: 7, child: _lastScan(t, data)),
+                const SizedBox(height: AppSpace.lg),
+                StaggeredIn(index: 9, child: _mealLogCard(t, data)),
                 const SizedBox(height: AppSpace.lg),
                 StaggeredIn(index: 8, child: _badges(t, data)),
                 const SizedBox(height: AppSpace.xxl),
@@ -516,6 +519,52 @@ class _ProgressScreenState extends State<ProgressScreen> {
     ));
   }
 
+  /// The food door: one row, and it opens the day's log.
+  Widget _mealLogCard(AppTokens t, _Progress data) {
+    return _pad(GestureDetector(
+      key: const Key('progress-meal-log'),
+      onTap: () => _openMealLog(data),
+      child: Container(
+        padding: const EdgeInsets.all(AppSpace.md),
+        decoration: BoxDecoration(
+          color: t.card,
+          borderRadius: AppRadius.cardAll,
+          border: Border.all(color: t.border),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: t.actionSoft,
+                borderRadius: BorderRadius.circular(AppRadius.xs),
+              ),
+              child: Center(
+                  child: GymIcon(GymIcons.nutrition, size: 17, color: t.action)),
+            ),
+            const SizedBox(width: AppSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text('سجل الأكل', style: AppText.label(t, size: 13.5)),
+                  const SizedBox(height: 2),
+                  Text(
+                    'دوّر على أي أكل بالعربي أو الإنجليزي، حط الجرام، وشوف '
+                    'سعرات النهاردة',
+                    style: AppText.caption(t, size: 11.5).copyWith(height: 1.5),
+                  ),
+                ],
+              ),
+            ),
+            GymIcon(GymIcons.chevron, size: 16, color: t.textFaint),
+          ],
+        ),
+      ),
+    ));
+  }
+
   Widget _badges(AppTokens t, _Progress data) {
     return _pad(Row(
       children: <Widget>[
@@ -555,6 +604,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
         startingBodyFatPercent: data.latest?.of(InBodyField.bodyFatPercent),
         scanDate: data.latest?.at,
       ),
+    ));
+    _reload();
+  }
+
+  Future<void> _openMealLog(_Progress data) async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => MealLogScreen(memberId: data.member.id),
     ));
     _reload();
   }

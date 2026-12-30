@@ -99,6 +99,7 @@ class FoodItem {
   const FoodItem({
     required this.id,
     required this.name,
+    this.nameEn = '',
     required this.synonyms,
     required this.category,
     required this.categoryName,
@@ -110,10 +111,16 @@ class FoodItem {
     required this.recipe,
     required this.searchName,
     required this.searchSynonyms,
+    this.searchNameEn = '',
   });
 
   final String id;
   final String name;
+
+  /// The English name. USDA's own description for a food it publishes, and our
+  /// translation for a dish it does not. A member types "chicken" as readily as
+  /// «فراخ», so the search reads both.
+  final String nameEn;
   final List<String> synonyms;
   final String category;
   final String categoryName;
@@ -131,6 +138,9 @@ class FoodItem {
   /// function the table was built with.
   final String searchName;
   final String searchSynonyms;
+
+  /// The English name, folded the same way.
+  final String searchNameEn;
 
   FoodMeasure get measure => measures.first;
 

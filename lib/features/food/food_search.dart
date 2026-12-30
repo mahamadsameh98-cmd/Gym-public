@@ -15,6 +15,9 @@ import 'food_item.dart';
 
 String normalizeFoodText(String text) {
   String s = text;
+  // Latin is folded too, and more simply: case and runs of spaces are the
+  // whole of it. "Chicken" and "chicken" are one word to a member.
+  s = s.toLowerCase();
   s = s.replaceAll(RegExp(r'[\u064B-\u0652\u0670\u0640]'), '');
   s = s.replaceAll(RegExp(r'[أإآٱ]'), 'ا');
   s = s
@@ -82,6 +85,11 @@ List<FoodHit> searchFoods(
 int? _score(FoodItem item, String q, List<String> words) {
   final String name = item.searchName;
   final String synonyms = item.searchSynonyms;
+  final String english = item.searchNameEn;
+  final int? byEnglish = _scoreAgainst(english, '', q, words);
+  if (byEnglish != null) {
+    return byEnglish;
+  }
   if (name == q) {
     return 100;
   }
@@ -105,9 +113,41 @@ int? _score(FoodItem item, String q, List<String> words) {
   }
   // Every word of the query has to land somewhere, so "فراخ مشوي" does not
   // return everything that is chicken.
-  final String hay = '$name $synonyms';
+  final String hay = '$name $synonyms $english';
   if (words.length > 1 && words.every(hay.contains)) {
     return 40;
+  }
+  return null;
+}
+
+/// The same comparison, against one language's name and its synonyms.
+int? _scoreAgainst(
+    String name, String synonyms, String q, List<String> words) {
+  if (name.isEmpty) {
+    return null;
+  }
+  if (name == q) {
+    return 100;
+  }
+  if (name.startsWith(q)) {
+    return 88;
+  }
+  // A word inside a longer name counts the same as a prefix of the whole:
+  // "chicken" has to find "Chicken, broilers or fryers, breast".
+  if (name.contains(' $q') || name.contains('$q,')) {
+    return 80;
+  }
+  if (name.contains(q)) {
+    return 74;
+  }
+  if (synonyms.isNotEmpty) {
+    final List<String> each = synonyms.split(' ');
+    if (each.contains(q)) {
+      return 70;
+    }
+    if (synonyms.contains(q)) {
+      return 52;
+    }
   }
   return null;
 }

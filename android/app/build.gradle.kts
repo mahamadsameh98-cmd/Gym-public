@@ -107,6 +107,21 @@ android {
 // report and gets a blank form. The bundled model is about 1.3 MB and reads
 // from the first second, which is the right trade for the one feature whose
 // failure looks like the app being broken.
+// The recogniser, spelled out.
+//
+// Leaving it to the plugin was not enough: the Play-services flavour reached
+// the package anyway, through the plugin or through google_mlkit_commons, and
+// the APK came out byte-for-byte the same size as the build that excluded the
+// model. So the bundled artifact is named here and the Play-services one is
+// excluded by name, and the build is only accepted when the model file is
+// actually inside the APK.
+configurations.all {
+    exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
+    exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition-common")
+    exclude(group = "com.google.android.gms", module = "play-services-mlkit-barcode-scanning")
+}
+
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }

@@ -2,9 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/features/food/food_item.dart';
 import 'package:gym_reach/features/food/food_search.dart';
 
-FoodItem _item(String id, String name, List<String> synonyms) => FoodItem(
+FoodItem _item(String id, String name, List<String> synonyms,
+        {String nameEn = ''}) =>
+    FoodItem(
       id: id,
       name: name,
+      nameEn: nameEn,
       synonyms: synonyms,
       category: 'dish',
       categoryName: 'أطباق مصرية',
@@ -22,6 +25,7 @@ FoodItem _item(String id, String name, List<String> synonyms) => FoodItem(
       recipe: const <RecipeLine>[],
       searchName: normalizeFoodText(name),
       searchSynonyms: normalizeFoodText(synonyms.join(' ')),
+      searchNameEn: normalizeFoodText(nameEn),
     );
 
 void main() {
@@ -55,7 +59,9 @@ void main() {
 
   group('searchFoods', () {
     final List<FoodItem> table = <FoodItem>[
-      _item('eg-1', 'كشري', <String>['كشري مصري']),
+      _item('eg-1', 'كشري', <String>['كشري مصري'], nameEn: 'Koshary'),
+      _item('eg-5', 'صدور فراخ', <String>['فراخ'],
+          nameEn: 'Chicken, broilers or fryers, breast, raw'),
       _item('eg-2', 'ملوخية', <String>['ملوخيه بالفراخ']),
       _item('eg-3', 'فول مدمس', <String>['فول']),
       _item('eg-4', 'طعمية', <String>['فلافل']),
@@ -89,6 +95,18 @@ void main() {
     test('every word of the query has to land', () {
       expect(searchFoods(table, 'فول مدمس'), isNotEmpty);
       expect(searchFoods(table, 'فول كشري'), isEmpty);
+    });
+
+    test('an English word finds the Arabic row', () {
+      final List<FoodHit> hits = searchFoods(table, 'chicken');
+      expect(hits.first.item.name, 'صدور فراخ');
+    });
+
+    test('English is matched without case, and a word inside a longer name',
+        () {
+      expect(searchFoods(table, 'CHICKEN').first.item.name, 'صدور فراخ');
+      expect(searchFoods(table, 'koshary').first.item.name, 'كشري');
+      expect(searchFoods(table, 'breast').first.item.name, 'صدور فراخ');
     });
 
     test('the limit is honoured', () {
