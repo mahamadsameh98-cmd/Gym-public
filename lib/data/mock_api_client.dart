@@ -4231,6 +4231,48 @@ class MockApiClient implements ApiClient, GrantSource {
     return _respond(offers);
   }
 
+  @override
+  Future<List<PlanOffer>> gymPlanEditor(String gymId) async {
+    final GymPlansSource? source = _plansSource;
+    if (source == null) {
+      return _respond<List<PlanOffer>>(const <PlanOffer>[]);
+    }
+    return _respond<List<PlanOffer>>(await source.offers(gymId));
+  }
+
+  @override
+  Future<PlanOffer> saveGymPlan({
+    required String gymId,
+    required PlanOffer offer,
+  }) async {
+    final GymPlansSource? source = _plansSource;
+    if (source == null) {
+      // A plan saved into this device's memory is a price no member can see.
+      // The editor is not offered a pretend save.
+      throw const ProfileFailure(
+          'الخطط بتتحفظ على السيرفر، والتطبيق ده مش متوصل بقاعدة بيانات.');
+    }
+    // Who may write is the server's rule: `gyms/{gymId}/plans` is writable by
+    // the gym's owner and the platform admin, and by nobody else. The screen is
+    // behind the gym's own «الخطط» permission; the write is behind the rule.
+    await source.save(gymId, offer);
+    return _respond<PlanOffer>(offer);
+  }
+
+  @override
+  Future<void> deleteGymPlan({
+    required String gymId,
+    required String planId,
+  }) async {
+    final GymPlansSource? source = _plansSource;
+    if (source == null) {
+      throw const ProfileFailure(
+          'الخطط بتتحفظ على السيرفر، والتطبيق ده مش متوصل بقاعدة بيانات.');
+    }
+    await source.remove(gymId, planId);
+    await _respond<void>(null);
+  }
+
   String _planBadge(PlanPeriod period) {
     switch (period) {
       case PlanPeriod.daily:

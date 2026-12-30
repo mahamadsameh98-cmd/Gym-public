@@ -19,6 +19,7 @@ import '../../util/format.dart';
 import '../../util/profile_image.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/collapsible_section.dart';
+import 'gym_plan_editor_screen.dart';
 import 'gym_plans_screen.dart';
 import 'gym_ads_tab.dart';
 import 'gym_coupons_screen.dart';
@@ -1014,10 +1015,44 @@ class _GymDashboardScreenState extends State<GymDashboardScreen> {
           ),
           const SizedBox(height: AppSpace.md),
           Padding(
+            padding: const EdgeInsets.fromLTRB(
+                AppSpace.lg, 0, AppSpace.lg, 0),
+            child: SurfaceCard(
+              key: const Key('gym-plans-editor-entry'),
+              onTap: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (BuildContext _) => GymPlanEditorScreen(
+                      api: widget.api,
+                      gymId: widget.gymId,
+                      gymName: d.gymName,
+                    ),
+                  ),
+                );
+                if (!mounted) {
+                  return;
+                }
+                setState(() => _data = widget.api.gymDashboard(widget.gymId));
+              },
+              child: Row(
+                children: <Widget>[
+                  GymIcon(GymIcons.card, size: 18, color: t.action),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Text('خطط العضو وأسعارها',
+                        style: AppText.label(t, size: 13.5)),
+                  ),
+                  GymIcon(GymIcons.chevron, size: 14, color: t.textFaint),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
             child: Text(
-              'خطط العضو (يومي، أسبوعي، شهري، نص سنوي، سنوي، 3 سنين) وترتيبها '
-              'هيتبني هنا في النسخة الجاية. اللي فوق خطط المنصة اللي الجيم بيدفع عليها.',
+              'الخطط اللي بتكتبها هنا هي اللي العضو بيشوفها على صفحة جيمك. '
+              'اللي فوق خطط المنصة اللي الجيم بيدفع عليها.',
               key: const Key('gym-plans-tab-note'),
               style: AppText.meta(t, size: 13).copyWith(color: t.textMuted),
             ),

@@ -207,6 +207,17 @@ abstract class ApiClient {
   /// The plans [gymId] sells today, already priced.
   Future<List<PlanOffer>> planOffers(String gymId);
 
+  /// The gym's own plan list, as the gym wrote it: the editor reads this, so a
+  /// plan with no price yet is visible to the person fixing it.
+  Future<List<PlanOffer>> gymPlanEditor(String gymId);
+
+  /// Writes one plan the gym sells, to `gyms/{gymId}/plans/{planId}`. The plan
+  /// id is the document id: saving the same plan again corrects it.
+  Future<PlanOffer> saveGymPlan({required String gymId, required PlanOffer offer});
+
+  /// Removes a plan the gym no longer sells.
+  Future<void> deleteGymPlan({required String gymId, required String planId});
+
   /// The posts a coach wrote on his own profile, newest first.
   Future<List<CoachPost>> coachPosts(String coachId);
 

@@ -11,6 +11,13 @@ import '../../models/plan.dart';
 /// database answer instead, one gym at a time, without any screen changing.
 abstract class GymPlansSource {
   Future<List<PlanOffer>> offers(String gymId);
+
+  /// Writes one plan a gym sells. The plan's id is the document id, so saving
+  /// the same plan twice corrects it instead of selling it twice.
+  Future<void> save(String gymId, PlanOffer offer);
+
+  /// Removes a plan the gym no longer sells.
+  Future<void> remove(String gymId, String planId);
 }
 
 /// The database: `gyms/{gymId}/plans`, one document per plan the gym sells.
@@ -51,7 +58,44 @@ class FirestoreGymPlansSource implements GymPlansSource {
     rows.sort((PlanOffer a, PlanOffer b) => a.price.compareTo(b.price));
     return rows;
   }
+
+  @override
+  Future<void> save(String gymId, PlanOffer offer) async {
+    await _db
+        .collection(gymsCollection)
+        .doc(gymId)
+        .collection(plansCollection)
+        .doc(offer.plan.id)
+        .set(planOfferToMap(offer));
+  }
+
+  @override
+  Future<void> remove(String gymId, String planId) async {
+    await _db
+        .collection(gymsCollection)
+        .doc(gymId)
+        .collection(plansCollection)
+        .doc(planId)
+        .delete();
+  }
 }
+
+/// A plan as the gym's own editor writes it.
+///
+/// The same shape [planOfferFrom] reads back, so what the gym saves is what the
+/// member sees: a field written here that the reader ignores is a field the gym
+/// typed for nothing.
+Map<String, dynamic> planOfferToMap(PlanOffer offer) => <String, dynamic>{
+      'name': offer.plan.name,
+      'price': offer.price,
+      'days': offer.plan.days,
+      'durationLabel': offer.plan.durationLabel,
+      'includesTrainer': offer.plan.includesTrainer,
+      'includes': offer.plan.includes,
+      if (offer.listPrice != null) 'listPrice': offer.listPrice,
+      'badge': offer.badge,
+      'note': offer.note,
+    };
 
 /// A plan document as the screen reads it. A document missing a name or a price
 /// is skipped rather than drawn as a broken card.
@@ -126,4 +170,16 @@ class MemoryGymPlansSource implements GymPlansSource {
   @override
   Future<List<PlanOffer>> offers(String gymId) async =>
       List<PlanOffer>.of(rows[gymId] ?? const <PlanOffer>[]);
+
+  @override
+  Future<void> save(String gymId, PlanOffer offer) async {
+    final List<PlanOffer> atGym = rows.putIfAbsent(gymId, () => <PlanOffer>[]);
+    atGym.removeWhere((PlanOffer o) => o.plan.id == offer.plan.id);
+    atGym.add(offer);
+  }
+
+  @override
+  Future<void> remove(String gymId, String planId) async {
+    rows[gymId]?.removeWhere((PlanOffer o) => o.plan.id == planId);
+  }
 }
