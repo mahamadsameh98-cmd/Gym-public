@@ -266,6 +266,9 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // reader still answers when there is no network, when the model refuses,
     // and when he says no.
     InBodyRead? aiRead;
+    // Why the model came up empty, when it did: the server's refusal and a
+    // phone that could not reach it are two different sentences.
+    InBodyFailure? aiFailure;
     final InBodyAiReader? ai = _ai;
     if (ai != null) {
       final Uint8List? toSend = await _pictureToSend(path);
@@ -284,6 +287,8 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
         final InBodyRead fromModel = await _readWithAi(toSend);
         if (fromModel.values.isNotEmpty) {
           aiRead = fromModel;
+        } else {
+          aiFailure = fromModel.failure;
         }
       }
     }
@@ -329,7 +334,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // Both readers came up empty: the screen says so in words, and the member
     // types the numbers. There is no silent stop between here and the form.
     if (read.values.isEmpty) {
-      _emptyRead = read.failure;
+      _emptyRead = reasonForEmptyRead(read.failure, aiFailure);
     } else {
       _emptyRead = null;
     }
@@ -400,11 +405,12 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       return await _ai!.read(bytes);
     } catch (e) {
       // A model that did not answer is the same as a model that found nothing:
-      // the member types the numbers, and the screen says so.
+      // the member types the numbers, and the screen says which of the two
+      // happened when it can tell.
       debugPrint('InBody AI read failed: $e');
-      return const InBodyRead(
-        values: <InBodyField, InBodyValue>{},
-        failure: InBodyFailure.recognizerFailed,
+      return InBodyRead(
+        values: const <InBodyField, InBodyValue>{},
+        failure: aiFailureOf(e) ?? InBodyFailure.recognizerFailed,
       );
     }
   }

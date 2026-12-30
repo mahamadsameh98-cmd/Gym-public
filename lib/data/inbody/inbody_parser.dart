@@ -92,6 +92,14 @@ enum InBodyFailure {
 
   /// The reader itself did not run: the model, the file, the phone.
   recognizerFailed,
+
+  /// The model was asked and the server said no: the request reached Google
+  /// and was refused. Not a phone without a network.
+  aiRefused,
+
+  /// The model was asked and no answer came back: no network, no route, a
+  /// request that never landed.
+  aiUnreachable,
 }
 
 class InBodyRead {

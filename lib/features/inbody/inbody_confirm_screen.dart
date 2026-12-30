@@ -209,6 +209,12 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
       case InBodyFailure.recognizerFailed:
         return 'القارئ ما اشتغلش على الصورة دي. جرّب تاني، ولو نفس الحكاية '
             'اكتب الأرقام بإيدك — مفيش حاجة بتضيع.';
+      case InBodyFailure.aiRefused:
+        return 'القراءة بالذكاء الاصطناعي اترفضت من السيرفر. ده مش مشكلة نت — '
+            'جرّب تاني، ولو نفس الحكاية اكتب الأرقام بإيدك تحت.';
+      case InBodyFailure.aiUnreachable:
+        return 'الذكاء الاصطناعي ما وصلوش. اتأكد من الشبكة وجرّب تاني، أو اكتب '
+            'الأرقام بإيدك تحت.';
       case InBodyFailure.none:
         return 'مفيش أرقام اتقرت من الصورة. الصورة قدامك فوق — املأ اللي انت '
             'عارفه واحفظ.';

@@ -9,11 +9,19 @@
 //
 // The key is not in the app: the request goes through Firebase AI Logic, and the
 // Gemini key lives in the console.
+//
+// App Check is a doorbell here, not a key. The token is fetched before the
+// request, and a phone that cannot get one still asks the model: the token
+// rides along when there is one. A member's numbers must not depend on a
+// registration in a console, and the request is what the server judges.
 
 import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:io';
 
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../models/inbody.dart';
 import 'inbody_parser.dart';
@@ -54,31 +62,147 @@ Schema get inBodyAiSchema => Schema.object(
       ],
     );
 
+/// The token App Check hands out, or an exception when it cannot hand one out.
+typedef InBodyAppCheckToken = Future<String?> Function();
+
+/// The request that carries the picture, and whether it carries an App Check
+/// token with it. Injected so a test can prove the request goes without one.
+typedef InBodyAiSend = Future<String?> Function({
+  required bool appCheck,
+  required Uint8List image,
+});
+
 /// The real reader, over Firebase AI Logic.
 class GeminiInBodyReader implements InBodyAiReader {
+  GeminiInBodyReader({InBodyAppCheckToken? appCheckToken, InBodyAiSend? send})
+      : _appCheckToken = appCheckToken ?? _deviceAppCheckToken,
+        _send = send ?? _sendThroughFirebaseAI;
+
+  final InBodyAppCheckToken _appCheckToken;
+  final InBodyAiSend _send;
+
   @override
   Future<InBodyRead> read(Uint8List image) async {
-    final GenerativeModel model = FirebaseAI.googleAI().generativeModel(
-      model: inBodyAiModel,
-      generationConfig: GenerationConfig(
-        responseMimeType: 'application/json',
-        responseSchema: inBodyAiSchema,
-        temperature: 0,
-      ),
-    );
-    final GenerateContentResponse response = await model.generateContent(
-      <Content>[
-        Content.multi(<Part>[
-          TextPart(inBodyAiPrompt),
-          InlineDataPart('image/png', image),
-        ]),
-      ],
-    );
-    return readAiAnswer(response.text ?? '');
+    // The token is asked for here, outside the request, and its failure is
+    // caught here: the model is asked either way. A device that cannot attest
+    // is a device with no doorbell, not a device that may not ask.
+    final bool withAppCheck = await _appCheckAnswers();
+    try {
+      final String? text = await _send(appCheck: withAppCheck, image: image);
+      return readAiAnswer(text ?? '');
+    } on FirebaseAIException catch (e) {
+      // The request reached Google and Google said no. That is the one failure
+      // that is not the member's network, and he is told so.
+      debugPrint('InBody AI refused: $e');
+      return const InBodyRead(
+        values: <InBodyField, InBodyValue>{},
+        failure: InBodyFailure.aiRefused,
+      );
+    } catch (e) {
+      debugPrint('InBody AI did not answer: $e');
+      return const InBodyRead(
+        values: <InBodyField, InBodyValue>{},
+        failure: InBodyFailure.aiUnreachable,
+      );
+    }
+  }
+
+  /// Whether App Check can hand out a token right now.
+  ///
+  /// False is not an error the member hears about: it only decides whether the
+  /// request carries the token.
+  Future<bool> _appCheckAnswers() async {
+    try {
+      final String? token = await _appCheckToken();
+      return token != null && token.isNotEmpty;
+    } catch (e) {
+      debugPrint('App Check token unavailable: $e');
+      return false;
+    }
   }
 
   @override
   Future<void> close() async {}
+}
+
+/// The App Check token as the phone hands it out.
+Future<String?> _deviceAppCheckToken() => FirebaseAppCheck.instance.getToken();
+
+/// A second Firebase app for the request that goes out without App Check.
+///
+/// It is the same project and the same key: the only thing it lacks is the App
+/// Check service, which is what makes the SDK send the request without a token.
+const String _bareAppName = 'gymreach-ai-no-appcheck';
+
+Future<FirebaseApp> _appWithoutAppCheck() async {
+  try {
+    return Firebase.app(_bareAppName);
+  } catch (_) {
+    return Firebase.initializeApp(
+      name: _bareAppName,
+      options: Firebase.app().options,
+    );
+  }
+}
+
+/// The request itself, through Firebase AI Logic.
+Future<String?> _sendThroughFirebaseAI({
+  required bool appCheck,
+  required Uint8List image,
+}) async {
+  final FirebaseAI ai = appCheck
+      ? FirebaseAI.googleAI()
+      : FirebaseAI.googleAI(app: await _appWithoutAppCheck());
+  final GenerativeModel model = ai.generativeModel(
+    model: inBodyAiModel,
+    generationConfig: GenerationConfig(
+      responseMimeType: 'application/json',
+      responseSchema: inBodyAiSchema,
+      temperature: 0,
+    ),
+  );
+  final GenerateContentResponse response = await model.generateContent(
+    <Content>[
+      Content.multi(<Part>[
+        TextPart(inBodyAiPrompt),
+        InlineDataPart('image/png', image),
+      ]),
+    ],
+  );
+  return response.text;
+}
+
+/// Why the picture was never read, when the model was asked and could not help.
+///
+/// Two different stories share one empty form: a server that said no, and a
+/// phone that could not reach it. The first is not the member's network, and a
+/// sentence that blames his connection would send him to fix the wrong thing.
+InBodyFailure? aiFailureOf(Object error) {
+  if (error is FirebaseAIException) {
+    return InBodyFailure.aiRefused;
+  }
+  if (error is SocketException || error is HttpException) {
+    return InBodyFailure.aiUnreachable;
+  }
+  return null;
+}
+
+/// Which sentence explains a read that came up empty.
+///
+/// The server's refusal is the member's news even when the phone's own reader
+/// also came up empty: it says the attempt that was supposed to work was
+/// refused. A phone that could not reach the model explains the empty form only
+/// when the phone's reader itself did not run; a reader that ran and found
+/// nothing has the better sentence.
+InBodyFailure reasonForEmptyRead(InBodyFailure device, InBodyFailure? ai) {
+  if (ai == InBodyFailure.aiRefused) {
+    return InBodyFailure.aiRefused;
+  }
+  if (ai == InBodyFailure.aiUnreachable &&
+      device == InBodyFailure.recognizerFailed) {
+    return InBodyFailure.aiUnreachable;
+  }
+  return device;
 }
 
 /// The model's answer, turned into the same read the confirm screen already
