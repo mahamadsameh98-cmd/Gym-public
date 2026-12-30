@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'dart:async';
@@ -1423,7 +1424,7 @@ class MockApiClient implements ApiClient, GrantSource {
     await _loadProviderState();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final bookings = _bookings
+    final bookings = (await _gymBookings(gymId))
         .where((b) => b.gymId == gymId && b.status == BookingStatus.confirmed)
         .toList();
     final active = bookings
@@ -1482,6 +1483,29 @@ class MockApiClient implements ApiClient, GrantSource {
               title: b.memberName, detail: 'آخر يوم ${fullDate(b.endsOn)}'),
       ],
     ));
+  }
+
+  /// The gym's bookings, read where the member wrote them.
+  ///
+  /// A booking is written to `bookings/{id}` before the member is told it
+  /// exists, so the desk's list has to read the same place: a list built from
+  /// this device's memory shows the desk nothing that a member booked on his
+  /// own phone. A demo gym has no documents on the server, and an empty answer
+  /// for it is not evidence that it has no bookings — the sample rows are all
+  /// that gym has.
+  Future<List<Booking>> _gymBookings(String gymId) async {
+    final BookingsSource? source = _bookingsSource;
+    if (source != null) {
+      try {
+        final List<Booking> stored = await source.forGym(gymId);
+        if (stored.isNotEmpty || !_gyms.any((Gym g) => g.id == gymId)) {
+          return stored;
+        }
+      } catch (e) {
+        debugPrint('Gym bookings read failed: $e');
+      }
+    }
+    return _bookings.where((Booking b) => b.gymId == gymId).toList();
   }
 
   @override

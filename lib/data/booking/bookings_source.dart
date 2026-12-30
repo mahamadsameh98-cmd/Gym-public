@@ -15,6 +15,14 @@ abstract class BookingsSource {
 
   Future<List<Booking>> forMember(String memberId);
 
+  /// Every booking at one gym.
+  ///
+  /// The gym's own screen reads this: the rule lets a gym read a booking that
+  /// names it, so the query carries the gym id and the server decides each row.
+  /// A booking kept only on the member's phone is a booking the desk cannot
+  /// see, which is the whole reason this exists.
+  Future<List<Booking>> forGym(String gymId);
+
   Future<Booking> cancel(Booking booking);
 }
 
@@ -71,6 +79,23 @@ class FirestoreBookingsSource implements BookingsSource {
         .doc(booking.id)
         .update(<String, dynamic>{'status': canceled.status.name});
     return canceled;
+  }
+
+  @override
+  Future<List<Booking>> forGym(String gymId) async {
+    // Filtered by the gym the document names, which is what the rule reads: a
+    // query for every booking in the collection is refused rather than
+    // filtered.
+    final QuerySnapshot<Map<String, dynamic>> snap = await _db
+        .collection(collection)
+        .where('gymId', isEqualTo: gymId)
+        .get();
+    final List<Booking> rows = <Booking>[
+      for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs)
+        if (bookingFrom(doc.id, doc.data()) case final Booking b) b,
+    ];
+    rows.sort((Booking a, Booking b) => b.startDate.compareTo(a.startDate));
+    return rows;
   }
 }
 
@@ -199,6 +224,14 @@ class MemoryBookingsSource implements BookingsSource {
         rows.where((Booking b) => b.memberId == memberId).toList();
     mine.sort((Booking a, Booking b) => b.startDate.compareTo(a.startDate));
     return mine;
+  }
+
+  @override
+  Future<List<Booking>> forGym(String gymId) async {
+    final List<Booking> atGym =
+        rows.where((Booking b) => b.gymId == gymId).toList();
+    atGym.sort((Booking a, Booking b) => b.startDate.compareTo(a.startDate));
+    return atGym;
   }
 
   @override
