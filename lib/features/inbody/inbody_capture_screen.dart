@@ -17,6 +17,7 @@ import '../../data/inbody/ai_reader.dart';
 import '../../data/inbody/document_scan.dart';
 import '../../data/inbody/inbody_reader.dart';
 import '../../data/inbody/personal_header.dart';
+import '../../data/demo_flags.dart';
 import '../../data/inbody/last_read_store.dart';
 import '../../models/inbody.dart';
 import '../../theme/app_theme.dart';
@@ -44,6 +45,7 @@ class InBodyCaptureScreen extends StatefulWidget {
     this.initialPhotoPath,
     this.pickPhoto,
     this.previewScore,
+    this.pictureForAi,
   });
 
   final ApiClient api;
@@ -69,6 +71,11 @@ class InBodyCaptureScreen extends StatefulWidget {
   /// the photo it was handed.
   final CaptureScore? previewScore;
 
+  /// The picture that would be sent, cut down to the numbers. Injectable so a
+  /// test can reach the consent step without a real photograph and a working
+  /// recogniser; null in the app, which cuts the real picture.
+  final Future<Uint8List?> Function(String path)? pictureForAi;
+
   @override
   State<InBodyCaptureScreen> createState() => _InBodyCaptureScreenState();
 }
@@ -93,6 +100,10 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   InBodyReadStage _stage = InBodyReadStage.idle;
   bool _permissionTrouble = false;
   String _error = '';
+
+  /// Why the read came back with nothing, when it did: the confirm screen says
+  /// which of the two readers failed instead of a sentence that covers both.
+  InBodyFailure? _emptyRead;
 
   @override
   void initState() {
@@ -246,67 +257,88 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       _stage = InBodyReadStage.reading;
       _error = '';
     });
-    InBodyRead read;
-    try {
-      read = await _reader.read(path, onPass: (ReadPass pass) {
-        if (pass == ReadPass.prepared && mounted) {
-          setState(() => _stage = InBodyReadStage.secondPass);
-        }
-      });
-      // The reader has finished with the photo; what is left is deciding what
-      // its words mean, which is a different wait.
-      if (mounted) {
-        setState(() => _stage = InBodyReadStage.placing);
-      }
-      // What the reader returned decides the sentence, not the photo: no text
-      // at all and text it could not place are two different failures, and
-      // neither of them is "your picture is unclear".
-      read = read.withFailure(read.text.trim().isEmpty
-          ? InBodyFailure.noTextSeen
-          : (read.values.isEmpty
-              ? InBodyFailure.nothingPlaced
-              : InBodyFailure.none));
-    } on Exception catch (e) {
-      // The reader did not run. The member is told that in a sentence he can
-      // act on; the technical detail stays in the log and off his screen.
-      debugPrint('InBody reader failed: $e');
-      read = const InBodyRead(
-        values: <InBodyField, InBodyValue>{},
-        failure: InBodyFailure.recognizerFailed,
-      );
-    }
-    if (!mounted) {
-      return;
-    }
-    // The phone's reader came up short: the picture is cut down to the numbers
-    // first, and only then is the member asked. If the block with his name
-    // cannot be found and removed, there is nothing to agree to and nothing is
-    // sent: the sentence on the consent screen has to be true.
-    if (readIsShort(read) && _ai != null) {
+
+    // The model reads first, and the phone's own reader is what happens when it
+    // cannot. That order is the whole decision: the on-device reader has been
+    // the primary path and it reads some numbers and misses others, which is a
+    // half-filled form the member has to finish by hand. The model is asked
+    // first, the picture leaves the phone only after he agrees, and the phone's
+    // reader still answers when there is no network, when the model refuses,
+    // and when he says no.
+    InBodyRead? aiRead;
+    final InBodyAiReader? ai = _ai;
+    if (ai != null) {
       final Uint8List? toSend = await _pictureToSend(path);
       if (!mounted) {
         return;
       }
       if (toSend == null) {
+        // Nothing that may leave the phone: the on-device reader is the answer,
+        // and the consent screen must not promise a send that will not happen.
         debugPrint('InBody AI skipped: the personal block could not be cut');
-      } else {
-        final bool agreed = await _askAboutAi();
+      } else if (await _askAboutAi()) {
         if (!mounted) {
           return;
         }
-        if (agreed) {
-          setState(() => _stage = InBodyReadStage.placing);
-          read = mergeMissingFields(read, await _readWithAi(toSend));
+        setState(() => _stage = InBodyReadStage.placing);
+        final InBodyRead fromModel = await _readWithAi(toSend);
+        if (fromModel.values.isNotEmpty) {
+          aiRead = fromModel;
         }
+      }
+    }
+
+    InBodyRead read;
+    if (aiRead != null) {
+      read = aiRead;
+    } else {
+      // The fallback, and the only path when there is no model at all.
+      setState(() => _stage = InBodyReadStage.reading);
+      try {
+        read = await _reader.read(path, onPass: (ReadPass pass) {
+          if (pass == ReadPass.prepared && mounted) {
+            setState(() => _stage = InBodyReadStage.secondPass);
+          }
+        });
+        // The reader has finished with the photo; what is left is deciding what
+        // its words mean, which is a different wait.
+        if (mounted) {
+          setState(() => _stage = InBodyReadStage.placing);
+        }
+        // What the reader returned decides the sentence, not the photo: no text
+        // at all and text it could not place are two different failures, and
+        // neither of them is "your picture is unclear".
+        read = read.withFailure(read.text.trim().isEmpty
+            ? InBodyFailure.noTextSeen
+            : (read.values.isEmpty
+                ? InBodyFailure.nothingPlaced
+                : InBodyFailure.none));
+      } on Exception catch (e) {
+        // The reader did not run. The member is told that in a sentence he can
+        // act on; the technical detail stays in the log and off his screen.
+        debugPrint('InBody reader failed: $e');
+        read = const InBodyRead(
+          values: <InBodyField, InBodyValue>{},
+          failure: InBodyFailure.recognizerFailed,
+        );
       }
     }
     if (!mounted) {
       return;
     }
+    // Both readers came up empty: the screen says so in words, and the member
+    // types the numbers. There is no silent stop between here and the form.
+    if (read.values.isEmpty) {
+      _emptyRead = read.failure;
+    } else {
+      _emptyRead = null;
+    }
     setState(() => _stage = InBodyReadStage.saving);
     // What the camera saw is kept, so a wrong number can be traced back to it
-    // instead of being argued about.
-    if (read.text.trim().isNotEmpty) {
+    // instead of being argued about — but only in a build that carries the
+    // debug tools. The text is a member's own sheet, and a build that ships
+    // keeps the numbers the member confirmed and not the raw read behind them.
+    if (debugTools && read.text.trim().isNotEmpty) {
       await const LastReadStore().save(read.text);
     }
     // The words, their boxes, and how big the picture was. This is the only
@@ -314,13 +346,15 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // from «حسابي» when a read comes out wrong.
     // Fire and forget: the dump is a diagnostic, and a diagnostic that can
     // delay the numbers is a bug of its own.
-    unawaited(() async {
-      try {
-        await const LastReadStore().saveDump(await _dumpOf(read, path));
-      } catch (_) {
-        // A dump that fails is nothing the member needs to hear about.
-      }
-    }());
+    if (debugTools) {
+      unawaited(() async {
+        try {
+          await const LastReadStore().saveDump(await _dumpOf(read, path));
+        } catch (_) {
+          // A dump that fails is nothing the member needs to hear about.
+        }
+      }());
+    }
     setState(() {
       _reading = false;
       _stage = InBodyReadStage.idle;
@@ -344,6 +378,11 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   /// cut picture is read again to check nothing personal is left. No block
   /// found, or a cut that would take the numbers with it, means no picture.
   Future<Uint8List?> _pictureToSend(String path) async {
+    final Future<Uint8List?> Function(String path)? injected =
+        widget.pictureForAi;
+    if (injected != null) {
+      return injected(path);
+    }
     try {
       final Uint8List prepared = await const DocumentScan()
           .prepare(await XFile(path).readAsBytes(), cacheKey: path);
@@ -417,6 +456,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
           memberId: widget.memberId,
           read: read,
           photoBytes: _bytes,
+          emptyReason: _emptyRead,
         ),
       ),
     );

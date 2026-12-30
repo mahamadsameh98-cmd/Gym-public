@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 
 import 'app_shell.dart';
 import 'data/api_client.dart';
+import 'data/plans/gym_plans_source.dart';
+import 'data/booking/bookings_source.dart';
 import 'data/auth/auth_service.dart';
 import 'data/auth/firebase_auth_service.dart';
 import 'data/demo_flags.dart';
@@ -95,6 +97,13 @@ class _GymReachAppState extends State<GymReachApp> {
     notices: NoticeDispatcher(local: LocalDeviceNotifier()),
     // One fix, only when the member agrees to location.
     deviceLocation: GeolocatorDeviceLocation(),
+    // A gym's plans come from its own documents when there is a database.
+    // With no project the seeded offers stay, exactly as before.
+    plansSource: FirestoreGymPlansSource.tryForApp(),
+    // The member's bookings are written to the database before he is told the
+    // booking exists, and read back from it, so a reinstall or a second phone
+    // still has them. No project keeps them on the device as before.
+    bookingsSource: FirestoreBookingsSource.tryForApp(),
   );
 
   /// The identity seam. Swapping this for the server implementation is the only

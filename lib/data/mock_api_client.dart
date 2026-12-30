@@ -19,7 +19,6 @@ import '../models/chat.dart';
 import '../models/community_group.dart';
 import 'demo_flags.dart';
 import 'community_store.dart';
-import 'entitlements/entitlements.dart';
 import '../models/gym.dart';
 import '../models/inbody.dart';
 import '../models/member.dart';
@@ -50,6 +49,8 @@ import '../models/measurements.dart';
 import '../models/nutrition_plan.dart';
 import '../models/nutrition_follow_up.dart';
 import '../models/plan.dart';
+import 'plans/gym_plans_source.dart';
+import 'booking/bookings_source.dart';
 import '../models/money.dart';
 import '../models/platform_chat.dart';
 import '../models/platform_settings.dart';
@@ -137,7 +138,11 @@ class MockApiClient implements ApiClient, GrantSource {
     BranchEditsStore? branchEditsStore,
     NoticeDispatcher? notices,
     DeviceLocation? deviceLocation,
+    GymPlansSource? plansSource,
+    BookingsSource? bookingsSource,
   })  : _latency = latency,
+        _plansSource = plansSource,
+        _bookingsSource = bookingsSource,
         _ownerRecord = ownerRecord ?? OwnerRecord(),
         _deviceLocation = deviceLocation ?? const NoDeviceLocation(),
         _dispatcher = notices ?? NoticeDispatcher(),
@@ -156,6 +161,14 @@ class MockApiClient implements ApiClient, GrantSource {
         _subscriptions = subscriptionStore ?? MemorySubscriptionStore(),
         _fees = platformFeesStore ?? MemoryPlatformFeesStore(),
         _branchEdits = branchEditsStore ?? MemoryBranchEditsStore();
+
+  /// Where a gym's plans come from. Null keeps the seeded offers, which is what
+  /// a build with no database shows.
+  final GymPlansSource? _plansSource;
+
+  /// Where the member's bookings are written and read. Null keeps them on the
+  /// device, which is what a build with no database has.
+  final BookingsSource? _bookingsSource;
 
   /// Whether the signed-in account is a super admin, as the session says.
   bool _superAdmin = false;
@@ -4159,6 +4172,14 @@ class MockApiClient implements ApiClient, GrantSource {
     if (gym == null) {
       return _respond<List<PlanOffer>>(const <PlanOffer>[]);
     }
+    // A gym on the database sells what its own documents say. When it has
+    // written none, it sells none: filling the gap with the seeded four would
+    // put a price on a plan the gym never offered.
+    final GymPlansSource? source = _plansSource;
+    if (source != null) {
+      final List<PlanOffer> real = await source.offers(gymId);
+      return _respond<List<PlanOffer>>(real);
+    }
     final GymPrices prices = GymPrices(
       dayPrice: gym.dayPrice,
       monthPrice: gym.monthPrice,
@@ -4336,6 +4357,14 @@ class MockApiClient implements ApiClient, GrantSource {
       // the gym carries none, because nothing was charged.
       split: request.split,
     );
+    // The booking is written where it will still be tomorrow before the member
+    // is told it exists: a confirmation that outlives its record is the worst
+    // kind of receipt. A failed write reaches the caller and the screen says
+    // the booking did not go through.
+    final BookingsSource? source = _bookingsSource;
+    if (source != null) {
+      await source.create(booking);
+    }
     _bookings.insert(0, booking);
     await _bookingNotice(booking, canceled: false);
     return _respond(booking);
@@ -4546,16 +4575,42 @@ class MockApiClient implements ApiClient, GrantSource {
   }
 
   @override
-  Future<List<Booking>> bookings(String memberId) {
+  Future<List<Booking>> bookings(String memberId) async {
+    final BookingsSource? source = _bookingsSource;
+    if (source != null) {
+      final List<Booking> stored = await source.forMember(memberId);
+      stored.sort((Booking a, Booking b) => a.startDate.compareTo(b.startDate));
+      return _respond(stored);
+    }
     final List<Booking> mine =
         _bookings.where((Booking b) => b.memberId == memberId).toList();
-    mine.sort((Booking a, Booking b) => b.startDate.compareTo(a.startDate));
+    mine.sort((Booking a, Booking b) => a.startDate.compareTo(b.startDate));
     return _respond(mine);
   }
 
   @override
   Future<Booking> cancelBooking(String bookingId) async {
+    final BookingsSource? source = _bookingsSource;
+    final Booking? stored = source == null
+        ? null
+        : (await source.forMember(_member.id))
+            .where((Booking b) => b.id == bookingId)
+            .firstOrNull;
     final int index = _bookings.indexWhere((Booking b) => b.id == bookingId);
+    if (source != null) {
+      if (stored == null) {
+        throw StateError('Unknown booking $bookingId');
+      }
+      if (stored.status == BookingStatus.canceled) {
+        return stored;
+      }
+      final Booking canceled = await source.cancel(stored);
+      if (index >= 0) {
+        _bookings[index] = canceled;
+      }
+      await _bookingNotice(canceled, canceled: true);
+      return _respond(canceled);
+    }
     if (index < 0) {
       throw StateError('Unknown booking $bookingId');
     }

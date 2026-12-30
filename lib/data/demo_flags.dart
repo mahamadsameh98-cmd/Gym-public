@@ -66,3 +66,13 @@ const bool firebaseAccounts =
 /// answer is a server-side role, which is what the Firebase path moves to.
 const String ownerBootstrapCode =
     String.fromEnvironment('OWNER_BOOTSTRAP', defaultValue: '');
+
+/// Whether the build carries the debug tools.
+///
+/// Off in every build that ships. The one tool behind it is the last InBody
+/// read as the recogniser saw it, which is raw text off a member's sheet: it is
+/// there so a wrong reading can be screenshotted and fixed, and it is not
+/// something a member's build should be able to open. On only when a build asks
+/// for it: `--dart-define=DEBUG_TOOLS=true`.
+const bool debugTools =
+    bool.fromEnvironment('DEBUG_TOOLS', defaultValue: false);

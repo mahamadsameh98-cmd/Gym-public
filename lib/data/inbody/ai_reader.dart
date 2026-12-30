@@ -161,6 +161,20 @@ InBodyRead mergeMissingFields(InBodyRead onDevice, InBodyRead fromAi) {
 /// Whether a read is short enough that asking the model is worth the member's
 /// picture: the weight is the one number the app cannot work without, and a
 /// read that has it plus nothing else is a sheet it half understood.
+/// Whether the read left anything on the sheet.
+///
+/// The AI reader used to be offered only on a *short* read — one that failed,
+/// lost the weight, or found fewer than three numbers. A sheet that gave the
+/// weight and three numbers and lost the other fifteen was "not short", so the
+/// member was handed a half-filled form and never asked about the reader that
+/// could have finished it. Every missing field is a reason to ask.
+bool readIsIncomplete(InBodyRead read) {
+  if (read.failure != InBodyFailure.none) {
+    return true;
+  }
+  return read.values.length < InBodyField.values.length;
+}
+
 bool readIsShort(InBodyRead read) {
   if (read.failure != InBodyFailure.none) {
     return true;

@@ -432,25 +432,33 @@ class _AccountScreenState extends State<AccountScreen> {
                   onTap: _confirmSignOut,
                 ),
                 const SizedBox(height: AppSpace.lg),
+                // The last read as the recogniser saw it is raw text off a
+                // member's own sheet. It exists so a wrong reading can be
+                // screenshotted and fixed, so it sits behind a build flag and
+                // is not reachable in a build that ships.
                 Center(
-                  child: Semantics(
-                    // A long press is invisible to a screen reader, so the
-                    // action is announced by name as well.
-                    label: 'نسخة التطبيق $appVersion. اضغط مطوّلًا لعرض آخر قراءة.',
-                    button: true,
-                    onLongPress: () => _showLastRead(t),
-                    child: GestureDetector(
-                      // A long press here shows what the last InBody read saw,
-                      // for a screenshot when a reading comes out wrong.
-                      // Nobody taps a version line, so it is not a debug panel.
-                      key: const Key('account-version'),
-                      onLongPress: () => _showLastRead(t),
-                      child: Text(
-                        'Forma Radar · نسخة $appVersion',
-                        style: AppText.caption(t, size: 13),
-                      ),
-                    ),
-                  ),
+                  child: debugTools
+                      ? Semantics(
+                          // A long press is invisible to a screen reader, so
+                          // the action is announced by name as well.
+                          label: 'نسخة التطبيق $appVersion. اضغط مطوّلًا لعرض '
+                              'آخر قراءة.',
+                          button: true,
+                          onLongPress: () => _showLastRead(t),
+                          child: GestureDetector(
+                            key: const Key('account-version'),
+                            onLongPress: () => _showLastRead(t),
+                            child: Text(
+                              'Forma Radar · نسخة $appVersion',
+                              style: AppText.caption(t, size: 13),
+                            ),
+                          ),
+                        )
+                      : Text(
+                          'Forma Radar · نسخة $appVersion',
+                          key: const Key('account-version'),
+                          style: AppText.caption(t, size: 13),
+                        ),
                 ),
               ],
             );

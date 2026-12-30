@@ -16,6 +16,7 @@ import 'package:firebase_core/firebase_core.dart';
 import '../../models/coach.dart';
 import '../../models/gym.dart';
 import '../api_client.dart';
+import '../demo_flags.dart';
 import 'catalogue_repository.dart';
 
 class MemberCatalogue {
@@ -26,7 +27,14 @@ class MemberCatalogue {
     required ApiClient api,
     Future<List<Gym>> Function()? realGyms,
     Future<List<Coach>> Function()? realCoaches,
+    bool? includeDemo,
   })  : _api = api,
+        // A build on real data does not carry the seeded rows at all: the list
+        // is the database's, and a demo gym beside a real one is a member
+        // walking to an address that does not exist. The switch follows the
+        // build's own answer to "is this sample data", and a test can hand in
+        // either side.
+        _includeDemo = includeDemo ?? demoData,
         _realCoaches = realCoaches ??
             (Firebase.apps.isEmpty ? null : CatalogueRepository().coaches),
         // No Firebase app means no database to read: the demo list is the
@@ -37,6 +45,9 @@ class MemberCatalogue {
             (Firebase.apps.isEmpty ? null : CatalogueRepository().allGyms);
 
   final ApiClient _api;
+
+  /// Whether the demo rows are part of the list.
+  final bool _includeDemo;
   final Future<List<Gym>> Function()? _realGyms;
   final Future<List<Coach>> Function()? _realCoaches;
 
@@ -48,7 +59,8 @@ class MemberCatalogue {
   /// error the member has to handle: he gets the list he would have got before
   /// this existed, minus the real rows.
   Future<List<Gym>> gyms({GymQuery query = const GymQuery()}) async {
-    final List<Gym> demo = await _api.gyms(query: query);
+    final List<Gym> demo =
+        _includeDemo ? await _api.gyms(query: query) : const <Gym>[];
     final Future<List<Gym>> Function()? read = _realGyms;
     if (read == null) {
       return demo;
@@ -68,7 +80,8 @@ class MemberCatalogue {
   /// sorts promoted placement above the star order, so the merge does not
   /// impose an order of its own.
   Future<List<Coach>> coaches() async {
-    final List<Coach> demo = await _api.coaches();
+    final List<Coach> demo =
+        _includeDemo ? await _api.coaches() : const <Coach>[];
     final Future<List<Coach>> Function()? read = _realCoaches;
     if (read == null) {
       return demo;
@@ -86,6 +99,9 @@ class MemberCatalogue {
   /// feed's nearby rows. The demo rows are whatever the caller already has.
   Future<List<Gym>> mergeInto(List<Gym> demo,
       {GymQuery query = const GymQuery()}) async {
+    if (!_includeDemo) {
+      demo = const <Gym>[];
+    }
     final Future<List<Gym>> Function()? read = _realGyms;
     if (read == null) {
       return demo;

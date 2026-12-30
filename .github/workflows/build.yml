@@ -75,6 +75,19 @@ jobs:
         # Infos and warnings are noise here; a real error still fails the job.
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
+      - name: The release is on the real accounts
+        # A build that ships with the device's own account store locks a paying
+        # member out of an account that exists on the server, and no screen can
+        # tell him why. So the artifact is not produced at all unless this build
+        # is on the real project.
+        run: |
+          accounts="${{ github.event.inputs.firebase_accounts || 'true' }}"
+          if [ "$accounts" != "true" ]; then
+            echo "::error::FIREBASE_ACCOUNTS=$accounts: refusing to build a release artifact."
+            exit 1
+          fi
+          echo "FIREBASE_ACCOUNTS=$accounts"
+
       - name: Run the tests
         # A guard that exists but never runs is not a guard: the version test
         # was red for ten builds and nothing noticed, because nothing ran it.

@@ -97,20 +97,16 @@ android {
     }
 }
 
-// The text recogniser's model lives in Play services, not in this APK.
+// The text recogniser's model ships inside this APK.
 //
-// The plugin pulls com.google.mlkit:text-recognition, which bundles the Latin
-// model (a few megabytes) into every build. The app declares the ocr model
-// through Play services in the manifest already, so the bundled copy is the
-// same model shipped twice. Excluding it and asking for the Play-services
-// artifact keeps one packaging for every build route: this file used to rely on
-// the workflow to add these two lines, so a build from tool/local_release.sh
-// produced a different, larger APK than the one CI produced.
-configurations.all {
-    exclude(group = "com.google.mlkit", module = "text-recognition")
-}
-
+// It used to be the Play-services copy: the plugin's bundled artifact was
+// excluded and the unbundled one added, so the APK stayed smaller and the model
+// arrived through Google Play services. The cost of that was the first read on
+// a fresh phone: the model is downloaded on first use, and every request made
+// before the download finishes returns nothing — a member photographs his
+// report and gets a blank form. The bundled model is about 1.3 MB and reads
+// from the first second, which is the right trade for the one feature whose
+// failure looks like the app being broken.
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
 }

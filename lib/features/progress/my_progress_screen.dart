@@ -23,6 +23,7 @@ import 'my_exercises_screen.dart';
 import 'attendance_history_screen.dart';
 import 'workout_analytics_screen.dart';
 import 'body_analytics_screen.dart';
+import '../../data/inbody/ai_reader.dart';
 import '../inbody/inbody_capture_screen.dart';
 import '../inbody/inbody_dashboard_screen.dart';
 
@@ -85,7 +86,11 @@ class _MyProgressScreenState extends State<MyProgressScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) =>
-            InBodyCaptureScreen(api: widget.api, memberId: memberId),
+            InBodyCaptureScreen(
+              api: widget.api,
+              memberId: memberId,
+              aiReader: GeminiInBodyReader(),
+            ),
       ),
     );
     if (mounted) {

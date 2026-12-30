@@ -31,6 +31,7 @@ class InBodyConfirmScreen extends StatefulWidget {
     required this.memberId,
     required this.read,
     this.photoBytes,
+    this.emptyReason,
     this.onSaved,
   });
 
@@ -40,6 +41,12 @@ class InBodyConfirmScreen extends StatefulWidget {
 
   /// The picture the read came from, shown so the member can compare.
   final Uint8List? photoBytes;
+
+  /// Why the read came back with nothing, when it did. Null means it found
+  /// numbers. The screen turns it into a sentence that names the failure,
+  /// because "no words in the picture" and "the reader did not run" are two
+  /// different things to say to a member.
+  final InBodyFailure? emptyReason;
 
   /// Where to go once the member has saved. Null keeps him here with the
   /// confirmation in view.
@@ -164,11 +171,16 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
       });
       widget.onSaved?.call(reading);
     } on Exception catch (e) {
+      // A sentence, not the machine's exception: he needs to know the reading
+      // did not save and that his numbers are still on screen to try again,
+      // and the detail belongs in the log.
+      debugPrint('InBody save failed: $e');
       if (!mounted) {
         return;
       }
       setState(() {
-        _error = e.toString();
+        _error = 'القراءة ما اتحفظتش. الأرقام اللي كتبتها لسه هنا — دوس حفظ '
+            'تاني، ولو نفس الحكاية اقفل الصفحة وافتحها من جديد.';
         _saving = false;
       });
     }
@@ -180,6 +192,29 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
   /// verdict. Four of nineteen is a good head start and it says so; zero of
   /// nineteen is a blank form with the photo in front of him, not a failure
   /// he has to argue with.
+  /// The line for this screen: the count when there is one, and the reason
+  /// when there is not.
+  String _readLine() {
+    final InBodyRead read = widget.read;
+    if (read.values.isNotEmpty) {
+      return readCountLine(read.values.length, InBodyField.values.length);
+    }
+    switch (widget.emptyReason ?? read.failure) {
+      case InBodyFailure.noTextSeen:
+        return 'القارئ ما لقاش كلام في الصورة. جرّب صورة أوضح، أو اكتب الأرقام '
+            'بإيدك تحت.';
+      case InBodyFailure.nothingPlaced:
+        return 'لقينا كلام في الصورة، بس ما عرفناش نحدد أنهي رقم لأنهي قياس. '
+            'اكتب الأرقام بإيدك تحت، أو جرّب صورة أوضح.';
+      case InBodyFailure.recognizerFailed:
+        return 'القارئ ما اشتغلش على الصورة دي. جرّب تاني، ولو نفس الحكاية '
+            'اكتب الأرقام بإيدك — مفيش حاجة بتضيع.';
+      case InBodyFailure.none:
+        return 'مفيش أرقام اتقرت من الصورة. الصورة قدامك فوق — املأ اللي انت '
+            'عارفه واحفظ.';
+    }
+  }
+
   static String readCountLine(int read, int total) {
     if (read == 0) {
       return 'مفيش أرقام اتقرت من الصورة. الصورة قدامك فوق — املأ اللي انت '
@@ -292,8 +327,7 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
                   // when the truth is that four of nineteen were read.
                   const SizedBox(height: 10),
                   Text(
-                    readCountLine(widget.read.values.length,
-                        InBodyField.values.length),
+                    _readLine(),
                     key: const Key('inbody-read-count'),
                     style: AppText.meta(t, size: 13),
                   ),

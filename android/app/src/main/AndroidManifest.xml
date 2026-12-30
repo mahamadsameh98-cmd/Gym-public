@@ -22,7 +22,7 @@
              camera at a member, which is where a first scan used to do nothing. -->
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="barcode" />
+            android:value="ocr" />
 
         <activity
             android:name=".MainActivity"

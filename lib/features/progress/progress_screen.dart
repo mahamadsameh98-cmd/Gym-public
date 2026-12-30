@@ -14,6 +14,7 @@ import '../../theme/tokens.dart';
 import '../../util/format.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/screen_header.dart';
+import '../../data/inbody/ai_reader.dart';
 import '../inbody/inbody_capture_screen.dart';
 import 'achievements_screen.dart';
 import 'body_analytics_screen.dart';
@@ -563,6 +564,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
       builder: (_) => InBodyCaptureScreen(
         api: widget.api,
         memberId: data.member.id,
+        // The same reader every other door hands in. A screen that forgot it
+        // was a member who never saw the AI option at all.
+        aiReader: GeminiInBodyReader(),
       ),
     ));
     _reload();

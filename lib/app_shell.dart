@@ -22,6 +22,7 @@ import 'features/gym_profile/gym_profile_screen.dart';
 import 'features/home/customer_home_screen.dart';
 import 'features/membership_card/membership_card_screen.dart';
 import 'widgets/bottom_nav.dart';
+import 'widgets/mock_runtime_banner.dart';
 
 /// Lets a pushed route move the shell to another tab. It sits above
 /// MaterialApp, so the confirmation screen can send the member to "حجوزاتي"
@@ -229,9 +230,13 @@ class _AppShellState extends State<AppShell> {
       }
     }
     return Scaffold(
-      body: IndexedStack(
-        index: _index,
+      body: Column(
         children: <Widget>[
+          MockRuntimeBanner(onMock: apiIsMock(widget.api)),
+          Expanded(
+            child: IndexedStack(
+              index: _index,
+              children: <Widget>[
           CustomerHomeScreen(
             api: widget.api,
             onOpenGym: _openGym,
@@ -247,6 +252,9 @@ class _AppShellState extends State<AppShell> {
           // notices from them are a row on حسابي, not a door of their own.
           ChatListScreen(api: widget.api),
           AccountScreen(api: widget.api, onToggleTheme: widget.onToggleTheme),
+              ],
+            ),
+          ),
         ],
       ),
       bottomNavigationBar: AppBottomNav(index: _index, onSelect: _select),
