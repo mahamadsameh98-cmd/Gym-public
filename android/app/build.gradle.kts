@@ -116,9 +116,11 @@ android {
 // excluded by name, and the build is only accepted when the model file is
 // actually inside the APK.
 configurations.all {
+    // Only the unbundled text-recognition artifact is excluded. Excluding the
+    // shared common module or the barcode one breaks the scanner that shares
+    // them: R8 failed on com.google.mlkit.vision.barcode.BarcodeScanner, which
+    // mobile_scanner needs for the QR code.
     exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
-    exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition-common")
-    exclude(group = "com.google.android.gms", module = "play-services-mlkit-barcode-scanning")
 }
 
 dependencies {
