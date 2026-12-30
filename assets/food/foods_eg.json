@@ -6,6 +6,7 @@
   {
    "id": "usda-171265",
    "name": "لبن كامل الدسم",
+   "nameEn": "Milk, whole, 3.25% milkfat, with added vitamin D",
    "synonyms": [
     "لبن بلدي",
     "حليب كامل",
@@ -40,6 +41,7 @@
   {
    "id": "usda-170872",
    "name": "لبن قليل الدسم",
+   "nameEn": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
    "synonyms": [
     "لبن خفيف"
    ],
@@ -68,6 +70,7 @@
   {
    "id": "usda-171269",
    "name": "لبن منزوع الدسم",
+   "nameEn": "Milk, nonfat, fluid, with added vitamin A and vitamin D",
    "synonyms": [
     "لبن خالي الدسم"
    ],
@@ -96,6 +99,7 @@
   {
    "id": "usda-171284",
    "name": "زبادي كامل الدسم",
+   "nameEn": "Yogurt, plain, whole milk",
    "synonyms": [
     "روب",
     "لبن رايب"
@@ -129,6 +133,7 @@
   {
    "id": "usda-170886",
    "name": "زبادي قليل الدسم",
+   "nameEn": "Yogurt, plain, low fat",
    "synonyms": [
     "روب خفيف"
    ],
@@ -157,6 +162,7 @@
   {
    "id": "usda-173414",
    "name": "جبنة شيدر",
+   "nameEn": "Cheese, cheddar",
    "synonyms": [
     "شيدر"
    ],
@@ -185,6 +191,7 @@
   {
    "id": "usda-173420",
    "name": "جبنة بيضاء",
+   "nameEn": "Cheese, feta",
    "synonyms": [
     "جبنة قريش مملحة"
    ],
@@ -213,6 +220,7 @@
   {
    "id": "usda-172182",
    "name": "جبنة قريش",
+   "nameEn": "Cheese, cottage, lowfat, 2% milkfat",
    "synonyms": [
     "قريش",
     "قريش لايت"
@@ -246,6 +254,7 @@
   {
    "id": "usda-171287",
    "name": "بيض",
+   "nameEn": "Egg, whole, raw, fresh",
    "synonyms": [
     "بيضة"
    ],
@@ -274,6 +283,7 @@
   {
    "id": "usda-172183",
    "name": "بياض بيض",
+   "nameEn": "Egg, white, raw, fresh",
    "synonyms": [
     "بياض"
    ],
@@ -302,6 +312,7 @@
   {
    "id": "usda-172184",
    "name": "صفار بيض",
+   "nameEn": "Egg, yolk, raw, fresh",
    "synonyms": [
     "صفار"
    ],
@@ -330,6 +341,7 @@
   {
    "id": "usda-173410",
    "name": "زبدة",
+   "nameEn": "Butter, salted",
    "synonyms": [
     "زبدة مملحة"
    ],
@@ -358,6 +370,7 @@
   {
    "id": "usda-170859",
    "name": "كريمة خفق",
+   "nameEn": "Cream, fluid, heavy whipping",
    "synonyms": [
     "كريمة"
    ],
@@ -386,6 +399,7 @@
   {
    "id": "usda-171474",
    "name": "صدور فراخ",
+   "nameEn": "Chicken, broilers or fryers, breast, meat and skin, raw",
    "synonyms": [
     "فراخ صدور",
     "فيليه فراخ"
@@ -415,6 +429,7 @@
   {
    "id": "usda-172385",
    "name": "فخدة فراخ",
+   "nameEn": "Chicken, broilers or fryers, thigh, meat and skin, raw",
    "synonyms": [
     "ورك فراخ"
    ],
@@ -443,6 +458,7 @@
   {
    "id": "usda-172373",
    "name": "دبوس فراخ",
+   "nameEn": "Chicken, broilers or fryers, drumstick, meat and skin, raw",
    "synonyms": [
     "سبق فراخ"
    ],
@@ -471,6 +487,7 @@
   {
    "id": "usda-172390",
    "name": "أجنحة فراخ",
+   "nameEn": "Chicken, broilers or fryers, wing, meat and skin, raw",
    "synonyms": [
     "جوانح"
    ],
@@ -499,6 +516,7 @@
   {
    "id": "usda-171447",
    "name": "فراخ بالجلد",
+   "nameEn": "Chicken, broilers or fryers, meat and skin, raw",
    "synonyms": [
     "فراخ كاملة"
    ],
@@ -527,6 +545,7 @@
   {
    "id": "usda-174030",
    "name": "لحمة مفرومة 10% دسم",
+   "nameEn": "Beef, ground, 90% lean meat / 10% fat, raw",
    "synonyms": [
     "مفروم",
     "بفتيك مفروم"
@@ -556,6 +575,7 @@
   {
    "id": "usda-171790",
    "name": "لحمة مفرومة 5% دسم",
+   "nameEn": "Beef, ground, 95% lean meat / 5% fat, raw",
    "synonyms": [
     "مفروم خالي"
    ],
@@ -584,6 +604,7 @@
   {
    "id": "usda-169538",
    "name": "ستيك ستيرلوين",
+   "nameEn": "Beef, short loin, top loin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
    "synonyms": [
     "ستيك"
    ],
@@ -612,6 +633,7 @@
   {
    "id": "usda-169491",
    "name": "لحمة ضاني للطبيخ",
+   "nameEn": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
    "synonyms": [
     "لحمة مسلوقة",
     "لحمة كندوز"
@@ -641,6 +663,7 @@
   {
    "id": "usda-174370",
    "name": "لحم ضاني مفروم",
+   "nameEn": "Lamb, ground, raw",
    "synonyms": [
     "ضاني"
    ],
@@ -669,6 +692,7 @@
   {
    "id": "usda-171480",
    "name": "ديك رومي",
+   "nameEn": "Turkey, whole, meat only, raw",
    "synonyms": [
     "تركي"
    ],
@@ -697,6 +721,7 @@
   {
    "id": "usda-168626",
    "name": "كبدة بقري",
+   "nameEn": "Beef, variety meats and by-products, liver, cooked, braised",
    "synonyms": [
     "كبدة"
    ],
@@ -725,6 +750,7 @@
   {
    "id": "usda-171060",
    "name": "كبدة فراخ",
+   "nameEn": "Chicken, liver, all classes, raw",
    "synonyms": [
     "قوانص وكبدة"
    ],
@@ -753,6 +779,7 @@
   {
    "id": "usda-175176",
    "name": "سمك بلطي",
+   "nameEn": "Fish, tilapia, raw",
    "synonyms": [
     "بلطي"
    ],
@@ -781,6 +808,7 @@
   {
    "id": "usda-175119",
    "name": "سمك ماكريل",
+   "nameEn": "Fish, mackerel, Atlantic, raw",
    "synonyms": [
     "ماكريل"
    ],
@@ -809,6 +837,7 @@
   {
    "id": "usda-175139",
    "name": "سردين معلب",
+   "nameEn": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
    "synonyms": [
     "سردين"
    ],
@@ -837,6 +866,7 @@
   {
    "id": "usda-171986",
    "name": "تونة في الماء",
+   "nameEn": "Fish, tuna, light, canned in water, without salt, drained solids",
    "synonyms": [
     "تونة"
    ],
@@ -865,6 +895,7 @@
   {
    "id": "usda-175167",
    "name": "سلمون",
+   "nameEn": "Fish, salmon, Atlantic, farmed, raw",
    "synonyms": [
     "سلمون نرويجي"
    ],
@@ -893,6 +924,7 @@
   {
    "id": "usda-175179",
    "name": "جمبري",
+   "nameEn": "Crustaceans, shrimp, raw",
    "synonyms": [
     "روبيان"
    ],
@@ -921,6 +953,7 @@
   {
    "id": "usda-172420",
    "name": "عدس",
+   "nameEn": "Lentils, raw",
    "synonyms": [
     "عدس أصفر",
     "عدس بجبة"
@@ -954,6 +987,7 @@
   {
    "id": "usda-175205",
    "name": "فول ناشف",
+   "nameEn": "Broadbeans, mature seeds, raw",
    "synonyms": [
     "فول مدمس جاف"
    ],
@@ -982,6 +1016,7 @@
   {
    "id": "usda-173753",
    "name": "فول مدمس",
+   "nameEn": "Broadbeans, mature seeds, cooked, boiled, without salt",
    "synonyms": [
     "فول",
     "فول بالزيت"
@@ -1015,6 +1050,7 @@
   {
    "id": "usda-173756",
    "name": "حمص",
+   "nameEn": "Chickpeas, mature seeds, raw",
    "synonyms": [
     "حمص ناشف"
    ],
@@ -1043,6 +1079,7 @@
   {
    "id": "usda-175202",
    "name": "فاصوليا بيضاء",
+   "nameEn": "Beans, white, mature seeds, raw",
    "synonyms": [
     "فاصوليا ناشفة"
    ],
@@ -1071,6 +1108,7 @@
   {
    "id": "usda-175193",
    "name": "فاصوليا حمراء",
+   "nameEn": "Beans, kidney, all types, mature seeds, raw",
    "synonyms": [
     "فاصوليا"
    ],
@@ -1099,6 +1137,7 @@
   {
    "id": "usda-172423",
    "name": "ترمس",
+   "nameEn": "Lupins, mature seeds, raw",
    "synonyms": [
     "ترمس مملح"
    ],
@@ -1127,6 +1166,7 @@
   {
    "id": "usda-170419",
    "name": "بسلة",
+   "nameEn": "Peas, green, raw",
    "synonyms": [
     "بسلة خضراء",
     "بسلة فريزر"
@@ -1156,6 +1196,7 @@
   {
    "id": "usda-168879",
    "name": "أرز أبيض",
+   "nameEn": "Rice, white, medium-grain, raw, enriched",
    "synonyms": [
     "رز"
    ],
@@ -1188,6 +1229,7 @@
   {
    "id": "usda-168877",
    "name": "أرز طويل الحبة",
+   "nameEn": "Rice, white, long-grain, regular, raw, enriched",
    "synonyms": [
     "رز مصري"
    ],
@@ -1216,6 +1258,7 @@
   {
    "id": "usda-169703",
    "name": "أرز بني",
+   "nameEn": "Rice, brown, long-grain, raw",
    "synonyms": [
     "رز كامل"
    ],
@@ -1244,6 +1287,7 @@
   {
    "id": "usda-174915",
    "name": "عيش بلدي",
+   "nameEn": "Bread, pita, white, enriched",
    "synonyms": [
     "عيش",
     "خبز بلدي"
@@ -1277,6 +1321,7 @@
   {
    "id": "usda-174916",
    "name": "عيش بلدي أسمر",
+   "nameEn": "Bread, pita, whole-wheat",
    "synonyms": [
     "عيش سن"
    ],
@@ -1305,6 +1350,7 @@
   {
    "id": "usda-174924",
    "name": "توست أبيض",
+   "nameEn": "Bread, white, commercially prepared",
    "synonyms": [
     "توست"
    ],
@@ -1333,6 +1379,7 @@
   {
    "id": "usda-172688",
    "name": "توست أسمر",
+   "nameEn": "Bread, whole-wheat, commercially prepared",
    "synonyms": [
     "توست سن"
    ],
@@ -1361,6 +1408,7 @@
   {
    "id": "usda-170688",
    "name": "برغل",
+   "nameEn": "Bulgur, dry",
    "synonyms": [
     "برغل ناعم"
    ],
@@ -1389,6 +1437,7 @@
   {
    "id": "usda-169699",
    "name": "كسكس",
+   "nameEn": "Couscous, dry",
    "synonyms": [
     "كسكسي"
    ],
@@ -1417,6 +1466,7 @@
   {
    "id": "usda-168927",
    "name": "مكرونة ناشفة",
+   "nameEn": "Pasta, dry, unenriched",
    "synonyms": [
     "مكرونة",
     "باستا"
@@ -1450,6 +1500,7 @@
   {
    "id": "usda-173904",
    "name": "شوفان",
+   "nameEn": "Cereals, oats, regular and quick, not fortified, dry",
    "synonyms": [
     "شوفان حبوب"
    ],
@@ -1482,6 +1533,7 @@
   {
    "id": "usda-168894",
    "name": "دقيق أبيض",
+   "nameEn": "Wheat flour, white, all-purpose, enriched, bleached",
    "synonyms": [
     "دقيق فاخر"
    ],
@@ -1514,6 +1566,7 @@
   {
    "id": "usda-168867",
    "name": "دقيق ذرة",
+   "nameEn": "Cornmeal, degermed, enriched, yellow",
    "synonyms": [
     "ذرة مطحونة"
    ],
@@ -1542,6 +1595,7 @@
   {
    "id": "usda-170440",
    "name": "بطاطس مسلوقة",
+   "nameEn": "Potatoes, boiled, cooked without skin, flesh, without salt",
    "synonyms": [
     "بطاطس"
    ],
@@ -1574,6 +1628,7 @@
   {
    "id": "usda-168946",
    "name": "بطاطس مقلية",
+   "nameEn": "Potatoes, french fried, wedge cut, frozen, unprepared",
    "synonyms": [
     "شيبسي بطاطس"
    ],
@@ -1602,6 +1657,7 @@
   {
    "id": "usda-170457",
    "name": "طماطم",
+   "nameEn": "Tomatoes, red, ripe, raw, year round average",
    "synonyms": [
     "بندورة"
    ],
@@ -1634,6 +1690,7 @@
   {
    "id": "usda-168409",
    "name": "خيار",
+   "nameEn": "Cucumber, with peel, raw",
    "synonyms": [
     "خيارة"
    ],
@@ -1662,6 +1719,7 @@
   {
    "id": "usda-170000",
    "name": "بصل",
+   "nameEn": "Onions, raw",
    "synonyms": [
     "بصلة"
    ],
@@ -1690,6 +1748,7 @@
   {
    "id": "usda-169230",
    "name": "توم",
+   "nameEn": "Garlic, raw",
    "synonyms": [
     "ثوم"
    ],
@@ -1718,6 +1777,7 @@
   {
    "id": "usda-169228",
    "name": "باذنجان",
+   "nameEn": "Eggplant, raw",
    "synonyms": [
     "بتنجان"
    ],
@@ -1746,6 +1806,7 @@
   {
    "id": "usda-169260",
    "name": "بامية",
+   "nameEn": "Okra, raw",
    "synonyms": [
     "بامية خضراء"
    ],
@@ -1774,6 +1835,7 @@
   {
    "id": "usda-168419",
    "name": "ملوخية",
+   "nameEn": "Jute, potherb, raw",
    "synonyms": [
     "ملوخية خضراء"
    ],
@@ -1802,6 +1864,7 @@
   {
    "id": "usda-168462",
    "name": "سبانخ",
+   "nameEn": "Spinach, raw",
    "synonyms": [
     "سبانخ خضراء"
    ],
@@ -1830,6 +1893,7 @@
   {
    "id": "usda-170393",
    "name": "جزر",
+   "nameEn": "Carrots, raw",
    "synonyms": [
     "جزرة"
    ],
@@ -1862,6 +1926,7 @@
   {
    "id": "usda-170427",
    "name": "فلفل أخضر",
+   "nameEn": "Peppers, sweet, green, raw",
    "synonyms": [
     "فلفل رومي"
    ],
@@ -1890,6 +1955,7 @@
   {
    "id": "usda-169975",
    "name": "كرنب",
+   "nameEn": "Cabbage, raw",
    "synonyms": [
     "لهانة"
    ],
@@ -1918,6 +1984,7 @@
   {
    "id": "usda-169986",
    "name": "قرنبيط",
+   "nameEn": "Cauliflower, raw",
    "synonyms": [
     "قرنبيط"
    ],
@@ -1946,6 +2013,7 @@
   {
    "id": "usda-170379",
    "name": "بروكلي",
+   "nameEn": "Broccoli, raw",
    "synonyms": [
     "بروكلي"
    ],
@@ -1974,6 +2042,7 @@
   {
    "id": "usda-169291",
    "name": "كوسة",
+   "nameEn": "Squash, summer, zucchini, includes skin, raw",
    "synonyms": [
     "كوسا"
    ],
@@ -2002,6 +2071,7 @@
   {
    "id": "usda-169145",
    "name": "بنجر",
+   "nameEn": "Beets, raw",
    "synonyms": [
     "شمندر"
    ],
@@ -2030,6 +2100,7 @@
   {
    "id": "usda-169247",
    "name": "خس",
+   "nameEn": "Lettuce, cos or romaine, raw",
    "synonyms": [
     "خس روماني"
    ],
@@ -2058,6 +2129,7 @@
   {
    "id": "usda-169276",
    "name": "فجل",
+   "nameEn": "Radishes, raw",
    "synonyms": [
     "فجلة"
    ],
@@ -2086,6 +2158,7 @@
   {
    "id": "usda-169251",
    "name": "مشروم",
+   "nameEn": "Mushrooms, white, raw",
    "synonyms": [
     "عيش الغراب"
    ],
@@ -2114,6 +2187,7 @@
   {
    "id": "usda-169998",
    "name": "ذرة حلوة",
+   "nameEn": "Corn, sweet, yellow, raw",
    "synonyms": [
     "ذرة"
    ],
@@ -2142,6 +2216,7 @@
   {
    "id": "usda-169961",
    "name": "فاصوليا خضراء",
+   "nameEn": "Beans, snap, green, raw",
    "synonyms": [
     "فاصوليا"
    ],
@@ -2170,6 +2245,7 @@
   {
    "id": "usda-173944",
    "name": "موز",
+   "nameEn": "Bananas, raw",
    "synonyms": [
     "موزة"
    ],
@@ -2198,6 +2274,7 @@
   {
    "id": "usda-168202",
    "name": "تفاح",
+   "nameEn": "Apples, raw, golden delicious, with skin",
    "synonyms": [
     "تفاحة"
    ],
@@ -2226,6 +2303,7 @@
   {
    "id": "usda-169097",
    "name": "برتقال",
+   "nameEn": "Oranges, raw, all commercial varieties",
    "synonyms": [
     "برتقانة"
    ],
@@ -2254,6 +2332,7 @@
   {
    "id": "usda-174683",
    "name": "عنب",
+   "nameEn": "Grapes, red or green, raw",
    "synonyms": [
     "عنب أحمر"
    ],
@@ -2282,6 +2361,7 @@
   {
    "id": "usda-167765",
    "name": "بطيخ",
+   "nameEn": "Watermelon, raw",
    "synonyms": [
     "بطيخ أحمر"
    ],
@@ -2310,6 +2390,7 @@
   {
    "id": "usda-169092",
    "name": "شمام",
+   "nameEn": "Melons, cantaloupe, raw",
    "synonyms": [
     "كانتالوب"
    ],
@@ -2338,6 +2419,7 @@
   {
    "id": "usda-169910",
    "name": "مانجو",
+   "nameEn": "Mangos, raw",
    "synonyms": [
     "مانجا"
    ],
@@ -2366,6 +2448,7 @@
   {
    "id": "usda-167762",
    "name": "فراولة",
+   "nameEn": "Strawberries, raw",
    "synonyms": [
     "فراولة طازجة"
    ],
@@ -2394,6 +2477,7 @@
   {
    "id": "usda-168191",
    "name": "بلح",
+   "nameEn": "Dates, medjool",
    "synonyms": [
     "تمر"
    ],
@@ -2422,6 +2506,7 @@
   {
    "id": "usda-173021",
    "name": "تين",
+   "nameEn": "Figs, raw",
    "synonyms": [
     "تين طازج"
    ],
@@ -2450,6 +2535,7 @@
   {
    "id": "usda-173044",
    "name": "جوافة",
+   "nameEn": "Guavas, common, raw",
    "synonyms": [
     "جوافة"
    ],
@@ -2478,6 +2564,7 @@
   {
    "id": "usda-169134",
    "name": "رمان",
+   "nameEn": "Pomegranates, raw",
    "synonyms": [
     "رمانة"
    ],
@@ -2506,6 +2593,7 @@
   {
    "id": "usda-169928",
    "name": "خوخ",
+   "nameEn": "Peaches, yellow, raw",
    "synonyms": [
     "خوخة"
    ],
@@ -2534,6 +2622,7 @@
   {
    "id": "usda-169118",
    "name": "كمثرى",
+   "nameEn": "Pears, raw",
    "synonyms": [
     "إجاص"
    ],
@@ -2562,6 +2651,7 @@
   {
    "id": "usda-167746",
    "name": "ليمون",
+   "nameEn": "Lemons, raw, without peel",
    "synonyms": [
     "ليمونة"
    ],
@@ -2590,6 +2680,7 @@
   {
    "id": "usda-170567",
    "name": "لوز",
+   "nameEn": "Nuts, almonds",
    "synonyms": [
     "لوز نيء"
    ],
@@ -2622,6 +2713,7 @@
   {
    "id": "usda-170187",
    "name": "عين جمل",
+   "nameEn": "Nuts, walnuts, english",
    "synonyms": [
     "جوز"
    ],
@@ -2650,6 +2742,7 @@
   {
    "id": "usda-170162",
    "name": "كاجو",
+   "nameEn": "Nuts, cashew nuts, raw",
    "synonyms": [
     "كاشو"
    ],
@@ -2678,6 +2771,7 @@
   {
    "id": "usda-170562",
    "name": "لب سوري",
+   "nameEn": "Seeds, sunflower seed kernels, dried",
    "synonyms": [
     "بزر",
     "بزر عباد"
@@ -2707,6 +2801,7 @@
   {
    "id": "usda-170150",
    "name": "سمسم",
+   "nameEn": "Seeds, sesame seeds, whole, dried",
    "synonyms": [
     "سمسم أبيض"
    ],
@@ -2735,6 +2830,7 @@
   {
    "id": "usda-173806",
    "name": "فول سوداني",
+   "nameEn": "Peanuts, all types, dry-roasted, without salt",
    "synonyms": [
     "سوداني"
    ],
@@ -2763,6 +2859,7 @@
   {
    "id": "usda-171413",
    "name": "زيت زيتون",
+   "nameEn": "Oil, olive, salad or cooking",
    "synonyms": [
     "زيت زيتون بكر"
    ],
@@ -2795,6 +2892,7 @@
   {
    "id": "usda-171029",
    "name": "زيت ذرة",
+   "nameEn": "Oil, corn, industrial and retail, all purpose salad or cooking",
    "synonyms": [
     "زيت"
    ],
@@ -2823,6 +2921,7 @@
   {
    "id": "usda-172370",
    "name": "زيت نباتي",
+   "nameEn": "Oil, vegetable, soybean, refined",
    "synonyms": [
     "زيت عافية"
    ],
@@ -2851,6 +2950,7 @@
   {
    "id": "usda-173430",
    "name": "زبدة غير مملحة",
+   "nameEn": "Butter, without salt",
    "synonyms": [
     "زبدة طبيعية"
    ],
@@ -2879,6 +2979,7 @@
   {
    "id": "usda-169655",
    "name": "سكر",
+   "nameEn": "Sugars, granulated",
    "synonyms": [
     "سكر أبيض"
    ],
@@ -2911,6 +3012,7 @@
   {
    "id": "usda-169640",
    "name": "عسل",
+   "nameEn": "Honey",
    "synonyms": [
     "عسل نحل"
    ],
@@ -2939,6 +3041,7 @@
   {
    "id": "usda-169051",
    "name": "جبنة موتزاريلا",
+   "nameEn": "Cheese, mozzarella, nonfat",
    "synonyms": [
     "موتزاريلا"
    ],
@@ -2967,6 +3070,7 @@
   {
    "id": "usda-170850",
    "name": "جبنة بروفولوني",
+   "nameEn": "Cheese, provolone",
    "synonyms": [
     "بروفولون"
    ],
@@ -2995,6 +3099,7 @@
   {
    "id": "usda-171249",
    "name": "جبنة رومانو",
+   "nameEn": "Cheese, romano",
    "synonyms": [
     "رومانو مبشورة"
    ],
@@ -3023,6 +3128,7 @@
   {
    "id": "usda-171251",
    "name": "جبنة سويسري",
+   "nameEn": "Cheese, swiss",
    "synonyms": [
     "سويسري"
    ],
@@ -3051,6 +3157,7 @@
   {
    "id": "usda-170848",
    "name": "جبنة بارميزان",
+   "nameEn": "Cheese, parmesan, hard",
    "synonyms": [
     "بارميزان"
    ],
@@ -3079,6 +3186,7 @@
   {
    "id": "usda-172175",
    "name": "جبنة زرقاء",
+   "nameEn": "Cheese, blue",
    "synonyms": [
     "بلو تشيز"
    ],
@@ -3107,6 +3215,7 @@
   {
    "id": "usda-171241",
    "name": "جبنة جودة",
+   "nameEn": "Cheese, gouda",
    "synonyms": [
     "جودة"
    ],
@@ -3135,6 +3244,7 @@
   {
    "id": "usda-173419",
    "name": "جبنة إيدام",
+   "nameEn": "Cheese, edam",
    "synonyms": [
     "إيدام"
    ],
@@ -3163,6 +3273,7 @@
   {
    "id": "usda-171257",
    "name": "كريمة حامضة",
+   "nameEn": "Cream, sour, cultured",
    "synonyms": [
     "ساور كريم"
    ],
@@ -3191,6 +3302,7 @@
   {
    "id": "usda-170903",
    "name": "زبادي يوناني",
+   "nameEn": "Yogurt, Greek, plain, lowfat",
    "synonyms": [
     "جريك يوجرت"
    ],
@@ -3219,6 +3331,7 @@
   {
    "id": "usda-174988",
    "name": "كرواسون",
+   "nameEn": "Croissants, apple",
    "synonyms": [
     "كرواسان"
    ],
@@ -3247,6 +3360,7 @@
   {
    "id": "usda-172754",
    "name": "دنش",
+   "nameEn": "Danish pastry, cheese",
    "synonyms": [
     "دنماركي"
    ],
@@ -3275,6 +3389,7 @@
   {
    "id": "usda-172756",
    "name": "دوناتس",
+   "nameEn": "Doughnuts, french crullers, glazed",
    "synonyms": [
     "دونات"
    ],
@@ -3303,6 +3418,7 @@
   {
    "id": "usda-174901",
    "name": "بيجل",
+   "nameEn": "Bagels, egg",
    "synonyms": [
     "بيغل"
    ],
@@ -3331,6 +3447,7 @@
   {
    "id": "usda-172684",
    "name": "عيش جاودار",
+   "nameEn": "Bread, rye",
    "synonyms": [
     "عيش أسمر"
    ],
@@ -3359,6 +3476,7 @@
   {
    "id": "usda-174091",
    "name": "عيش فينو أسمر",
+   "nameEn": "Bread, french or vienna, whole wheat",
    "synonyms": [
     "فينو"
    ],
@@ -3387,6 +3505,7 @@
   {
    "id": "usda-169641",
    "name": "مربى",
+   "nameEn": "Jams and preserves",
    "synonyms": [
     "جام"
    ],
@@ -3415,6 +3534,7 @@
   {
    "id": "usda-170272",
    "name": "شوكولاتة داكنة",
+   "nameEn": "Chocolate, dark, 60-69% cacao solids",
    "synonyms": [
     "شيكولاتة"
    ],
@@ -3443,6 +3563,7 @@
   {
    "id": "usda-167575",
    "name": "آيس كريم فانيلا",
+   "nameEn": "Ice creams, vanilla",
    "synonyms": [
     "بوظة"
    ],
@@ -3471,6 +3592,7 @@
   {
    "id": "usda-169098",
    "name": "عصير برتقال",
+   "nameEn": "Orange juice, raw",
    "synonyms": [
     "برتقال فريش"
    ],
@@ -3499,6 +3621,7 @@
   {
    "id": "usda-171881",
    "name": "قهوة سادة",
+   "nameEn": "Beverages, coffee, brewed, breakfast blend",
    "synonyms": [
     "قهوة"
    ],
@@ -3527,6 +3650,7 @@
   {
    "id": "usda-171697",
    "name": "مشمش",
+   "nameEn": "Apricots, raw",
    "synonyms": [
     "مشمشة"
    ],
@@ -3555,6 +3679,7 @@
   {
    "id": "usda-169949",
    "name": "برقوق",
+   "nameEn": "Plums, raw",
    "synonyms": [
     "برقوقة"
    ],
@@ -3583,6 +3708,7 @@
   {
    "id": "usda-169124",
    "name": "أناناس",
+   "nameEn": "Pineapple, raw, all varieties",
    "synonyms": [
     "اناناس"
    ],
@@ -3611,6 +3737,7 @@
   {
    "id": "usda-168166",
    "name": "زبيب",
+   "nameEn": "Raisins, seeded",
    "synonyms": [
     "زبيب أسود"
    ],
@@ -3639,6 +3766,7 @@
   {
    "id": "usda-170169",
    "name": "جوز هند",
+   "nameEn": "Nuts, coconut meat, raw",
    "synonyms": [
     "نارجيل"
    ],
@@ -3667,6 +3795,7 @@
   {
    "id": "usda-169105",
    "name": "يوسفي",
+   "nameEn": "Tangerines,, raw",
    "synonyms": [
     "ماندرين",
     "توسكي"
@@ -3696,6 +3825,7 @@
   {
    "id": "usda-171719",
    "name": "كرز",
+   "nameEn": "Cherries, sweet, raw",
    "synonyms": [
     "شيري"
    ],
@@ -3724,6 +3854,7 @@
   {
    "id": "usda-168482",
    "name": "بطاطا",
+   "nameEn": "Sweet potato, raw, unprepared",
    "synonyms": [
     "بطاطا حلوة"
    ],
@@ -3752,6 +3883,7 @@
   {
    "id": "usda-168448",
    "name": "قرع عسلي",
+   "nameEn": "Pumpkin, raw",
    "synonyms": [
     "يقطين"
    ],
@@ -3780,6 +3912,7 @@
   {
    "id": "usda-169308",
    "name": "قلقاس",
+   "nameEn": "Taro, raw",
    "synonyms": [
     "قلقاس بلدي"
    ],
@@ -3808,6 +3941,7 @@
   {
    "id": "usda-170465",
    "name": "لفت",
+   "nameEn": "Turnips, raw",
    "synonyms": [
     "لفتة"
    ],
@@ -3836,6 +3970,7 @@
   {
    "id": "usda-169387",
    "name": "جرجير",
+   "nameEn": "Arugula, raw",
    "synonyms": [
     "روكا"
    ],
@@ -3864,6 +3999,7 @@
   {
    "id": "usda-170068",
    "name": "جرجير مائي",
+   "nameEn": "Watercress, raw",
    "synonyms": [
     "كرفس مائي"
    ],
@@ -3892,6 +4028,7 @@
   {
    "id": "usda-168389",
    "name": "هليون",
+   "nameEn": "Asparagus, raw",
    "synonyms": [
     "اسباريجوس"
    ],
@@ -3920,6 +4057,7 @@
   {
    "id": "usda-170184",
    "name": "فستق",
+   "nameEn": "Nuts, pistachio nuts, raw",
    "synonyms": [
     "فستق حلبي"
    ],
@@ -3948,6 +4086,7 @@
   {
    "id": "usda-170581",
    "name": "بندق",
+   "nameEn": "Nuts, hazelnuts or filberts",
    "synonyms": [
     "بندقة"
    ],
@@ -3976,6 +4115,7 @@
   {
    "id": "usda-172458",
    "name": "زبدة فول سوداني",
+   "nameEn": "Peanut butter, smooth, reduced fat",
    "synonyms": [
     "بينت بتر"
    ],
@@ -4004,6 +4144,7 @@
   {
    "id": "usda-170556",
    "name": "لب أبيض",
+   "nameEn": "Seeds, pumpkin and squash seed kernels, dried",
    "synonyms": [
     "قرع"
    ],
@@ -4032,6 +4173,7 @@
   {
    "id": "usda-170459",
    "name": "صلصة طماطم مركزة",
+   "nameEn": "Tomato products, canned, paste, without salt added",
    "synonyms": [
     "معجون طماطم"
    ],
@@ -4060,6 +4202,7 @@
   {
    "id": "usda-168556",
    "name": "كاتشب",
+   "nameEn": "Catsup",
    "synonyms": [
     "كاتشاب"
    ],
@@ -4088,6 +4231,7 @@
   {
    "id": "usda-173594",
    "name": "مايونيز لايت",
+   "nameEn": "Salad dressing, mayonnaise, light",
    "synonyms": [
     "مايونيز"
    ],
@@ -4116,6 +4260,7 @@
   {
    "id": "usda-173469",
    "name": "خل تفاح",
+   "nameEn": "Vinegar, cider",
    "synonyms": [
     "خل"
    ],
@@ -4144,6 +4289,7 @@
   {
    "id": "usda-174278",
    "name": "صويا صوص",
+   "nameEn": "Soy sauce made from soy",
    "synonyms": [
     "صوص صويا"
    ],
@@ -4172,6 +4318,7 @@
   {
    "id": "usda-171116",
    "name": "فراخ مفرومة",
+   "nameEn": "Chicken, ground, raw",
    "synonyms": [
     "مفروم فراخ"
    ],
@@ -4200,6 +4347,7 @@
   {
    "id": "usda-171110",
    "name": "فراخ معملة",
+   "nameEn": "Chicken, canned, no broth",
    "synonyms": [
     "تونة فراخ"
    ],
@@ -4228,6 +4376,7 @@
   {
    "id": "usda-171081",
    "name": "ديك رومي بالجلد",
+   "nameEn": "Turkey, whole, meat and skin, raw",
    "synonyms": [
     "تركي كامل"
    ],
@@ -4256,6 +4405,7 @@
   {
    "id": "usda-168664",
    "name": "لحمة بقر للطهي",
+   "nameEn": "Beef, brisket, whole, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
    "synonyms": [
     "بفتيك"
    ],
@@ -4284,6 +4434,7 @@
   {
    "id": "usda-171816",
    "name": "ستيك روند",
+   "nameEn": "Beef, round, top round, steak, separable lean only, trimmed to 1/8\" fat, all grades, raw",
    "synonyms": [
     "ستيك خفيف"
    ],
@@ -4312,6 +4463,7 @@
   {
    "id": "usda-172508",
    "name": "لحمة ضاني مكعبات",
+   "nameEn": "Lamb, cubed for stew or kabob, separable lean only, trimmed to 1/4\" fat, raw",
    "synonyms": [
     "ضاني مكعبات"
    ],
@@ -4340,6 +4492,7 @@
   {
    "id": "usda-174036",
    "name": "لحمة مفرومة 20% دسم",
+   "nameEn": "Beef, ground, 80% lean meat / 20% fat, raw",
    "synonyms": [
     "مفروم عادي"
    ],
@@ -4368,6 +4521,7 @@
   {
    "id": "usda-175180",
    "name": "جمبري مطبوخ",
+   "nameEn": "Crustaceans, shrimp, cooked",
    "synonyms": [
     "روبيان مسلوق"
    ],
@@ -4396,6 +4550,7 @@
   {
    "id": "usda-168149",
    "name": "سمك مملح",
+   "nameEn": "Fish, mackerel, salted",
    "synonyms": [
     "فسيخ"
    ],
@@ -4424,6 +4579,7 @@
   {
    "id": "usda-173708",
    "name": "تونة بالزيت",
+   "nameEn": "Fish, tuna, light, canned in oil, drained solids",
    "synonyms": [
     "تونة معلب"
    ],
@@ -4452,6 +4608,7 @@
   {
    "id": "usda-173703",
    "name": "سمك سيف",
+   "nameEn": "Fish, swordfish, raw",
    "synonyms": [
     "ابو سيف"
    ],
@@ -4480,6 +4637,7 @@
   {
    "id": "usda-171952",
    "name": "سمك مبارك",
+   "nameEn": "Fish, carp, raw",
    "synonyms": [
     "كارب"
    ],
@@ -4508,6 +4666,7 @@
   {
    "id": "usda-175123",
    "name": "سمك بوري",
+   "nameEn": "Fish, mullet, striped, raw",
    "synonyms": [
     "بوري"
    ],
@@ -4536,6 +4695,7 @@
   {
    "id": "usda-172455",
    "name": "طعمية جاهزة",
+   "nameEn": "Falafel, home-prepared",
    "synonyms": [
     "فلافل مشوية"
    ],
@@ -4564,6 +4724,7 @@
   {
    "id": "usda-172454",
    "name": "حمص بالطحينة",
+   "nameEn": "Hummus, home prepared",
    "synonyms": [
     "حمص مهروس"
    ],
@@ -4592,6 +4753,7 @@
   {
    "id": "usda-174256",
    "name": "ماش",
+   "nameEn": "Mung beans, mature seeds, raw",
    "synonyms": [
     "ماش أخضر"
    ],
@@ -4620,6 +4782,7 @@
   {
    "id": "usda-174284",
    "name": "عدس أصفر",
+   "nameEn": "Lentils, pink or red, raw",
    "synonyms": [
     "عدس مجروش"
    ],
@@ -4648,6 +4811,7 @@
   {
    "id": "usda-174288",
    "name": "دقيق حمص",
+   "nameEn": "Chickpea flour",
    "synonyms": [
     "دقيق الحمص"
    ],
@@ -4676,6 +4840,7 @@
   {
    "id": "usda-173731",
    "name": "فاصوليا بيضاء بالصلصة",
+   "nameEn": "Beans, baked, home prepared",
    "synonyms": [
     "فاصوليا مطبوخة"
    ],
@@ -4704,6 +4869,7 @@
   {
    "id": "usda-170377",
    "name": "فول أخضر",
+   "nameEn": "Broadbeans, immature seeds, raw",
    "synonyms": [
     "فول بالقرون"
    ],
@@ -4732,6 +4898,7 @@
   {
    "id": "usda-169205",
    "name": "خرشوف",
+   "nameEn": "Artichokes,, raw",
    "synonyms": [
     "أرضي شوكي"
    ],
@@ -4760,6 +4927,7 @@
   {
    "id": "usda-170383",
    "name": "كرنب بروكسل",
+   "nameEn": "Brussels sprouts, raw",
    "synonyms": [
     "بروكسل"
    ],
@@ -4788,6 +4956,7 @@
   {
    "id": "usda-170375",
    "name": "ورق بنجر",
+   "nameEn": "Beet greens, raw",
    "synonyms": [
     "سلق"
    ],
@@ -4816,6 +4985,7 @@
   {
    "id": "usda-169979",
    "name": "كرنب صيني",
+   "nameEn": "Cabbage, chinese, raw",
    "synonyms": [
     "بوك تشوي"
    ],
@@ -4844,6 +5014,7 @@
   {
    "id": "usda-169215",
    "name": "ذرة معملة",
+   "nameEn": "Corn, sweet, yellow, canned, cream style, regular pack",
    "synonyms": [
     "ذرة معلبة"
    ],
@@ -4872,6 +5043,7 @@
   {
    "id": "usda-169252",
    "name": "مشروم مطبوخ",
+   "nameEn": "Mushrooms, white, cooked, boiled, drained, without salt",
    "synonyms": [
     "مشروم مسلوق"
    ],
@@ -4900,6 +5072,7 @@
   {
    "id": "usda-170108",
    "name": "فلفل أحمر",
+   "nameEn": "Peppers, sweet, red, raw",
    "synonyms": [
     "فلفل رومي أحمر"
    ],
@@ -4928,6 +5101,7 @@
   {
    "id": "usda-169988",
    "name": "كرفس",
+   "nameEn": "Celery, raw",
    "synonyms": [
     "كرفس أخضر"
    ],
@@ -4956,6 +5130,7 @@
   {
    "id": "usda-170416",
    "name": "بقدونس",
+   "nameEn": "Parsley, fresh",
    "synonyms": [
     "مقدونس"
    ],
@@ -4984,6 +5159,7 @@
   {
    "id": "usda-169997",
    "name": "كزبرة خضراء",
+   "nameEn": "Coriander leaves, raw",
    "synonyms": [
     "كزبرة"
    ],
@@ -5012,6 +5188,7 @@
   {
    "id": "usda-172233",
    "name": "شبت",
+   "nameEn": "Dill weed, fresh",
    "synonyms": [
     "شبت أخضر"
    ],
@@ -5040,6 +5217,7 @@
   {
    "id": "usda-172239",
    "name": "نعناع مجفف",
+   "nameEn": "Spearmint, dried",
    "synonyms": [
     "نعنع"
    ],
@@ -5068,6 +5246,7 @@
   {
    "id": "usda-170005",
    "name": "بصل أخضر",
+   "nameEn": "Onions, spring or scallions, raw",
    "synonyms": [
     "بصل ورق"
    ],
@@ -5096,6 +5275,7 @@
   {
    "id": "usda-169246",
    "name": "كرات",
+   "nameEn": "Leeks,, raw",
    "synonyms": [
     "كراث"
    ],
@@ -5124,6 +5304,7 @@
   {
    "id": "usda-170487",
    "name": "كوسة صيفية",
+   "nameEn": "Squash, summer, all varieties, raw",
    "synonyms": [
     "قرع صيفي"
    ],
@@ -5152,6 +5333,7 @@
   {
    "id": "usda-168484",
    "name": "بطاطا مشوية",
+   "nameEn": "Sweet potato, cooked, boiled, without skin",
    "synonyms": [
     "بطاطا بالفرن"
    ],
@@ -5180,6 +5362,7 @@
   {
    "id": "usda-171705",
    "name": "أفوكادو",
+   "nameEn": "Avocados, raw, all commercial varieties",
    "synonyms": [
     "افوكادو"
    ],
@@ -5208,6 +5391,7 @@
   {
    "id": "usda-171711",
    "name": "بلوبيري",
+   "nameEn": "Blueberries, raw",
    "synonyms": [
     "عنبية"
    ],
@@ -5236,6 +5420,7 @@
   {
    "id": "usda-168153",
    "name": "كيوي",
+   "nameEn": "Kiwifruit, green, raw",
    "synonyms": [
     "كيوي أخضر"
    ],
@@ -5264,6 +5449,7 @@
   {
    "id": "usda-169926",
    "name": "باباي",
+   "nameEn": "Papayas, raw",
    "synonyms": [
     "ببايا"
    ],
@@ -5292,6 +5478,7 @@
   {
    "id": "usda-169941",
    "name": "كاكا",
+   "nameEn": "Persimmons, japanese, raw",
    "synonyms": [
     "برسيمون"
    ],
@@ -5320,6 +5507,7 @@
   {
    "id": "usda-168163",
    "name": "سفرجل",
+   "nameEn": "Quinces, raw",
    "synonyms": [
     "سفرجلة"
    ],
@@ -5348,6 +5536,7 @@
   {
    "id": "usda-167755",
    "name": "توت العليق",
+   "nameEn": "Raspberries, raw",
    "synonyms": [
     "رازبيري"
    ],
@@ -5376,6 +5565,7 @@
   {
    "id": "usda-171726",
    "name": "بلح جاف",
+   "nameEn": "Dates, deglet noor",
    "synonyms": [
     "تمر جاف"
    ],
@@ -5404,6 +5594,7 @@
   {
    "id": "usda-174665",
    "name": "تين جاف",
+   "nameEn": "Figs, dried, uncooked",
    "synonyms": [
     "تين مجفف"
    ],
@@ -5432,6 +5623,7 @@
   {
    "id": "usda-168160",
    "name": "قراصيا",
+   "nameEn": "Prunes, dehydrated, uncooked",
    "synonyms": [
     "برقوق مجفف"
    ],
@@ -5460,6 +5652,7 @@
   {
    "id": "usda-169094",
    "name": "زيتون",
+   "nameEn": "Olives, ripe, canned",
    "synonyms": [
     "زيتون أسود"
    ],
@@ -5488,6 +5681,7 @@
   {
    "id": "usda-168155",
    "name": "ليمون أخضر",
+   "nameEn": "Limes, raw",
    "synonyms": [
     "ليمون بلدي"
    ],
@@ -5516,6 +5710,7 @@
   {
    "id": "usda-167787",
    "name": "عصير رمان",
+   "nameEn": "Pomegranate juice, bottled",
    "synonyms": [
     "رمان معصور"
    ],
@@ -5544,6 +5739,7 @@
   {
    "id": "usda-167747",
    "name": "عصير ليمون",
+   "nameEn": "Lemon juice, raw",
    "synonyms": [
     "ليمون معصور"
    ],
@@ -5572,6 +5768,7 @@
   {
    "id": "usda-170284",
    "name": "شعير",
+   "nameEn": "Barley, pearled, raw",
    "synonyms": [
     "شعير مقشر"
    ],
@@ -5600,6 +5797,7 @@
   {
    "id": "usda-168874",
    "name": "كينوا",
+   "nameEn": "Quinoa, uncooked",
    "synonyms": [
     "كينوا بيضاء"
    ],
@@ -5628,6 +5826,7 @@
   {
    "id": "usda-167959",
    "name": "فشار",
+   "nameEn": "Snacks, popcorn, air-popped",
    "synonyms": [
     "فشار بدون زيت"
    ],
@@ -5656,6 +5855,7 @@
   {
    "id": "usda-171856",
    "name": "كراكير",
+   "nameEn": "Crackers, water biscuits",
    "synonyms": [
     "بسكوت مالح"
    ],
@@ -5684,6 +5884,7 @@
   {
    "id": "usda-169737",
    "name": "مكرونة مسلوقة",
+   "nameEn": "Pasta, cooked, enriched, without added salt",
    "synonyms": [
     "سباجتي"
    ],
@@ -5712,6 +5913,7 @@
   {
    "id": "usda-168930",
    "name": "أرز مسلوق",
+   "nameEn": "Rice, white, medium-grain, cooked, unenriched",
    "synonyms": [
     "رز مطبوخ"
    ],
@@ -5740,6 +5942,7 @@
   {
    "id": "usda-171025",
    "name": "زيت عباد الشمس",
+   "nameEn": "Oil, sunflower, linoleic",
    "synonyms": [
     "زيت دوار الشمس"
    ],
@@ -5768,6 +5971,7 @@
   {
    "id": "usda-171016",
    "name": "زيت سمسم",
+   "nameEn": "Oil, sesame, salad or cooking",
    "synonyms": [
     "زيت سيرج"
    ],
@@ -5796,6 +6000,7 @@
   {
    "id": "usda-171412",
    "name": "زيت جوز الهند",
+   "nameEn": "Oil, coconut",
    "synonyms": [
     "زيت نارجيل"
    ],
@@ -5824,6 +6029,7 @@
   {
    "id": "usda-173412",
    "name": "سمنة",
+   "nameEn": "Butter oil, anhydrous",
    "synonyms": [
     "سمن بلدي"
    ],
@@ -5852,6 +6058,7 @@
   {
    "id": "usda-169414",
    "name": "بذر كتان",
+   "nameEn": "Seeds, flaxseed",
    "synonyms": [
     "كتان"
    ],
@@ -5880,6 +6087,7 @@
   {
    "id": "usda-170554",
    "name": "بذر شيا",
+   "nameEn": "Seeds, chia seeds, dried",
    "synonyms": [
     "شيا"
    ],
@@ -5908,6 +6116,7 @@
   {
    "id": "usda-169427",
    "name": "مكسرات مشكلة",
+   "nameEn": "Nuts, mixed nuts, oil roasted, with peanuts, lightly salted",
    "synonyms": [
     "مكسات"
    ],
@@ -5936,6 +6145,7 @@
   {
    "id": "usda-170923",
    "name": "كمون",
+   "nameEn": "Spices, cumin seed",
    "synonyms": [
     "كمون مطحون"
    ],
@@ -5964,6 +6174,7 @@
   {
    "id": "usda-170922",
    "name": "كزبرة ناشفة",
+   "nameEn": "Spices, coriander seed",
    "synonyms": [
     "كزبرة مطحونة"
    ],
@@ -5992,6 +6203,7 @@
   {
    "id": "usda-172231",
    "name": "كركم",
+   "nameEn": "Spices, turmeric, ground",
    "synonyms": [
     "كركم مطحون",
     "عقدة صفراء"
@@ -6021,6 +6233,7 @@
   {
    "id": "usda-171320",
    "name": "قرفة",
+   "nameEn": "Spices, cinnamon, ground",
    "synonyms": [
     "قرفة مطحونة"
    ],
@@ -6049,6 +6262,7 @@
   {
    "id": "usda-170931",
    "name": "فلفل أسود",
+   "nameEn": "Spices, pepper, black",
    "synonyms": [
     "فلفل"
    ],
@@ -6077,6 +6291,7 @@
   {
    "id": "usda-171319",
    "name": "شطة",
+   "nameEn": "Spices, chili powder",
    "synonyms": [
     "فلفل حار مطحون",
     "بهارات شطة"
@@ -6106,6 +6321,7 @@
   {
    "id": "usda-173468",
    "name": "ملح",
+   "nameEn": "Salt, table",
    "synonyms": [
     "ملح طعام"
    ],
@@ -6134,6 +6350,7 @@
   {
    "id": "usda-172234",
    "name": "مستردة",
+   "nameEn": "Mustard, prepared, yellow",
    "synonyms": [
     "خردل"
    ],
@@ -6162,6 +6379,7 @@
   {
    "id": "usda-169991",
    "name": "سلق",
+   "nameEn": "Chard, swiss, raw",
    "synonyms": [
     "ورق سلق"
    ],
@@ -6190,6 +6408,7 @@
   {
    "id": "usda-168412",
    "name": "شيكوريا",
+   "nameEn": "Endive, raw",
    "synonyms": [
     "هندباء"
    ],
@@ -6218,6 +6437,7 @@
   {
    "id": "usda-169385",
    "name": "شمر",
+   "nameEn": "Fennel, bulb, raw",
    "synonyms": [
     "بسباس"
    ],
@@ -6246,6 +6466,7 @@
   {
    "id": "usda-169231",
    "name": "زنجبيل",
+   "nameEn": "Ginger root, raw",
    "synonyms": [
     "جنزبيل"
    ],
@@ -6274,6 +6495,7 @@
   {
    "id": "usda-168421",
    "name": "كيل",
+   "nameEn": "Kale, raw",
    "synonyms": [
     "كرنب أجعد"
    ],
@@ -6302,6 +6524,7 @@
   {
    "id": "usda-168424",
    "name": "كولرابي",
+   "nameEn": "Kohlrabi, raw",
    "synonyms": [
     "كرنب أبو ركبة"
    ],
@@ -6330,6 +6553,7 @@
   {
    "id": "usda-169248",
    "name": "خس آيسبرج",
+   "nameEn": "Lettuce, iceberg, raw",
    "synonyms": [
     "خس كابوتشي"
    ],
@@ -6358,6 +6582,7 @@
   {
    "id": "usda-170417",
    "name": "جزر أبيض",
+   "nameEn": "Parsnips, raw",
    "synonyms": [
     "بسترناب"
    ],
@@ -6386,6 +6611,7 @@
   {
    "id": "usda-170071",
    "name": "يام",
+   "nameEn": "Yam, raw",
    "synonyms": [
     "بطاطا هندية"
    ],
@@ -6414,6 +6640,7 @@
   {
    "id": "usda-168575",
    "name": "ورق عنب",
+   "nameEn": "Grape leaves, raw",
    "synonyms": [
     "ورق عريش"
    ],
@@ -6442,6 +6669,7 @@
   {
    "id": "usda-173946",
    "name": "توت أسود",
+   "nameEn": "Blackberries, raw",
    "synonyms": [
     "بلاك بيري"
    ],
@@ -6470,6 +6698,7 @@
   {
    "id": "usda-168195",
    "name": "كلمنتين",
+   "nameEn": "Clementines, raw",
    "synonyms": [
     "يوسفي صغير"
    ],
@@ -6498,6 +6727,7 @@
   {
    "id": "usda-174673",
    "name": "جريب فروت",
+   "nameEn": "Grapefruit, raw, pink and red, all areas",
    "synonyms": [
     "ليمون هندي"
    ],
@@ -6526,6 +6756,7 @@
   {
    "id": "usda-169911",
    "name": "شمام أخضر",
+   "nameEn": "Melons, honeydew, raw",
    "synonyms": [
     "كانتالوب أخضر"
    ],
@@ -6554,6 +6785,7 @@
   {
    "id": "usda-169914",
    "name": "نكتارين",
+   "nameEn": "Nectarines, raw",
    "synonyms": [
     "خوخ ناعم"
    ],
@@ -6582,6 +6814,7 @@
   {
    "id": "usda-174670",
    "name": "سلطة فواكه معملة",
+   "nameEn": "Fruit salad,, canned, juice pack, solids and liquids",
    "synonyms": [
     "فواكه مشكلة"
    ],
@@ -6610,6 +6843,7 @@
   {
    "id": "usda-168885",
    "name": "دقيق جاودار",
+   "nameEn": "Rye flour, dark",
    "synonyms": [
     "دقيق أسمر"
    ],
@@ -6638,6 +6872,7 @@
   {
    "id": "usda-168892",
    "name": "جنين القمح",
+   "nameEn": "Wheat germ, crude",
    "synonyms": [
     "جرثومة القمح"
    ],
@@ -6666,6 +6901,7 @@
   {
    "id": "usda-174928",
    "name": "بقسماط",
+   "nameEn": "Bread, crumbs, dry, grated, plain",
    "synonyms": [
     "بقسماط مطحون"
    ],
@@ -6694,6 +6930,7 @@
   {
    "id": "usda-169715",
    "name": "سميد",
+   "nameEn": "Semolina, enriched",
    "synonyms": [
     "سميد ناعم"
    ],
@@ -6722,6 +6959,7 @@
   {
    "id": "usda-170685",
    "name": "كاشا",
+   "nameEn": "Buckwheat groats, roasted, dry",
    "synonyms": [
     "حنة سوداء"
    ],
@@ -6750,6 +6988,7 @@
   {
    "id": "usda-174347",
    "name": "أرانب",
+   "nameEn": "Game meat, rabbit, wild, raw",
    "synonyms": [
     "أرنب"
    ],
@@ -6778,6 +7017,7 @@
   {
    "id": "usda-172408",
    "name": "بط",
+   "nameEn": "Duck, domesticated, meat and skin, raw",
    "synonyms": [
     "بطة"
    ],
@@ -6806,6 +7046,7 @@
   {
    "id": "usda-171505",
    "name": "ديك رومي مفروم",
+   "nameEn": "Turkey, Ground, raw",
    "synonyms": [
     "تركي مفروم"
    ],
@@ -6834,6 +7075,7 @@
   {
    "id": "usda-171057",
    "name": "قوانص",
+   "nameEn": "Chicken, broilers or fryers, giblets, raw",
    "synonyms": [
     "قوانص وكبدة"
    ],
@@ -6862,6 +7104,7 @@
   {
    "id": "usda-175165",
    "name": "قرموط",
+   "nameEn": "Fish, catfish, channel, farmed, raw",
    "synonyms": [
     "سمك قرموط"
    ],
@@ -6890,6 +7133,7 @@
   {
    "id": "usda-171955",
    "name": "سمك كود",
+   "nameEn": "Fish, cod, Atlantic, raw",
    "synonyms": [
     "كود"
    ],
@@ -6918,6 +7162,7 @@
   {
    "id": "usda-173717",
    "name": "تراوت",
+   "nameEn": "Fish, trout, rainbow, farmed, raw",
    "synonyms": [
     "سمك سلمون نهري"
    ],
@@ -6946,6 +7191,7 @@
   {
    "id": "usda-175116",
    "name": "رنجة",
+   "nameEn": "Fish, herring, Atlantic, raw",
    "synonyms": [
     "سمك رنجة"
    ],
@@ -6974,6 +7220,7 @@
   {
    "id": "usda-171272",
    "name": "لبن بودرة",
+   "nameEn": "Milk, dry, nonfat, instant, with added vitamin A and vitamin D",
    "synonyms": [
     "حليب مجفف"
    ],
@@ -7002,6 +7249,7 @@
   {
    "id": "usda-171275",
    "name": "لبن مكثف محلى",
+   "nameEn": "Milk, canned, condensed, sweetened",
    "synonyms": [
     "حليب مكثف"
    ],
@@ -7030,6 +7278,7 @@
   {
    "id": "usda-173418",
    "name": "جبنة كريمي",
+   "nameEn": "Cheese, cream",
    "synonyms": [
     "كريم تشيز"
    ],
@@ -7058,6 +7307,7 @@
   {
    "id": "usda-169898",
    "name": "زبادي بالفواكه",
+   "nameEn": "Yogurt, fruit variety, nonfat",
    "synonyms": [
     "روب فواكه"
    ],
@@ -7086,6 +7336,7 @@
   {
    "id": "usda-170591",
    "name": "صنوبر",
+   "nameEn": "Nuts, pine nuts, dried",
    "synonyms": [
     "بندق صنوبر"
    ],
@@ -7114,6 +7365,7 @@
   {
    "id": "usda-170569",
    "name": "جوز برازيلي",
+   "nameEn": "Nuts, brazilnuts, dried, unblanched",
    "synonyms": [
     "برازيل نت"
    ],
@@ -7142,6 +7394,7 @@
   {
    "id": "usda-170148",
    "name": "بذر قنب",
+   "nameEn": "Seeds, hemp seed, hulled",
    "synonyms": [
     "هيمب سيد"
    ],
@@ -7170,6 +7423,7 @@
   {
    "id": "usda-173734",
    "name": "فاصوليا سوداء",
+   "nameEn": "Beans, black, mature seeds, raw",
    "synonyms": [
     "بلاك بينز"
    ],
@@ -7198,6 +7452,7 @@
   {
    "id": "usda-175257",
    "name": "بسلة مجروشة",
+   "nameEn": "Peas, split, mature seeds, cooked, boiled, with salt",
    "synonyms": [
     "بسلة ناشفة"
    ],
@@ -7226,6 +7481,7 @@
   {
    "id": "usda-174270",
    "name": "فول صويا",
+   "nameEn": "Soybeans, mature seeds, raw",
    "synonyms": [
     "صويا"
    ],
@@ -7254,6 +7510,7 @@
   {
    "id": "usda-175254",
    "name": "عدس مسلوق",
+   "nameEn": "Lentils, mature seeds, cooked, boiled, with salt",
    "synonyms": [
     "عدس مطبوخ"
    ],
@@ -7282,6 +7539,7 @@
   {
    "id": "usda-171329",
    "name": "بابريكا",
+   "nameEn": "Spices, paprika",
    "synonyms": [
     "فلفل أحمر حلو",
     "فلفل حلو مطحون"
@@ -7311,6 +7569,7 @@
   {
    "id": "usda-171321",
    "name": "قرنفل",
+   "nameEn": "Spices, cloves, ground",
    "synonyms": [
     "قرنفل مطحون",
     "مسمار"
@@ -7340,6 +7599,7 @@
   {
    "id": "usda-170919",
    "name": "هيل",
+   "nameEn": "Spices, cardamom",
    "synonyms": [
     "حبهان"
    ],
@@ -7368,6 +7628,7 @@
   {
    "id": "usda-170926",
    "name": "زنجبيل مطحون",
+   "nameEn": "Spices, ginger, ground",
    "synonyms": [
     "جنزبيل بودرة",
     "جنزبيل"
@@ -7397,6 +7658,7 @@
   {
    "id": "usda-171326",
    "name": "جوزة الطيب",
+   "nameEn": "Spices, nutmeg, ground",
    "synonyms": [
     "نوت مج",
     "جوز الطيب"
@@ -7426,6 +7688,7 @@
   {
    "id": "usda-171325",
    "name": "توم بودرة",
+   "nameEn": "Spices, garlic powder",
    "synonyms": [
     "بودرة توم"
    ],
@@ -7454,6 +7717,7 @@
   {
    "id": "usda-171327",
    "name": "بصل بودرة",
+   "nameEn": "Spices, onion powder",
    "synonyms": [
     "بودرة بصل"
    ],
@@ -7482,6 +7746,7 @@
   {
    "id": "usda-170918",
    "name": "كراوية",
+   "nameEn": "Spices, caraway seed",
    "synonyms": [
     "كراوية حبوب",
     "كراويه"
@@ -7511,6 +7776,7 @@
   {
    "id": "usda-171323",
    "name": "شمر حبوب",
+   "nameEn": "Spices, fennel seed",
    "synonyms": [
     "بسباس حبوب"
    ],
@@ -7539,6 +7805,7 @@
   {
    "id": "usda-170924",
    "name": "كاري",
+   "nameEn": "Spices, curry powder",
    "synonyms": [
     "بهارات كاري"
    ],
@@ -7567,6 +7834,7 @@
   {
    "id": "usda-170917",
    "name": "ورق لوري",
+   "nameEn": "Spices, bay leaf",
    "synonyms": [
     "ورق غار"
    ],
@@ -7595,6 +7863,7 @@
   {
    "id": "usda-170934",
    "name": "زعفران",
+   "nameEn": "Spices, saffron",
    "synonyms": [
     "زعفران حرير",
     "زعفران شعيرات"
@@ -7624,6 +7893,7 @@
   {
    "id": "usda-175093",
    "name": "كولا",
+   "nameEn": "Beverages, carbonated, cola, fast-food cola",
    "synonyms": [
     "بيبسي"
    ],
@@ -7652,6 +7922,7 @@
   {
    "id": "usda-173232",
    "name": "شاي أعشاب",
+   "nameEn": "Beverages, tea, herb, other than chamomile, brewed",
    "synonyms": [
     "تيليو"
    ],
@@ -7680,6 +7951,7 @@
   {
    "id": "usda-168833",
    "name": "سكر بني",
+   "nameEn": "Sugars, brown",
    "synonyms": [
     "سكر أسمر",
     "سكر خام"
@@ -7709,6 +7981,7 @@
   {
    "id": "usda-169577",
    "name": "شربات سكر",
+   "nameEn": "Syrups, table blends, pancake, reduced-calorie",
    "synonyms": [
     "سيرب"
    ],
@@ -7737,6 +8010,7 @@
   {
    "id": "usda-173933",
    "name": "عصير تفاح",
+   "nameEn": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
    "synonyms": [
     "تفاح معصور"
    ],
@@ -7765,6 +8039,7 @@
   {
    "id": "usda-173041",
    "name": "عصير عنب",
+   "nameEn": "Grape juice, canned or bottled, unsweetened, with added ascorbic acid",
    "synonyms": [
     "عنب معصور"
    ],
@@ -7793,6 +8068,7 @@
   {
    "id": "usda-168185",
    "name": "عصير خوخ",
+   "nameEn": "Peach nectar, canned, with added ascorbic acid",
    "synonyms": [
     "نكتار خوخ"
    ],
@@ -7821,6 +8097,7 @@
   {
    "id": "usda-170458",
    "name": "عصير طماطم",
+   "nameEn": "Tomato juice, canned, with salt added",
    "synonyms": [
     "طماطم معصورة"
    ],
@@ -7849,6 +8126,7 @@
   {
    "id": "usda-170491",
    "name": "عصير جزر",
+   "nameEn": "Carrot juice, canned",
    "synonyms": [
     "جزر معصور"
    ],
@@ -7877,6 +8155,7 @@
   {
    "id": "usda-174162",
    "name": "ماء جوز الهند",
+   "nameEn": "Beverages, V8 SPLASH Juice Drinks, Diet Berry Blend",
    "synonyms": [
     "مياه نارجيل"
    ],
@@ -7905,6 +8184,7 @@
   {
    "id": "usda-173227",
    "name": "شاي",
+   "nameEn": "Beverages, tea, black, brewed, prepared with tap water",
    "synonyms": [
     "شاي فتلة",
     "شاي بدون سكر"
@@ -7934,6 +8214,7 @@
   {
    "id": "usda-173647",
    "name": "مشروب رياضي",
+   "nameEn": "Beverages, water, tap, drinking",
    "synonyms": [
     "مشروب طاقة رياضية"
    ],
@@ -7962,6 +8243,7 @@
   {
    "id": "usda-172446",
    "name": "لبن صويا",
+   "nameEn": "Soymilk, original and vanilla, unfortified",
    "synonyms": [
     "صويا ميلك"
    ],
@@ -7990,6 +8272,7 @@
   {
    "id": "usda-170093",
    "name": "بطاطس مشوية بالقشر",
+   "nameEn": "Potatoes, baked, flesh and skin, without salt",
    "synonyms": [
     "بطاطس بالفرن"
    ],
@@ -8018,6 +8301,7 @@
   {
    "id": "usda-169768",
    "name": "بطاطس مهروسة",
+   "nameEn": "Potatoes, mashed, ready-to-eat",
    "synonyms": [
     "بيوريه بطاطس"
    ],
@@ -8046,6 +8330,7 @@
   {
    "id": "usda-168400",
    "name": "ذرة مجمدة",
+   "nameEn": "Corn, sweet, yellow, frozen, kernels on cob, unprepared",
    "synonyms": [
     "ذرة فريزر"
    ],
@@ -8074,6 +8359,7 @@
   {
    "id": "usda-170421",
    "name": "بسلة معلبة",
+   "nameEn": "Peas, green, canned, regular pack, solids and liquids",
    "synonyms": [
     "بسلة معملة"
    ],
@@ -8102,6 +8388,7 @@
   {
    "id": "usda-169254",
    "name": "مشروم معلبة",
+   "nameEn": "Mushrooms, canned, drained solids",
    "synonyms": [
     "مشروم معلب"
    ],
@@ -8130,6 +8417,7 @@
   {
    "id": "usda-170124",
    "name": "سبانخ مجمدة",
+   "nameEn": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, with salt",
    "synonyms": [
     "سبانخ فريزر"
    ],
@@ -8158,6 +8446,7 @@
   {
    "id": "usda-170051",
    "name": "طماطم معلبة",
+   "nameEn": "Tomatoes, red, ripe, canned, packed in tomato juice",
    "synonyms": [
     "طماطم معملة"
    ],
@@ -8186,6 +8475,7 @@
   {
    "id": "usda-170054",
    "name": "صلصة طماطم جاهزة",
+   "nameEn": "Tomato products, canned, sauce",
    "synonyms": [
     "صوص طماطم"
    ],
@@ -8214,6 +8504,7 @@
   {
    "id": "usda-168386",
    "name": "خرشوف مسلوق",
+   "nameEn": "Artichokes,, cooked, boiled, drained, without salt",
    "synonyms": [
     "أرضي شوكي مسلوق"
    ],
@@ -8242,6 +8533,7 @@
   {
    "id": "usda-169262",
    "name": "بامية مجمدة",
+   "nameEn": "Okra, frozen, unprepared",
    "synonyms": [
     "بامية فريزر"
    ],
@@ -8270,6 +8562,7 @@
   {
    "id": "usda-168919",
    "name": "نودلز بيض",
+   "nameEn": "Noodles, egg, cooked, enriched, with added salt",
    "synonyms": [
     "شعرية بيض"
    ],
@@ -8298,6 +8591,7 @@
   {
    "id": "usda-168914",
    "name": "نودلز أرز",
+   "nameEn": "Rice noodles, cooked",
    "synonyms": [
     "شعرية أرز"
    ],
@@ -8326,6 +8620,7 @@
   {
    "id": "usda-175036",
    "name": "خبز تورتيلا",
+   "nameEn": "Tortillas, ready-to-bake or -fry, corn",
    "synonyms": [
     "تورتيلا"
    ],
@@ -8354,6 +8649,7 @@
   {
    "id": "usda-175006",
    "name": "بان كيك",
+   "nameEn": "Pancakes, plain, dry mix, complete, prepared",
    "synonyms": [
     "كيك مقلاة"
    ],
@@ -8382,6 +8678,7 @@
   {
    "id": "usda-172766",
    "name": "مافن بلوبيري",
+   "nameEn": "Muffins, blueberry, dry mix",
    "synonyms": [
     "مافن"
    ],
@@ -8410,6 +8707,7 @@
   {
    "id": "usda-170887",
    "name": "زبادي منزوع الدسم",
+   "nameEn": "Yogurt, plain, skim milk",
    "synonyms": [
     "روب خالي الدسم"
    ],
@@ -8438,6 +8736,7 @@
   {
    "id": "usda-173862",
    "name": "سجق بقري",
+   "nameEn": "Frankfurter, beef, unheated",
    "synonyms": [
     "هوت دوج"
    ],
@@ -8466,6 +8765,7 @@
   {
    "id": "usda-172936",
    "name": "سلامي",
+   "nameEn": "Salami, cooked, beef and pork",
    "synonyms": [
     "سلامي بقري"
    ],
@@ -8494,6 +8794,7 @@
   {
    "id": "usda-172012",
    "name": "بسطرمة بقري",
+   "nameEn": "Bologna, beef",
    "synonyms": [
     "بولونيا"
    ],
@@ -8522,6 +8823,7 @@
   {
    "id": "usda-172927",
    "name": "بسطرمة ديك رومي",
+   "nameEn": "Pastrami, turkey",
    "synonyms": [
     "بسترمة تركي"
    ],
@@ -8550,6 +8852,7 @@
   {
    "id": "usda-170725",
    "name": "ناجتس فراخ",
+   "nameEn": "WENDY'S, Chicken Nuggets",
    "synonyms": [
     "قطع فراخ"
    ],
@@ -8578,6 +8881,7 @@
   {
    "id": "usda-174195",
    "name": "أصابع سمك",
+   "nameEn": "Fish, fish sticks, frozen, prepared",
    "synonyms": [
     "فيش فينجر"
    ],
@@ -8606,6 +8910,7 @@
   {
    "id": "usda-172475",
    "name": "توفو",
+   "nameEn": "Tofu, raw, firm, prepared with calcium sulfate",
    "synonyms": [
     "جبن صويا"
    ],
@@ -8634,6 +8939,7 @@
   {
    "id": "usda-172706",
    "name": "كيك إسفنجي",
+   "nameEn": "Cake, sponge, commercially prepared",
    "synonyms": [
     "كيك"
    ],
@@ -8662,6 +8968,7 @@
   {
    "id": "usda-172716",
    "name": "بسكوت شوكولاتة",
+   "nameEn": "Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched",
    "synonyms": [
     "كوكيز"
    ],
@@ -8690,6 +8997,7 @@
   {
    "id": "usda-175011",
    "name": "فطيرة تفاح",
+   "nameEn": "Pie, apple, commercially prepared, enriched flour",
    "synonyms": [
     "آبل باي"
    ],
@@ -8718,6 +9026,7 @@
   {
    "id": "usda-174948",
    "name": "براوني",
+   "nameEn": "Cookies, brownies, dry mix, regular",
    "synonyms": [
     "براونيز"
    ],
@@ -8746,6 +9055,7 @@
   {
    "id": "usda-167587",
    "name": "شوكولاتة باللبن",
+   "nameEn": "Candies, milk chocolate",
    "synonyms": [
     "شيكولاتة لبن"
    ],
@@ -8774,6 +9084,7 @@
   {
    "id": "usda-168809",
    "name": "آيس كريم شوكولاتة",
+   "nameEn": "Ice creams, chocolate",
    "synonyms": [
     "بوظة شوكولاتة"
    ],
@@ -8802,6 +9113,7 @@
   {
    "id": "usda-174524",
    "name": "سالسا",
+   "nameEn": "Sauce, salsa, ready-to-serve",
    "synonyms": [
     "صوص مكسيكي"
    ],
@@ -8830,6 +9142,7 @@
   {
    "id": "usda-168834",
    "name": "صوص شوكولاتة",
+   "nameEn": "Syrups, chocolate, HERSHEY'S Genuine Chocolate Flavored Lite Syrup",
    "synonyms": [
     "شوكليت صوص"
    ],
@@ -8858,6 +9171,7 @@
   {
    "id": "usda-168596",
    "name": "لوز محمص مملح",
+   "nameEn": "Nuts, almonds, dry roasted, with salt added",
    "synonyms": [
     "لوز مملح"
    ],
@@ -8886,6 +9200,7 @@
   {
    "id": "usda-170594",
    "name": "عين جمل محمص",
+   "nameEn": "Nuts, walnuts, dry roasted, with salt added",
    "synonyms": [
     "جوز محمص"
    ],
@@ -8914,6 +9229,7 @@
   {
    "id": "usda-171691",
    "name": "تفاح مجفف",
+   "nameEn": "Apples, dried, sulfured, uncooked",
    "synonyms": [
     "تفاح ناشف"
    ],
@@ -8942,6 +9258,7 @@
   {
    "id": "usda-173945",
    "name": "موز مجفف",
+   "nameEn": "Bananas, dehydrated, or banana powder",
    "synonyms": [
     "موز ناشف"
    ],
@@ -8970,6 +9287,7 @@
   {
    "id": "usda-169930",
    "name": "خوخ معلب",
+   "nameEn": "Peaches, canned, juice pack, solids and liquids",
    "synonyms": [
     "خوخ معمل"
    ],
@@ -8998,6 +9316,7 @@
   {
    "id": "usda-167767",
    "name": "أناناس معلب",
+   "nameEn": "Pineapple, canned, juice pack, drained",
    "synonyms": [
     "اناناس معمل"
    ],
@@ -9026,6 +9345,7 @@
   {
    "id": "usda-175096",
    "name": "مياه",
+   "nameEn": "Beverages, water, tap, well",
    "synonyms": [
     "مياه شرب"
    ],
@@ -9054,6 +9374,7 @@
   {
    "id": "usda-172690",
    "name": "عيش أسمر",
+   "nameEn": "Bread, whole-wheat, prepared from recipe",
    "synonyms": [
     "خبز أسمر"
    ],
@@ -9082,6 +9403,7 @@
   {
    "id": "usda-175068",
    "name": "بسكوت مالح لايت",
+   "nameEn": "Crackers, saltines, fat-free, low-sodium",
    "synonyms": [
     "سالتين"
    ],
@@ -9110,6 +9432,7 @@
   {
    "id": "usda-167542",
    "name": "جرانولا بار",
+   "nameEn": "Snacks, granola bars, hard, plain",
    "synonyms": [
     "بار شوفان"
    ],
@@ -9138,6 +9461,7 @@
   {
    "id": "usda-174289",
    "name": "حمص جاهز",
+   "nameEn": "Hummus, commercial",
    "synonyms": [
     "حمص معلب"
    ],
@@ -9166,6 +9490,7 @@
   {
    "id": "usda-174286",
    "name": "فاصوليا بينتو",
+   "nameEn": "Beans, pinto, canned, drained solids",
    "synonyms": [
     "بينتو"
    ],
@@ -9194,6 +9519,7 @@
   {
    "id": "usda-170079",
    "name": "نبت الماش",
+   "nameEn": "Beans, mung, mature seeds, sprouted, canned, drained solids",
    "synonyms": [
     "ماش نابت"
    ],
@@ -9222,6 +9548,7 @@
   {
    "id": "usda-170010",
    "name": "بسلة بالقرون",
+   "nameEn": "Peas, edible-podded, raw",
    "synonyms": [
     "سكر سناب"
    ],
@@ -9250,6 +9577,7 @@
   {
    "id": "usda-168457",
    "name": "عشب بحري",
+   "nameEn": "Seaweed, kelp, raw",
    "synonyms": [
     "كلب"
    ],
@@ -9278,6 +9606,7 @@
   {
    "id": "usda-169146",
    "name": "بنجر مسلوق",
+   "nameEn": "Beets, cooked, boiled, drained",
    "synonyms": [
     "شمندر مسلوق"
    ],
@@ -9306,6 +9635,7 @@
   {
    "id": "usda-169339",
    "name": "جزر مسلوق",
+   "nameEn": "Carrots, cooked, boiled, drained, with salt",
    "synonyms": [
     "جزر مطبوخ"
    ],
@@ -9334,6 +9664,7 @@
   {
    "id": "usda-168510",
    "name": "بروكلي مسلوق",
+   "nameEn": "Broccoli, cooked, boiled, drained, with salt",
    "synonyms": [
     "بروكلي مطبوخ"
    ],
@@ -9362,6 +9693,7 @@
   {
    "id": "usda-168520",
    "name": "قرنبيط مسلوق",
+   "nameEn": "Cauliflower, cooked, boiled, drained, with salt",
    "synonyms": [
     "قرنبيط مطبوخ"
    ],
@@ -9390,6 +9722,7 @@
   {
    "id": "usda-169976",
    "name": "كرنب مسلوق",
+   "nameEn": "Cabbage, cooked, boiled, drained, without salt",
    "synonyms": [
     "كرنب مطبوخ"
    ],
@@ -9418,6 +9751,7 @@
   {
    "id": "usda-168472",
    "name": "قرع بلوطي",
+   "nameEn": "Squash, winter, acorn, raw",
    "synonyms": [
     "أكورن"
    ],
@@ -9446,6 +9780,7 @@
   {
    "id": "usda-170526",
    "name": "قرع مسلوق",
+   "nameEn": "Pumpkin, cooked, boiled, drained, with salt",
    "synonyms": [
     "يقطين مسلوق"
    ],
@@ -9474,6 +9809,7 @@
   {
    "id": "usda-170002",
    "name": "بصل مجفف",
+   "nameEn": "Onions, dehydrated flakes",
    "synonyms": [
     "بصل بودرة خشن"
    ],
@@ -9502,6 +9838,7 @@
   {
    "id": "usda-169242",
    "name": "مشروم شيتاكي",
+   "nameEn": "Mushrooms, shiitake, raw",
    "synonyms": [
     "شيتاكي"
    ],
@@ -9530,6 +9867,7 @@
   {
    "id": "usda-169379",
    "name": "مخلل خيار",
+   "nameEn": "Pickles, cucumber, sour",
    "synonyms": [
     "طرشي"
    ],
@@ -9558,6 +9896,7 @@
   {
    "id": "usda-168576",
    "name": "فلفل هالبينو",
+   "nameEn": "Peppers, jalapeno, raw",
    "synonyms": [
     "شطة خضراء"
    ],
@@ -9586,6 +9925,7 @@
   {
    "id": "usda-168451",
    "name": "فجل أبيض",
+   "nameEn": "Radishes, oriental, raw",
    "synonyms": [
     "دايكون"
    ],
@@ -9614,6 +9954,7 @@
   {
    "id": "usda-169279",
    "name": "كرنب مخلل",
+   "nameEn": "Sauerkraut, canned, solids and liquids",
    "synonyms": [
     "ساوركراوت"
    ],
@@ -9642,6 +9983,7 @@
   {
    "id": "usda-168567",
    "name": "طماطم مجففة",
+   "nameEn": "Tomatoes, sun-dried",
    "synonyms": [
     "طماطم شمسية"
    ],
@@ -9670,6 +10012,7 @@
   {
    "id": "usda-170461",
    "name": "بودرة طماطم",
+   "nameEn": "Tomato powder",
    "synonyms": [
     "طماطم بودرة"
    ],
@@ -9698,6 +10041,7 @@
   {
    "id": "usda-169994",
    "name": "ثوم معمر",
+   "nameEn": "Chives, raw",
    "synonyms": [
     "شيف"
    ],
@@ -9726,6 +10070,7 @@
   {
    "id": "usda-172232",
    "name": "ريحان",
+   "nameEn": "Basil, fresh",
    "synonyms": [
     "حبق"
    ],
@@ -9754,6 +10099,7 @@
   {
    "id": "usda-173470",
    "name": "زعتر أخضر",
+   "nameEn": "Thyme, fresh",
    "synonyms": [
     "تيم"
    ],
@@ -9782,6 +10128,7 @@
   {
    "id": "usda-173473",
    "name": "روزماري",
+   "nameEn": "Rosemary, fresh",
    "synonyms": [
     "إكليل الجبل"
    ],
@@ -9810,6 +10157,7 @@
   {
    "id": "usda-171328",
    "name": "أوريجانو",
+   "nameEn": "Spices, oregano, dried",
    "synonyms": [
     "زعتر بري"
    ],
@@ -9838,6 +10186,7 @@
   {
    "id": "usda-170935",
    "name": "مرمية",
+   "nameEn": "Spices, sage, ground",
    "synonyms": [
     "سالفيا"
    ],
@@ -9866,6 +10215,7 @@
   {
    "id": "usda-170930",
    "name": "بقدونس مجفف",
+   "nameEn": "Spices, parsley, dried",
    "synonyms": [
     "مقدونس ناشف"
    ],
@@ -9894,6 +10244,7 @@
   {
    "id": "usda-171324",
    "name": "حلبة",
+   "nameEn": "Spices, fenugreek seed",
    "synonyms": [
     "حلبة حبوب"
    ],
@@ -9922,6 +10273,7 @@
   {
    "id": "usda-169593",
    "name": "كاكاو",
+   "nameEn": "Cocoa, dry powder, unsweetened",
    "synonyms": [
     "بودرة كاكاو"
    ],
@@ -9950,6 +10302,7 @@
   {
    "id": "usda-169599",
    "name": "جيلاتين",
+   "nameEn": "Gelatins, dry powder, unsweetened",
    "synonyms": [
     "جلي"
    ],
@@ -9978,6 +10331,7 @@
   {
    "id": "usda-172237",
    "name": "خل أبيض",
+   "nameEn": "Vinegar, distilled",
    "synonyms": [
     "خل تقطير",
     "خل"
@@ -10007,6 +10361,7 @@
   {
    "id": "usda-173590",
    "name": "صوص إيطالي",
+   "nameEn": "Salad dressing, italian dressing, fat-free",
    "synonyms": [
     "درسينج إيطالي"
    ],
@@ -10035,6 +10390,7 @@
   {
    "id": "usda-173592",
    "name": "صوص رانش",
+   "nameEn": "Salad dressing, ranch dressing, regular",
    "synonyms": [
     "رانش"
    ],
@@ -10063,6 +10419,7 @@
   {
    "id": "usda-171563",
    "name": "مرقة دجاج",
+   "nameEn": "Soup, chicken broth cubes, dry",
    "synonyms": [
     "مكعب دجاج"
    ],
@@ -10091,6 +10448,7 @@
   {
    "id": "usda-171583",
    "name": "مرقة خضار",
+   "nameEn": "Soup, vegetable broth, ready to serve",
    "synonyms": [
     "شوربة خضار جاهزة"
    ],
@@ -10119,6 +10477,7 @@
   {
    "id": "usda-171565",
    "name": "صوص لحمة بودرة",
+   "nameEn": "Gravy, brown, dry",
    "synonyms": [
     "جرافي"
    ],
@@ -10147,6 +10506,7 @@
   {
    "id": "usda-168819",
    "name": "مربى برتقال",
+   "nameEn": "Marmalade, orange",
    "synonyms": [
     "مارمليد"
    ],
@@ -10175,6 +10535,7 @@
   {
    "id": "usda-173411",
    "name": "زبدة مخفوقة",
+   "nameEn": "Butter, whipped, with salt",
    "synonyms": [
     "زبدة طرية"
    ],
@@ -10203,6 +10564,7 @@
   {
    "id": "usda-171415",
    "name": "سمن نباتي",
+   "nameEn": "Margarine,spread, 35-39% fat, tub",
    "synonyms": [
     "مارجرين"
    ],
@@ -10231,6 +10593,7 @@
   {
    "id": "usda-171401",
    "name": "شحم",
+   "nameEn": "Lard",
    "synonyms": [
     "شحم خنزير"
    ],
@@ -10259,6 +10622,7 @@
   {
    "id": "usda-173584",
    "name": "سمن صناعي",
+   "nameEn": "Shortening, vegetable, household, composite",
    "synonyms": [
     "شورتننج"
    ],
@@ -10287,6 +10651,7 @@
   {
    "id": "usda-171255",
    "name": "كريمة خفيفة",
+   "nameEn": "Cream, fluid, half and half",
    "synonyms": [
     "هاف أند هاف"
    ],
@@ -10315,6 +10680,7 @@
   {
    "id": "usda-170858",
    "name": "كريمة خفق خفيفة",
+   "nameEn": "Cream, fluid, light whipping",
    "synonyms": [
     "كريمة لايت"
    ],
@@ -10343,6 +10709,7 @@
   {
    "id": "usda-171288",
    "name": "جبنة مكسيكية",
+   "nameEn": "Cheese, Mexican blend",
    "synonyms": [
     "بلند مكسيكي"
    ],
@@ -10371,6 +10738,7 @@
   {
    "id": "usda-170844",
    "name": "جبنة مونتيري",
+   "nameEn": "Cheese, monterey",
    "synonyms": [
     "مونتيري جاك"
    ],
@@ -10399,6 +10767,7 @@
   {
    "id": "usda-171245",
    "name": "جبنة مونستر",
+   "nameEn": "Cheese, muenster",
    "synonyms": [
     "مونستر"
    ],
@@ -10427,6 +10796,7 @@
   {
    "id": "usda-170843",
    "name": "جبنة فونتين",
+   "nameEn": "Cheese, fontina",
    "synonyms": [
     "فونتين"
    ],
@@ -10455,6 +10825,7 @@
   {
    "id": "usda-172197",
    "name": "جبنة ماعز",
+   "nameEn": "Cheese, goat, hard type",
    "synonyms": [
     "شيفر"
    ],
@@ -10483,6 +10854,7 @@
   {
    "id": "usda-171246",
    "name": "جبنة نوشاتيل",
+   "nameEn": "Cheese, neufchatel",
    "synonyms": [
     "نوفشاتيل"
    ],
@@ -10511,6 +10883,7 @@
   {
    "id": "usda-172189",
    "name": "بيض بط",
+   "nameEn": "Egg, duck, whole, fresh, raw",
    "synonyms": [
     "بيضة بطة"
    ],
@@ -10539,6 +10912,7 @@
   {
    "id": "usda-172191",
    "name": "بيض سمان",
+   "nameEn": "Egg, quail, whole, fresh, raw",
    "synonyms": [
     "بيضة سمان"
    ],
@@ -10567,6 +10941,7 @@
   {
    "id": "usda-174223",
    "name": "كاليماري",
+   "nameEn": "Mollusks, squid, mixed species, raw",
    "synonyms": [
     "سبيط"
    ],
@@ -10595,6 +10970,7 @@
   {
    "id": "usda-174218",
    "name": "أخطبوط",
+   "nameEn": "Mollusks, octopus, common, raw",
    "synonyms": [
     "أوكتوبس"
    ],
@@ -10623,6 +10999,7 @@
   {
    "id": "usda-174204",
    "name": "كابوريا",
+   "nameEn": "Crustaceans, crab, blue, raw",
    "synonyms": [
     "سلطعون"
    ],
@@ -10651,6 +11028,7 @@
   {
    "id": "usda-174216",
    "name": "بلح البحر",
+   "nameEn": "Mollusks, mussel, blue, raw",
    "synonyms": [
     "موز"
    ],
@@ -10679,6 +11057,7 @@
   {
    "id": "usda-175132",
    "name": "بطارخ",
+   "nameEn": "Fish, roe, mixed species, raw",
    "synonyms": [
     "بيض سمك"
    ],
@@ -10707,6 +11086,7 @@
   {
    "id": "usda-170182",
    "name": "بيكان",
+   "nameEn": "Nuts, pecans",
    "synonyms": [
     "جوز بيكان"
    ],
@@ -10735,6 +11115,7 @@
   {
    "id": "usda-170178",
    "name": "ماكاديميا",
+   "nameEn": "Nuts, macadamia nuts, raw",
    "synonyms": [
     "مكاديميا"
    ],
@@ -10763,6 +11144,7 @@
   {
    "id": "usda-170164",
    "name": "أبو فروة",
+   "nameEn": "Nuts, chestnuts, chinese, raw",
    "synonyms": [
     "كستناء"
    ],
@@ -10791,6 +11173,7 @@
   {
    "id": "usda-170933",
    "name": "فلفل أبيض",
+   "nameEn": "Spices, pepper, white",
    "synonyms": [
     "فلفل أبيض مطحون"
    ],
@@ -10819,6 +11202,7 @@
   {
    "id": "usda-170929",
    "name": "بذور مستردة",
+   "nameEn": "Spices, mustard seed, ground",
    "synonyms": [
     "خردل مطحون"
    ],
@@ -10847,6 +11231,7 @@
   {
    "id": "usda-170920",
    "name": "بذور كرفس",
+   "nameEn": "Spices, celery seed",
    "synonyms": [
     "كرفس حبوب"
    ],
@@ -10875,6 +11260,7 @@
   {
    "id": "usda-171316",
    "name": "ينسون",
+   "nameEn": "Spices, anise seed",
    "synonyms": [
     "أنيسون"
    ],
@@ -10903,6 +11289,7 @@
   {
    "id": "usda-171317",
    "name": "ريحان مجفف",
+   "nameEn": "Spices, basil, dried",
    "synonyms": [
     "حبق ناشف"
    ],
@@ -10931,6 +11318,7 @@
   {
    "id": "usda-170938",
    "name": "زعتر مجفف",
+   "nameEn": "Spices, thyme, dried",
    "synonyms": [
     "تيم ناشف"
    ],
@@ -10959,6 +11347,7 @@
   {
    "id": "usda-171333",
    "name": "روزماري مجفف",
+   "nameEn": "Spices, rosemary, dried",
    "synonyms": [
     "إكليل الجبل ناشف"
    ],
@@ -10987,6 +11376,7 @@
   {
    "id": "usda-168944",
    "name": "دقيق أسمر",
+   "nameEn": "Wheat flour, whole-grain, soft wheat",
    "synonyms": [
     "دقيق كامل"
    ],
@@ -11015,6 +11405,7 @@
   {
    "id": "usda-168538",
    "name": "ذرة بيضاء",
+   "nameEn": "Corn, sweet, white, raw",
    "synonyms": [
     "ذرة بلدي"
    ],
@@ -11043,6 +11434,7 @@
   {
    "id": "usda-170006",
    "name": "بصل أخضر ورق",
+   "nameEn": "Onions, young green, tops only",
    "synonyms": [
     "بصل أخضر"
    ],
@@ -11071,6 +11463,7 @@
   {
    "id": "usda-170029",
    "name": "بطاطس حمراء",
+   "nameEn": "Potatoes, red, flesh and skin, raw",
    "synonyms": [
     "بطاطس بالقرش"
    ],
@@ -11099,6 +11492,7 @@
   {
    "id": "usda-174134",
    "name": "نسكافيه",
+   "nameEn": "Beverages, coffee, instant, chicory",
    "synonyms": [
     "قهوة سريعة"
    ],
@@ -11127,6 +11521,7 @@
   {
    "id": "usda-174285",
    "name": "فاصوليا حمراء معملة",
+   "nameEn": "Beans, kidney, red, mature seeds, canned, drained solids",
    "synonyms": [
     "فاصوليا معلبة"
    ],
@@ -11155,6 +11550,7 @@
   {
    "id": "usda-169305",
    "name": "بطاطا مهروسة",
+   "nameEn": "Sweet potato, canned, mashed",
    "synonyms": [
     "بطاطا معملة"
    ],
@@ -11183,6 +11579,7 @@
   {
    "id": "usda-170056",
    "name": "صلصة طماطم بالبصل",
+   "nameEn": "Tomato products, canned, sauce, with onions",
    "synonyms": [
     "صوص بالبصل"
    ],
@@ -11211,6 +11608,7 @@
   {
    "id": "usda-169711",
    "name": "أرز لزج",
+   "nameEn": "Rice, white, glutinous, unenriched, cooked",
    "synonyms": [
     "أرز دبق"
    ],
@@ -11239,6 +11637,7 @@
   {
    "id": "usda-170558",
    "name": "بذور القرطم",
+   "nameEn": "Seeds, safflower seed kernels, dried",
    "synonyms": [
     "سفلاور"
    ],
@@ -11267,6 +11666,7 @@
   {
    "id": "usda-168088",
    "name": "شراب رمان مركز",
+   "nameEn": "Syrups, grenadine",
    "synonyms": [
     "جرينادين"
    ],
@@ -11295,6 +11695,7 @@
   {
    "id": "usda-170852",
    "name": "جبنة تيلسيت",
+   "nameEn": "Cheese, tilsit",
    "synonyms": [
     "تيلسيت"
    ],
@@ -11323,6 +11724,7 @@
   {
    "id": "usda-170925",
    "name": "شبت حبوب",
+   "nameEn": "Spices, dill seed",
    "synonyms": [
     "شبت ناشف"
    ],
@@ -11351,6 +11753,7 @@
   {
    "id": "usda-170932",
    "name": "شطة حمراء",
+   "nameEn": "Spices, pepper, red or cayenne",
    "synonyms": [
     "شطه"
    ],
@@ -11379,6 +11782,7 @@
   {
    "id": "usda-172805",
    "name": "بيكنج باودر",
+   "nameEn": "Leavening agents, baking powder, low-sodium",
    "synonyms": [
     "بيكنج بودر"
    ],
@@ -11407,6 +11811,7 @@
   {
    "id": "usda-175042",
    "name": "خميرة",
+   "nameEn": "Leavening agents, yeast, baker's, compressed",
    "synonyms": [
     "خميرة طازجة"
    ],
@@ -11435,6 +11840,7 @@
   {
    "id": "usda-169738",
    "name": "مكرونة قمح كامل",
+   "nameEn": "Pasta, whole-wheat, dry",
    "synonyms": [
     "مكرونة بني"
    ],
@@ -11463,6 +11869,7 @@
   {
    "id": "usda-168820",
    "name": "عسل أسود",
+   "nameEn": "Molasses",
    "synonyms": [
     "دبس قصب",
     "عسل اسود"
@@ -11492,6 +11899,7 @@
   {
    "id": "usda-170894",
    "name": "زبادي يوناني خفيف",
+   "nameEn": "Yogurt, Greek, plain, nonfat",
    "synonyms": [
     "جريك زبادي"
    ],
@@ -11520,6 +11928,7 @@
   {
    "id": "usda-171304",
    "name": "زبادي يوناني كامل",
+   "nameEn": "Yogurt, Greek, plain, whole milk",
    "synonyms": [
     "جريك"
    ],
@@ -11548,6 +11957,7 @@
   {
    "id": "usda-174666",
    "name": "تين مجفف مسلوق",
+   "nameEn": "Figs, dried, stewed",
    "synonyms": [
     "تين ناشف"
    ],
@@ -11576,6 +11986,7 @@
   {
    "id": "usda-173941",
    "name": "مشمش مجفف",
+   "nameEn": "Apricots, dried, sulfured, uncooked",
    "synonyms": [
     "قمر الدين ناشف"
    ],
@@ -11604,6 +12015,7 @@
   {
    "id": "eg-001",
    "name": "كشري",
+   "nameEn": "Koshary",
    "synonyms": [
     "كشري مصري"
    ],
@@ -11676,11 +12088,12 @@
     ],
     "recipeGrams": 554.5
    },
-   "search": "كشري كشري مصري"
+   "search": "كشري كشري مصري Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-002",
    "name": "فول مدمس بالزيت",
+   "nameEn": "Fava beans with oil",
    "synonyms": [
     "فول",
     "فول بالزيت"
@@ -11730,11 +12143,12 @@
     ],
     "recipeGrams": 220.0
    },
-   "search": "فول مدمس بالزيت فول فول بالزيت"
+   "search": "فول مدمس بالزيت فول فول بالزيت Lemons, raw, without peel"
   },
   {
    "id": "eg-003",
    "name": "طعمية",
+   "nameEn": "Taameya (falafel)",
    "synonyms": [
     "فلافل"
    ],
@@ -11795,11 +12209,12 @@
     ],
     "recipeGrams": 319.0
    },
-   "search": "طعميه فلافل"
+   "search": "طعميه فلافل Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-004",
    "name": "ملوخية مطبوخة",
+   "nameEn": "Molokhia",
    "synonyms": [
     "ملوخية"
    ],
@@ -11854,11 +12269,12 @@
     ],
     "recipeGrams": 173.0
    },
-   "search": "ملوخيه مطبوخه ملوخيه"
+   "search": "ملوخيه مطبوخه ملوخيه Soup, beef broth, cubed, dry"
   },
   {
    "id": "eg-005",
    "name": "بامية بالصلصة",
+   "nameEn": "Okra in tomato sauce",
    "synonyms": [
     "بامية"
    ],
@@ -11909,11 +12325,12 @@
     ],
     "recipeGrams": 452.0
    },
-   "search": "باميه بالصلصه باميه"
+   "search": "باميه بالصلصه باميه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-006",
    "name": "مسقعة",
+   "nameEn": "Moussaka",
    "synonyms": [
     "مسقعة بالباذنجان"
    ],
@@ -11964,11 +12381,12 @@
     ],
     "recipeGrams": 525.0
    },
-   "search": "مسقعه مسقعه بالباذنجان"
+   "search": "مسقعه مسقعه بالباذنجان Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-007",
    "name": "كوسة بالصلصة",
+   "nameEn": "Zucchini in tomato sauce",
    "synonyms": [
     "كوسة"
    ],
@@ -12019,11 +12437,12 @@
     ],
     "recipeGrams": 410.0
    },
-   "search": "كوسه بالصلصه كوسه"
+   "search": "كوسه بالصلصه كوسه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-008",
    "name": "محشي ورق عنب",
+   "nameEn": "Stuffed vine leaves",
    "synonyms": [
     "ورق عنب"
    ],
@@ -12084,11 +12503,12 @@
     ],
     "recipeGrams": 379.0
    },
-   "search": "محشي ورق عنب ورق عنب"
+   "search": "محشي ورق عنب ورق عنب Lemons, raw, without peel"
   },
   {
    "id": "eg-009",
    "name": "حواوشي",
+   "nameEn": "Hawawshi",
    "synonyms": [
     "حواوشي باللحمة"
    ],
@@ -12145,11 +12565,12 @@
     ],
     "recipeGrams": 243.0
    },
-   "search": "حواوشي حواوشي باللحمه"
+   "search": "حواوشي حواوشي باللحمه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-010",
    "name": "كبدة إسكندراني",
+   "nameEn": "Alexandrian liver",
    "synonyms": [
     "كبدة"
    ],
@@ -12200,11 +12621,12 @@
     ],
     "recipeGrams": 261.0
    },
-   "search": "كبده اسكندراني كبده"
+   "search": "كبده اسكندراني كبده Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-011",
    "name": "شكشوكة",
+   "nameEn": "Shakshuka",
    "synonyms": [
     "بيض بالطماطم"
    ],
@@ -12255,11 +12677,12 @@
     ],
     "recipeGrams": 302.0
    },
-   "search": "شكشوكه بيض بالطماطم"
+   "search": "شكشوكه بيض بالطماطم Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-012",
    "name": "بيض مقلي",
+   "nameEn": "Fried eggs",
    "synonyms": [
     "بيض بالزيت"
    ],
@@ -12298,11 +12721,12 @@
     ],
     "recipeGrams": 58.0
    },
-   "search": "بيض مقلي بيض بالزيت"
+   "search": "بيض مقلي بيض بالزيت Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-013",
    "name": "فراخ مشوية",
+   "nameEn": "Grilled chicken",
    "synonyms": [
     "فراخ على الفحم"
    ],
@@ -12345,11 +12769,12 @@
     ],
     "recipeGrams": 255.0
    },
-   "search": "فراخ مشويه فراخ علي الفحم"
+   "search": "فراخ مشويه فراخ علي الفحم Oil, olive, salad or cooking"
   },
   {
    "id": "eg-014",
    "name": "سمك بلطي مشوي",
+   "nameEn": "Grilled tilapia",
    "synonyms": [
     "سمك مشوي"
    ],
@@ -12394,11 +12819,12 @@
     ],
     "recipeGrams": 265.0
    },
-   "search": "سمك بلطي مشوي سمك مشوي"
+   "search": "سمك بلطي مشوي سمك مشوي Lemons, raw, without peel"
   },
   {
    "id": "eg-015",
    "name": "سلطة بلدي",
+   "nameEn": "Baladi salad",
    "synonyms": [
     "سلطة خضراء"
    ],
@@ -12449,11 +12875,12 @@
     ],
     "recipeGrams": 235.0
    },
-   "search": "سلطه بلدي سلطه خضراء"
+   "search": "سلطه بلدي سلطه خضراء Oil, olive, salad or cooking"
   },
   {
    "id": "eg-016",
    "name": "سلطة طحينة",
+   "nameEn": "Tahini salad",
    "synonyms": [
     "طحينة سائلة"
    ],
@@ -12492,11 +12919,12 @@
     ],
     "recipeGrams": 70.0
    },
-   "search": "سلطه طحينه طحينه سايله"
+   "search": "سلطه طحينه طحينه سايله Lemons, raw, without peel"
   },
   {
    "id": "eg-017",
    "name": "بابا غنوج",
+   "nameEn": "Baba ghanoush",
    "synonyms": [
     "بابا غنوج بالطحينة"
    ],
@@ -12547,11 +12975,12 @@
     ],
     "recipeGrams": 305.0
    },
-   "search": "بابا غنوج بابا غنوج بالطحينه"
+   "search": "بابا غنوج بابا غنوج بالطحينه Oil, olive, salad or cooking"
   },
   {
    "id": "eg-018",
    "name": "شوربة عدس",
+   "nameEn": "Lentil soup",
    "synonyms": [
     "شوربة عدس"
    ],
@@ -12602,11 +13031,12 @@
     ],
     "recipeGrams": 228.0
    },
-   "search": "شوربه عدس شوربه عدس"
+   "search": "شوربه عدس شوربه عدس Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-019",
    "name": "مكرونة بالبشاميل",
+   "nameEn": "Pasta with bechamel",
    "synonyms": [
     "بشاميل"
    ],
@@ -12663,11 +13093,12 @@
     ],
     "recipeGrams": 480.0
    },
-   "search": "مكرونه بالبشاميل بشاميل"
+   "search": "مكرونه بالبشاميل بشاميل Butter, salted"
   },
   {
    "id": "eg-020",
    "name": "أرز بالشعرية",
+   "nameEn": "Rice with vermicelli",
    "synonyms": [
     "رز بالشعرية"
    ],
@@ -12712,11 +13143,12 @@
     ],
     "recipeGrams": 239.0
    },
-   "search": "ارز بالشعريه رز بالشعريه"
+   "search": "ارز بالشعريه رز بالشعريه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-021",
    "name": "فتة",
+   "nameEn": "Fatta",
    "synonyms": [
     "فتة باللحمة"
    ],
@@ -12767,11 +13199,12 @@
     ],
     "recipeGrams": 333.0
    },
-   "search": "فته فته باللحمه"
+   "search": "فته فته باللحمه Soup, beef broth, cubed, dry"
   },
   {
    "id": "eg-022",
    "name": "رقاق باللحمة",
+   "nameEn": "Meat rakakat",
    "synonyms": [
     "رقاق"
    ],
@@ -12816,11 +13249,12 @@
     ],
     "recipeGrams": 155.0
    },
-   "search": "رقاق باللحمه رقاق"
+   "search": "رقاق باللحمه رقاق Butter, salted"
   },
   {
    "id": "eg-023",
    "name": "بسبوسة",
+   "nameEn": "Basbousa",
    "synonyms": [
     "بسبوسة بالسميد"
    ],
@@ -12871,11 +13305,12 @@
     ],
     "recipeGrams": 260.0
    },
-   "search": "بسبوسه بسبوسه بالسميد"
+   "search": "بسبوسه بسبوسه بالسميد Milk, whole, 3.25% milkfat, with added vitamin D"
   },
   {
    "id": "eg-024",
    "name": "رز بلبن",
+   "nameEn": "Rice pudding",
    "synonyms": [
     "أرز بلبن"
    ],
@@ -12920,11 +13355,12 @@
     ],
     "recipeGrams": 402.0
    },
-   "search": "رز بلبن ارز بلبن"
+   "search": "رز بلبن ارز بلبن Sugars, granulated"
   },
   {
    "id": "eg-025",
    "name": "أم علي",
+   "nameEn": "Om Ali",
    "synonyms": [
     "أم على"
    ],
@@ -12981,11 +13417,12 @@
     ],
     "recipeGrams": 315.0
    },
-   "search": "ام علي ام علي"
+   "search": "ام علي ام علي Butter, salted"
   },
   {
    "id": "eg-026",
    "name": "حلاوة طحينية",
+   "nameEn": "Halva",
    "synonyms": [
     "حلاوة"
    ],
@@ -13024,11 +13461,12 @@
     ],
     "recipeGrams": 100.0
    },
-   "search": "حلاوه طحينيه حلاوه"
+   "search": "حلاوه طحينيه حلاوه Sugars, granulated"
   },
   {
    "id": "eg-027",
    "name": "عصير قصب",
+   "nameEn": "Sugarcane juice",
    "synonyms": [
     "قصب"
    ],
@@ -13067,11 +13505,12 @@
     ],
     "recipeGrams": 50.0
    },
-   "search": "عصير قصب قصب"
+   "search": "عصير قصب قصب Lemons, raw, without peel"
   },
   {
    "id": "eg-028",
    "name": "كركديه",
+   "nameEn": "Hibiscus tea",
    "synonyms": [
     "شاي كركديه"
    ],
@@ -13110,11 +13549,12 @@
     ],
     "recipeGrams": 25.0
    },
-   "search": "كركديه شاي كركديه"
+   "search": "كركديه شاي كركديه Sugars, granulated"
   },
   {
    "id": "eg-029",
    "name": "تمر هندي",
+   "nameEn": "Tamarind drink",
    "synonyms": [
     "تمر هندي بالعصير"
    ],
@@ -13159,11 +13599,12 @@
     ],
     "recipeGrams": 45.0
    },
-   "search": "تمر هندي تمر هندي بالعصير"
+   "search": "تمر هندي تمر هندي بالعصير Lemons, raw, without peel"
   },
   {
    "id": "eg-030",
    "name": "زبادي بالعسل",
+   "nameEn": "Yogurt with honey",
    "synonyms": [
     "روب بالعسل"
    ],
@@ -13202,11 +13643,12 @@
     ],
     "recipeGrams": 190.0
    },
-   "search": "زبادي بالعسل روب بالعسل"
+   "search": "زبادي بالعسل روب بالعسل Honey"
   },
   {
    "id": "eg-031",
    "name": "جبنة بالطماطم",
+   "nameEn": "Cheese with tomato",
    "synonyms": [
     "جبنة وطماطم"
    ],
@@ -13245,11 +13687,12 @@
     ],
     "recipeGrams": 150.0
    },
-   "search": "جبنه بالطماطم جبنه وطماطم"
+   "search": "جبنه بالطماطم جبنه وطماطم Tomatoes, red, ripe, raw, year round average"
   },
   {
    "id": "eg-032",
    "name": "شاي بلبن",
+   "nameEn": "Tea with milk",
    "synonyms": [
     "شاي بالحليب"
    ],
@@ -13288,11 +13731,12 @@
     ],
     "recipeGrams": 188.0
    },
-   "search": "شاي بلبن شاي بالحليب"
+   "search": "شاي بلبن شاي بالحليب Sugars, granulated"
   },
   {
    "id": "eg-033",
    "name": "مكرونة بالصلصة",
+   "nameEn": "Pasta with tomato sauce",
    "synonyms": [
     "مكرونة بصلصة"
    ],
@@ -13343,11 +13787,12 @@
     ],
     "recipeGrams": 316.0
    },
-   "search": "مكرونه بالصلصه مكرونه بصلصه"
+   "search": "مكرونه بالصلصه مكرونه بصلصه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-034",
    "name": "مكرونة باللحمة المفرومة",
+   "nameEn": "Pasta with minced meat",
    "synonyms": [
     "مكرونة بالبفتيك"
    ],
@@ -13404,11 +13849,12 @@
     ],
     "recipeGrams": 371.0
    },
-   "search": "مكرونه باللحمه المفرومه مكرونه بالبفتيك"
+   "search": "مكرونه باللحمه المفرومه مكرونه بالبفتيك Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-035",
    "name": "كفتة",
+   "nameEn": "Kofta",
    "synonyms": [
     "كفتة مشوية"
    ],
@@ -13459,11 +13905,12 @@
     ],
     "recipeGrams": 191.0
    },
-   "search": "كفته كفته مشويه"
+   "search": "كفته كفته مشويه Spices, cumin seed"
   },
   {
    "id": "eg-036",
    "name": "كفتة داود باشا",
+   "nameEn": "Dawood Basha kofta",
    "synonyms": [
     "داود باشا"
    ],
@@ -13514,11 +13961,12 @@
     ],
     "recipeGrams": 290.0
    },
-   "search": "كفته داود باشا داود باشا"
+   "search": "كفته داود باشا داود باشا Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-037",
    "name": "شاورما فراخ",
+   "nameEn": "Chicken shawarma",
    "synonyms": [
     "شاورما دجاج"
    ],
@@ -13575,11 +14023,12 @@
     ],
     "recipeGrams": 258.0
    },
-   "search": "شاورما فراخ شاورما دجاج"
+   "search": "شاورما فراخ شاورما دجاج Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-038",
    "name": "طاجن بطاطس باللحمة",
+   "nameEn": "Potato and meat tagine",
    "synonyms": [
     "طاجن بطاطس"
    ],
@@ -13630,11 +14079,12 @@
     ],
     "recipeGrams": 390.0
    },
-   "search": "طاجن بطاطس باللحمه طاجن بطاطس"
+   "search": "طاجن بطاطس باللحمه طاجن بطاطس Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-039",
    "name": "طاجن بامية باللحمة",
+   "nameEn": "Okra and meat tagine",
    "synonyms": [
     "بامية باللحمة"
    ],
@@ -13685,11 +14135,12 @@
     ],
     "recipeGrams": 390.0
    },
-   "search": "طاجن باميه باللحمه باميه باللحمه"
+   "search": "طاجن باميه باللحمه باميه باللحمه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-040",
    "name": "محشي كوسة",
+   "nameEn": "Stuffed zucchini",
    "synonyms": [
     "كوسة محشي"
    ],
@@ -13740,11 +14191,12 @@
     ],
     "recipeGrams": 410.0
    },
-   "search": "محشي كوسه كوسه محشي"
+   "search": "محشي كوسه كوسه محشي Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-041",
    "name": "باذنجان مقلي",
+   "nameEn": "Fried eggplant",
    "synonyms": [
     "بتنجان مقلي"
    ],
@@ -13783,11 +14235,12 @@
     ],
     "recipeGrams": 230.0
    },
-   "search": "باذنجان مقلي بتنجان مقلي"
+   "search": "باذنجان مقلي بتنجان مقلي Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-042",
    "name": "بطاطس محمرة",
+   "nameEn": "Fried potatoes",
    "synonyms": [
     "بطاطس بالزيت"
    ],
@@ -13826,11 +14279,12 @@
     ],
     "recipeGrams": 220.0
    },
-   "search": "بطاطس محمره بطاطس بالزيت"
+   "search": "بطاطس محمره بطاطس بالزيت Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-043",
    "name": "شوربة لسان عصفور",
+   "nameEn": "Orzo soup",
    "synonyms": [
     "شوربة شعرية"
    ],
@@ -13881,11 +14335,12 @@
     ],
     "recipeGrams": 107.0
    },
-   "search": "شوربه لسان عصفور شوربه شعريه"
+   "search": "شوربه لسان عصفور شوربه شعريه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-044",
    "name": "شوربة خضار",
+   "nameEn": "Vegetable soup",
    "synonyms": [
     "شوربة خضار بالمرقة"
    ],
@@ -13942,11 +14397,12 @@
     ],
     "recipeGrams": 211.0
    },
-   "search": "شوربه خضار شوربه خضار بالمرقه"
+   "search": "شوربه خضار شوربه خضار بالمرقه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-045",
    "name": "شوربة كريمة فراخ",
+   "nameEn": "Cream of chicken soup",
    "synonyms": [
     "شوربة فراخ بالكريمة"
    ],
@@ -14003,11 +14459,12 @@
     ],
     "recipeGrams": 223.0
    },
-   "search": "شوربه كريمه فراخ شوربه فراخ بالكريمه"
+   "search": "شوربه كريمه فراخ شوربه فراخ بالكريمه Soup, beef broth, cubed, dry"
   },
   {
    "id": "eg-047",
    "name": "كنافة",
+   "nameEn": "Kunafa",
    "synonyms": [
     "كنافة بالكريمة"
    ],
@@ -14058,11 +14515,12 @@
     ],
     "recipeGrams": 210.0
    },
-   "search": "كنافه كنافه بالكريمه"
+   "search": "كنافه كنافه بالكريمه Milk, whole, 3.25% milkfat, with added vitamin D"
   },
   {
    "id": "eg-048",
    "name": "قطايف",
+   "nameEn": "Qatayef",
    "synonyms": [
     "قطايف بالجوز"
    ],
@@ -14113,11 +14571,12 @@
     ],
     "recipeGrams": 90.0
    },
-   "search": "قطايف قطايف بالجوز"
+   "search": "قطايف قطايف بالجوز Butter, salted"
   },
   {
    "id": "eg-049",
    "name": "لقمة القاضي",
+   "nameEn": "Luqmet el qadi",
    "synonyms": [
     "لقمة القاضي بالشربات"
    ],
@@ -14162,11 +14621,12 @@
     ],
     "recipeGrams": 125.0
    },
-   "search": "لقمه القاضي لقمه القاضي بالشربات"
+   "search": "لقمه القاضي لقمه القاضي بالشربات Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-050",
    "name": "بلح الشام",
+   "nameEn": "Balah el sham",
    "synonyms": [
     "بلح الشام بالشربات"
    ],
@@ -14211,11 +14671,12 @@
     ],
     "recipeGrams": 130.0
    },
-   "search": "بلح الشام بلح الشام بالشربات"
+   "search": "بلح الشام بلح الشام بالشربات Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-051",
    "name": "مهلبية",
+   "nameEn": "Muhallebi",
    "synonyms": [
     "مهلبية باللبن"
    ],
@@ -14260,11 +14721,12 @@
     ],
     "recipeGrams": 237.0
    },
-   "search": "مهلبيه مهلبيه باللبن"
+   "search": "مهلبيه مهلبيه باللبن Cornstarch"
   },
   {
    "id": "eg-052",
    "name": "خشاف",
+   "nameEn": "Khoshaf",
    "synonyms": [
     "خشاف رمضان"
    ],
@@ -14315,11 +14777,12 @@
     ],
     "recipeGrams": 100.0
    },
-   "search": "خشاف خشاف رمضان"
+   "search": "خشاف خشاف رمضان Sugars, granulated"
   },
   {
    "id": "eg-053",
    "name": "عصير مانجو",
+   "nameEn": "Mango juice",
    "synonyms": [
     "مانجو معصور"
    ],
@@ -14364,11 +14827,12 @@
     ],
     "recipeGrams": 260.0
    },
-   "search": "عصير مانجو مانجو معصور"
+   "search": "عصير مانجو مانجو معصور Sugars, granulated"
   },
   {
    "id": "eg-054",
    "name": "عصير جوافة",
+   "nameEn": "Guava juice",
    "synonyms": [
     "جوافة معصورة"
    ],
@@ -14407,11 +14871,12 @@
     ],
     "recipeGrams": 210.0
    },
-   "search": "عصير جوافه جوافه معصوره"
+   "search": "عصير جوافه جوافه معصوره Sugars, granulated"
   },
   {
    "id": "eg-055",
    "name": "عصير فراولة",
+   "nameEn": "Strawberry juice",
    "synonyms": [
     "فراولة باللبن"
    ],
@@ -14450,11 +14915,12 @@
     ],
     "recipeGrams": 250.0
    },
-   "search": "عصير فراوله فراوله باللبن"
+   "search": "عصير فراوله فراوله باللبن Milk, whole, 3.25% milkfat, with added vitamin D"
   },
   {
    "id": "eg-056",
    "name": "سحلب",
+   "nameEn": "Sahlab",
    "synonyms": [
     "سحلب باللبن"
    ],
@@ -14505,11 +14971,12 @@
     ],
     "recipeGrams": 210.0
    },
-   "search": "سحلب سحلب باللبن"
+   "search": "سحلب سحلب باللبن Nuts, pistachio nuts, raw"
   },
   {
    "id": "eg-057",
    "name": "فطيرة جبنة",
+   "nameEn": "Cheese pie",
    "synonyms": [
     "فطيرة بالجبنة"
    ],
@@ -14554,11 +15021,12 @@
     ],
     "recipeGrams": 120.0
    },
-   "search": "فطيره جبنه فطيره بالجبنه"
+   "search": "فطيره جبنه فطيره بالجبنه Butter, salted"
   },
   {
    "id": "eg-058",
    "name": "بيتزا مارجريتا",
+   "nameEn": "Margherita pizza",
    "synonyms": [
     "بيتزا جبنة"
    ],
@@ -14609,11 +15077,12 @@
     ],
     "recipeGrams": 178.0
    },
-   "search": "بيتزا مارجريتا بيتزا جبنه"
+   "search": "بيتزا مارجريتا بيتزا جبنه Oil, olive, salad or cooking"
   },
   {
    "id": "eg-059",
    "name": "ساندوتش تونة",
+   "nameEn": "Tuna sandwich",
    "synonyms": [
     "ساندوتش تونة بالمايونيز"
    ],
@@ -14658,11 +15127,12 @@
     ],
     "recipeGrams": 165.0
    },
-   "search": "ساندوتش تونه ساندوتش تونه بالمايونيز"
+   "search": "ساندوتش تونه ساندوتش تونه بالمايونيز Salad dressing, mayonnaise, light"
   },
   {
    "id": "eg-060",
    "name": "ساندوتش جبنة",
+   "nameEn": "Cheese sandwich",
    "synonyms": [
     "جبنة بالعيش"
    ],
@@ -14701,11 +15171,12 @@
     ],
     "recipeGrams": 120.0
    },
-   "search": "ساندوتش جبنه جبنه بالعيش"
+   "search": "ساندوتش جبنه جبنه بالعيش Bread, pita, white, enriched"
   },
   {
    "id": "eg-061",
    "name": "كبسة فراخ",
+   "nameEn": "Chicken kabsa",
    "synonyms": [
     "كبسة"
    ],
@@ -14762,11 +15233,12 @@
     ],
     "recipeGrams": 486.0
    },
-   "search": "كبسه فراخ كبسه"
+   "search": "كبسه فراخ كبسه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-062",
    "name": "مقلوبة",
+   "nameEn": "Maqluba",
    "synonyms": [
     "مقلوبة باذنجان"
    ],
@@ -14817,11 +15289,12 @@
     ],
     "recipeGrams": 564.0
    },
-   "search": "مقلوبه مقلوبه باذنجان"
+   "search": "مقلوبه مقلوبه باذنجان Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-063",
    "name": "صيادية سمك",
+   "nameEn": "Fish sayadiya",
    "synonyms": [
     "صيادية"
    ],
@@ -14878,11 +15351,12 @@
     ],
     "recipeGrams": 438.0
    },
-   "search": "صياديه سمك صياديه"
+   "search": "صياديه سمك صياديه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-064",
    "name": "طاجن كوسة بالبشاميل",
+   "nameEn": "Zucchini bechamel tagine",
    "synonyms": [
     "كوسة بالبشاميل"
    ],
@@ -14933,11 +15407,12 @@
     ],
     "recipeGrams": 342.0
    },
-   "search": "طاجن كوسه بالبشاميل كوسه بالبشاميل"
+   "search": "طاجن كوسه بالبشاميل كوسه بالبشاميل Butter, salted"
   },
   {
    "id": "eg-065",
    "name": "ساندوتش كبدة",
+   "nameEn": "Liver sandwich",
    "synonyms": [
     "كبدة بالعيش"
    ],
@@ -14982,11 +15457,12 @@
     ],
     "recipeGrams": 190.0
    },
-   "search": "ساندوتش كبده كبده بالعيش"
+   "search": "ساندوتش كبده كبده بالعيش Peppers, sweet, green, raw"
   },
   {
    "id": "eg-066",
    "name": "ساندوتش سجق",
+   "nameEn": "Sausage sandwich",
    "synonyms": [
     "سجق بالعيش"
    ],
@@ -15031,11 +15507,12 @@
     ],
     "recipeGrams": 180.0
    },
-   "search": "ساندوتش سجق سجق بالعيش"
+   "search": "ساندوتش سجق سجق بالعيش Tomatoes, red, ripe, raw, year round average"
   },
   {
    "id": "eg-067",
    "name": "بيض بالبسطرمة",
+   "nameEn": "Eggs with pastirma",
    "synonyms": [
     "بيض ببسطرمة"
    ],
@@ -15080,11 +15557,12 @@
     ],
     "recipeGrams": 148.0
    },
-   "search": "بيض بالبسطرمه بيض ببسطرمه"
+   "search": "بيض بالبسطرمه بيض ببسطرمه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-068",
    "name": "بطاطس بالجبنة",
+   "nameEn": "Potatoes with cheese",
    "synonyms": [
     "بطاطس بالجبنة الشيدر"
    ],
@@ -15129,11 +15607,12 @@
     ],
     "recipeGrams": 270.0
    },
-   "search": "بطاطس بالجبنه بطاطس بالجبنه الشيدر"
+   "search": "بطاطس بالجبنه بطاطس بالجبنه الشيدر Milk, whole, 3.25% milkfat, with added vitamin D"
   },
   {
    "id": "eg-069",
    "name": "سلطة جرجير",
+   "nameEn": "Arugula salad",
    "synonyms": [
     "جرجير بليمون"
    ],
@@ -15178,11 +15657,12 @@
     ],
     "recipeGrams": 125.0
    },
-   "search": "سلطه جرجير جرجير بليمون"
+   "search": "سلطه جرجير جرجير بليمون Lemons, raw, without peel"
   },
   {
    "id": "eg-070",
    "name": "تبولة",
+   "nameEn": "Tabbouleh",
    "synonyms": [
     "تبولة بقدونس"
    ],
@@ -15239,11 +15719,12 @@
     ],
     "recipeGrams": 277.0
    },
-   "search": "تبوله تبوله بقدونس"
+   "search": "تبوله تبوله بقدونس Lemons, raw, without peel"
   },
   {
    "id": "eg-071",
    "name": "فتوش",
+   "nameEn": "Fattoush",
    "synonyms": [
     "سلطة فتوش"
    ],
@@ -15294,11 +15775,12 @@
     ],
     "recipeGrams": 210.0
    },
-   "search": "فتوش سلطه فتوش"
+   "search": "فتوش سلطه فتوش Oil, olive, salad or cooking"
   },
   {
    "id": "eg-072",
    "name": "حمص بالكمون",
+   "nameEn": "Hummus with cumin",
    "synonyms": [
     "حمص الشام"
    ],
@@ -15349,11 +15831,12 @@
     ],
     "recipeGrams": 164.0
    },
-   "search": "حمص بالكمون حمص الشام"
+   "search": "حمص بالكمون حمص الشام Oil, olive, salad or cooking"
   },
   {
    "id": "eg-073",
    "name": "شوربة فراخ بالشعرية",
+   "nameEn": "Chicken noodle soup",
    "synonyms": [
     "شوربة فراخ"
    ],
@@ -15404,11 +15887,12 @@
     ],
     "recipeGrams": 170.0
    },
-   "search": "شوربه فراخ بالشعريه شوربه فراخ"
+   "search": "شوربه فراخ بالشعريه شوربه فراخ Soup, beef broth, cubed, dry"
   },
   {
    "id": "eg-074",
    "name": "رز بالخلطة",
+   "nameEn": "Mixed rice",
    "synonyms": [
     "أرز بالخلطة"
    ],
@@ -15459,11 +15943,12 @@
     ],
     "recipeGrams": 305.0
    },
-   "search": "رز بالخلطه ارز بالخلطه"
+   "search": "رز بالخلطه ارز بالخلطه Spices, cinnamon, ground"
   },
   {
    "id": "eg-075",
    "name": "كفتة بالطحينة",
+   "nameEn": "Kofta with tahini",
    "synonyms": [
     "كفتة طحينة"
    ],
@@ -15508,11 +15993,12 @@
     ],
     "recipeGrams": 160.0
    },
-   "search": "كفته بالطحينه كفته طحينه"
+   "search": "كفته بالطحينه كفته طحينه Lemons, raw, without peel"
   },
   {
    "id": "eg-076",
    "name": "مسقعة باللحمة",
+   "nameEn": "Moussaka with meat",
    "synonyms": [
     "مسقعة بالبفتيك"
    ],
@@ -15563,11 +16049,12 @@
     ],
     "recipeGrams": 430.0
    },
-   "search": "مسقعه باللحمه مسقعه بالبفتيك"
+   "search": "مسقعه باللحمه مسقعه بالبفتيك Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-077",
    "name": "فاصوليا بيضاء باللحمة",
+   "nameEn": "White beans with meat",
    "synonyms": [
     "فاصوليا باللحمة"
    ],
@@ -15618,11 +16105,12 @@
     ],
     "recipeGrams": 230.0
    },
-   "search": "فاصوليا بيضاء باللحمه فاصوليا باللحمه"
+   "search": "فاصوليا بيضاء باللحمه فاصوليا باللحمه Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-078",
    "name": "لوبيا بالصلصة",
+   "nameEn": "Black-eyed beans in sauce",
    "synonyms": [
     "لوبيا"
    ],
@@ -15673,11 +16161,12 @@
     ],
     "recipeGrams": 180.0
    },
-   "search": "لوبيا بالصلصه لوبيا"
+   "search": "لوبيا بالصلصه لوبيا Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-079",
    "name": "باذنجان بالبشاميل",
+   "nameEn": "Eggplant bechamel",
    "synonyms": [
     "مسقعة بشاميل"
    ],
@@ -15728,11 +16217,12 @@
     ],
     "recipeGrams": 392.0
    },
-   "search": "باذنجان بالبشاميل مسقعه بشاميل"
+   "search": "باذنجان بالبشاميل مسقعه بشاميل Butter, salted"
   },
   {
    "id": "eg-080",
    "name": "مكرونة بالجبنة",
+   "nameEn": "Macaroni with cheese",
    "synonyms": [
     "مكرونة بالجبن"
    ],
@@ -15777,11 +16267,12 @@
     ],
     "recipeGrams": 276.0
    },
-   "search": "مكرونه بالجبنه مكرونه بالجبن"
+   "search": "مكرونه بالجبنه مكرونه بالجبن Milk, whole, 3.25% milkfat, with added vitamin D"
   },
   {
    "id": "eg-081",
    "name": "بيتزا خضار",
+   "nameEn": "Vegetable pizza",
    "synonyms": [
     "بيتزا خضروات"
    ],
@@ -15838,11 +16329,12 @@
     ],
     "recipeGrams": 210.0
    },
-   "search": "بيتزا خضار بيتزا خضروات"
+   "search": "بيتزا خضار بيتزا خضروات Tomato products, canned, puree, with salt added"
   },
   {
    "id": "eg-082",
    "name": "ساندوتش فول",
+   "nameEn": "Fava bean sandwich",
    "synonyms": [
     "فول بالعيش"
    ],
@@ -15887,11 +16379,12 @@
     ],
     "recipeGrams": 228.0
    },
-   "search": "ساندوتش فول فول بالعيش"
+   "search": "ساندوتش فول فول بالعيش Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-083",
    "name": "ساندوتش طعمية",
+   "nameEn": "Falafel sandwich",
    "synonyms": [
     "طعمية بالعيش"
    ],
@@ -15942,11 +16435,12 @@
     ],
     "recipeGrams": 185.0
    },
-   "search": "ساندوتش طعميه طعميه بالعيش"
+   "search": "ساندوتش طعميه طعميه بالعيش Seeds, sesame butter, tahini, type of kernels unspecified"
   },
   {
    "id": "eg-084",
    "name": "ساندوتش شاورما لحمة",
+   "nameEn": "Meat shawarma sandwich",
    "synonyms": [
     "شاورما لحمة"
    ],
@@ -15997,11 +16491,12 @@
     ],
     "recipeGrams": 240.0
    },
-   "search": "ساندوتش شاورما لحمه شاورما لحمه"
+   "search": "ساندوتش شاورما لحمه شاورما لحمه Seeds, sesame butter, tahini, type of kernels unspecified"
   },
   {
    "id": "eg-085",
    "name": "ساندوتش فراخ مشوي",
+   "nameEn": "Grilled chicken sandwich",
    "synonyms": [
     "فراخ بالعيش"
    ],
@@ -16046,11 +16541,12 @@
     ],
     "recipeGrams": 200.0
    },
-   "search": "ساندوتش فراخ مشوي فراخ بالعيش"
+   "search": "ساندوتش فراخ مشوي فراخ بالعيش Cucumber, with peel, raw"
   },
   {
    "id": "eg-086",
    "name": "بليلة",
+   "nameEn": "Belila",
    "synonyms": [
     "بليلة باللبن"
    ],
@@ -16095,11 +16591,12 @@
     ],
     "recipeGrams": 230.0
    },
-   "search": "بليله بليله باللبن"
+   "search": "بليله بليله باللبن Sugars, granulated"
   },
   {
    "id": "eg-087",
    "name": "زلابية",
+   "nameEn": "Zalabya",
    "synonyms": [
     "زلابية بالشربات"
    ],
@@ -16144,11 +16641,12 @@
     ],
     "recipeGrams": 125.0
    },
-   "search": "زلابيه زلابيه بالشربات"
+   "search": "زلابيه زلابيه بالشربات Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-088",
    "name": "مشبك",
+   "nameEn": "Mishbak",
    "synonyms": [
     "مشبك بالشربات"
    ],
@@ -16193,11 +16691,12 @@
     ],
     "recipeGrams": 130.0
    },
-   "search": "مشبك مشبك بالشربات"
+   "search": "مشبك مشبك بالشربات Oil, corn, industrial and retail, all purpose salad or cooking"
   },
   {
    "id": "eg-089",
    "name": "كيك شوكولاتة",
+   "nameEn": "Chocolate cake",
    "synonyms": [
     "كيك بالشوكولاتة"
    ],
@@ -16254,11 +16753,12 @@
     ],
     "recipeGrams": 205.0
    },
-   "search": "كيك شوكولاته كيك بالشوكولاته"
+   "search": "كيك شوكولاته كيك بالشوكولاته Egg, whole, raw, fresh"
   },
   {
    "id": "eg-090",
    "name": "بسكوت جوز الهند",
+   "nameEn": "Coconut biscuits",
    "synonyms": [
     "بسكوت نارجيل"
    ],
@@ -16309,11 +16809,12 @@
     ],
     "recipeGrams": 140.0
    },
-   "search": "بسكوت جوز الهند بسكوت نارجيل"
+   "search": "بسكوت جوز الهند بسكوت نارجيل Butter, salted"
   },
   {
    "id": "eg-091",
    "name": "عصير ليمون بالنعناع",
+   "nameEn": "Lemon mint juice",
    "synonyms": [
     "ليمون بالنعناع"
    ],
@@ -16358,11 +16859,12 @@
     ],
     "recipeGrams": 67.0
    },
-   "search": "عصير ليمون بالنعناع ليمون بالنعناع"
+   "search": "عصير ليمون بالنعناع ليمون بالنعناع Sugars, granulated"
   },
   {
    "id": "eg-092",
    "name": "عصير برتقال بالجزر",
+   "nameEn": "Orange carrot juice",
    "synonyms": [
     "برتقال وجزر"
    ],
@@ -16401,11 +16903,12 @@
     ],
     "recipeGrams": 250.0
    },
-   "search": "عصير برتقال بالجزر برتقال وجزر"
+   "search": "عصير برتقال بالجزر برتقال وجزر Carrots, raw"
   },
   {
    "id": "eg-093",
    "name": "قهوة باللبن",
+   "nameEn": "Coffee with milk",
    "synonyms": [
     "قهوة بالحليب"
    ],
@@ -16444,7 +16947,7 @@
     ],
     "recipeGrams": 200.0
    },
-   "search": "قهوه باللبن قهوه بالحليب"
+   "search": "قهوه باللبن قهوه بالحليب Milk, whole, 3.25% milkfat, with added vitamin D"
   }
  ]
 }
