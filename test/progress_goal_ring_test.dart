@@ -144,6 +144,16 @@ void main() {
     )));
     await tester.pumpAndSettle();
 
+    // The screen grew a rest timer under the ring, so this line is below the
+    // fold on a test-sized screen. Scroll to it: the fact under test is what
+    // the screen says with no scans, not where it sits.
+    await tester.scrollUntilVisible(
+      find.textContaining('لسه مفيش قياس إن بودي محفوظ'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
     expect(find.textContaining('لسه مفيش قياس إن بودي محفوظ'), findsOneWidget);
     expect(find.text('0.0'), findsNothing);
   });
