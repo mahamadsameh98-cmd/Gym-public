@@ -50,17 +50,17 @@ Write every number as it is printed: at most two decimal places — 72.4, never
 72.40000000000001. A long decimal fills the answer and cuts the rest off.
 ''';
 
-/// The schema the model answers in: one optional number per field the parser
-/// knows, so a missing number is a missing key and not a zero.
-Schema get inBodyAiSchema => Schema.object(
-      properties: <String, Schema>{
-        for (final InBodyField field in InBodyField.values)
-          field.name: Schema.number(),
-      },
-      optionalProperties: <String>[
-        for (final InBodyField field in InBodyField.values) field.name,
-      ],
-    );
+/// There is no response schema, on purpose.
+///
+/// It was one: an object with an optional number per field. On the model this
+/// app uses, that schema is what broke the reader. Asked for a NUMBER, the
+/// model writes the full float expansion of the first value — three hundred
+/// digits for 60.6 — and stops, so a sheet with fifteen numbers came back with
+/// one. Asked for JSON with no schema at all, the same photo and the same
+/// prompt return all fifteen, as strings, in fourteen hundred tokens.
+///
+/// So the shape is asked for in words and checked here: every value that reads
+/// as a number is a number, whatever the model wrapped it in.
 
 /// The token App Check hands out, or an exception when it cannot hand one out.
 typedef InBodyAppCheckToken = Future<String?> Function();
@@ -131,7 +131,6 @@ Future<String?> _sendThroughFirebaseAI({required Uint8List image}) async {
     model: inBodyAiModel,
     generationConfig: GenerationConfig(
       responseMimeType: 'application/json',
-      responseSchema: inBodyAiSchema,
       temperature: 0,
     ),
   );
@@ -225,10 +224,15 @@ InBodyRead readAiAnswer(String raw) {
   final Map<InBodyField, InBodyValue> values = <InBodyField, InBodyValue>{};
   for (final InBodyField field in InBodyField.values) {
     final Object? raw = decoded[field.name];
-    if (raw is! num) {
+    // A number, or a number written as text: with no schema the model answers
+    // «"weight": "60.6"», and that is the same reading as 60.6.
+    final double? parsed = raw is num
+        ? raw.toDouble()
+        : (raw is String ? double.tryParse(raw.trim()) : null);
+    if (parsed == null) {
       continue;
     }
-    final double value = raw.toDouble();
+    final double value = parsed;
     if (!value.isFinite || value <= 0) {
       continue;
     }

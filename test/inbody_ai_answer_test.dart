@@ -61,4 +61,24 @@ void main() {
     expect(read.of(InBodyField.weight), 72.4);
     expect(read.failure, InBodyFailure.none);
   });
+
+  test('numbers written as text are numbers', () {
+    // No response schema: the model answers with quoted values, and they are
+    // the same reading. This is the shape a real sheet came back in.
+    final InBodyRead read = readAiAnswer(
+      '{"weight": "60.6", "skeletalMuscle": "26.4", "bodyFatMass": "16.83",'
+      ' "visceralFat": "7", "bmi": 22.4}',
+    );
+    expect(read.of(InBodyField.weight), 60.6);
+    expect(read.of(InBodyField.skeletalMuscle), 26.4);
+    expect(read.of(InBodyField.bodyFatMass), 16.83);
+    expect(read.of(InBodyField.visceralFat), 7);
+    expect(read.of(InBodyField.bmi), 22.4);
+    expect(read.values.length, 5);
+  });
+
+  test('a value that is not a number is not a reading', () {
+    final InBodyRead read = readAiAnswer('{"weight": "about 60", "bmi": ""}');
+    expect(read.values, isEmpty);
+  });
 }
