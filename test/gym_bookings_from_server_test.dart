@@ -53,14 +53,17 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
   final DateTime today = DateTime.now();
-  final DateTime thisMorning = DateTime(today.year, today.month, today.day, 9);
+  // Midnight today, not nine in the morning: a test that runs before nine
+  // would otherwise be asking about a booking that has not started yet, and
+  // the dashboard's «active» count would be zero for the right reason.
+  final DateTime todayStart = DateTime(today.year, today.month, today.day);
 
   test('one gym reads its own bookings and not the gym next door', () async {
     final MemoryBookingsSource source = MemoryBookingsSource(<Booking>[
       _booking(
-          id: 'b1', gymId: 'gym-a', memberName: 'سامي', start: thisMorning),
+          id: 'b1', gymId: 'gym-a', memberName: 'سامي', start: todayStart),
       _booking(
-          id: 'b2', gymId: 'gym-b', memberName: 'هدى', start: thisMorning),
+          id: 'b2', gymId: 'gym-b', memberName: 'هدى', start: todayStart),
     ]);
 
     final List<Booking> atA = await source.forGym('gym-a');
@@ -71,7 +74,7 @@ void main() {
   test('a booking made on the server is on the desk list today', () async {
     final MemoryBookingsSource source = MemoryBookingsSource(<Booking>[
       _booking(
-          id: 'b1', gymId: 'gym-real-1', memberName: 'سامي', start: thisMorning),
+          id: 'b1', gymId: 'gym-real-1', memberName: 'سامي', start: todayStart),
     ]);
     final MockApiClient api = MockApiClient(
       latency: Duration.zero,
@@ -91,7 +94,7 @@ void main() {
       // Another gym's booking, so the source is alive and the answer is empty
       // for this one.
       _booking(
-          id: 'b1', gymId: 'gym-real-2', memberName: 'هدى', start: thisMorning),
+          id: 'b1', gymId: 'gym-real-2', memberName: 'هدى', start: todayStart),
     ]);
     final MockApiClient api = MockApiClient(
       latency: Duration.zero,
