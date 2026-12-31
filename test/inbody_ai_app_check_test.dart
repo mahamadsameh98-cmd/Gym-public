@@ -211,7 +211,7 @@ void main() {
   });
 
   group('on the screen', () {
-    testWidgets('a refused request falls back to the phone, and says so',
+    testWidgets('a refused request fills nothing and says the server refused',
         (WidgetTester tester) async {
       final ({_Reader reader, _ThrowingModel model}) run =
           await _readWithFailingModel(
@@ -220,8 +220,9 @@ void main() {
       );
 
       expect(run.model.calls, 1);
-      expect(run.reader.calls, 1, reason: 'the phone still reads the sheet');
-      expect(find.textContaining('اترفضت من السيرفر'), findsOneWidget);
+      expect(run.reader.calls, 0,
+          reason: 'the phone is not a second reader any more');
+      expect(find.textContaining('اترفض من السيرفر'), findsOneWidget);
       expect(find.textContaining('اتأكد من الشبكة'), findsNothing);
     });
 
@@ -234,7 +235,7 @@ void main() {
         deviceReaderRuns: false,
       );
 
-      expect(run.reader.calls, 1);
+      expect(run.reader.calls, 0);
       expect(find.textContaining('اتأكد من الشبكة'), findsOneWidget);
       expect(find.textContaining('اترفضت من السيرفر'), findsNothing);
     });

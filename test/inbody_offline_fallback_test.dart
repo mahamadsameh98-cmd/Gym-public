@@ -145,7 +145,7 @@ void main() {
         68.5);
   });
 
-  testWidgets('no network and a phone that cannot read: a sentence, then typing',
+  testWidgets('no network: a sentence, then typing',
       (WidgetTester tester) async {
     final MemoryInBodyStore store = MemoryInBodyStore();
     final MockApiClient api =
@@ -178,7 +178,8 @@ void main() {
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
-    expect(find.textContaining('ما لقاش كلام في الصورة'), findsOneWidget);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
+    expect(find.byKey(const Key('inbody-retry')), findsOneWidget);
     // Nothing is saved off a picture nobody could read.
     expect(await store.read('m1'), isEmpty);
   });

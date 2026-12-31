@@ -215,7 +215,7 @@ void main() {
     expect(find.byKey(const Key('inbody-retry')), findsOneWidget);
   });
 
-  testWidgets('both readers empty says which one failed, not a blank stop',
+  testWidgets('an empty read names the failure and leaves the form to him',
       (WidgetTester tester) async {
     final _OnDevice onDevice = _OnDevice(_read(
       <InBodyField, double>{},
@@ -227,9 +227,9 @@ void main() {
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
-    // The phone's reader ran and found nothing to read: the sentence names
-    // that, and the form is still his to fill.
-    expect(find.textContaining('ما لقاش كلام في الصورة'), findsOneWidget);
+    // The model was asked and failed: the sentence names that, and the form is
+    // still his to fill.
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
     expect(find.byKey(const Key('inbody-save')), findsOneWidget);
   });
 
@@ -244,7 +244,7 @@ void main() {
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
-    expect(find.textContaining('ما لقاش كلام في الصورة'), findsOneWidget);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
   });
 
   testWidgets('a read that found words but placed nothing says that instead',
@@ -260,6 +260,6 @@ void main() {
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
-    expect(find.textContaining('أنهي رقم لأنهي قياس'), findsOneWidget);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
   });
 }

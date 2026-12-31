@@ -57,8 +57,8 @@ class InBodyConfirmScreen extends StatefulWidget {
   final bool aiUnavailable;
 
   /// What became of the model, when it was asked and did not deliver. Shown
-  /// under the count line whatever the phone's reader found, because «قرينا ٣
-  /// من ١٥» with no reason is the sentence that leaves a member guessing.
+  /// under the count line whatever the read found, because «قرينا 3 من 15» with
+  /// no reason is the sentence that leaves a member guessing.
   final String? aiNote;
 
   /// Ask the model again. The screen that says «مفيش أرقام» has to be able to

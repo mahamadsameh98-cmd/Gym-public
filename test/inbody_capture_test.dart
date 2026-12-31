@@ -112,7 +112,7 @@ void main() {
     readButton.onPressed!();
     await _settle(tester);
 
-    expect(reader.calls, 1);
+    expect(reader.calls, 0, reason: 'the model answered; the phone is not a second reader');
     expect(find.text('راجع الأرقام'), findsOneWidget);
     expect(find.text('82.4'), findsOneWidget);
   });
@@ -190,7 +190,7 @@ void main() {
 
     // One tap on the camera, and the numbers are on the confirmation screen.
     // This is the fault he reported: the picture was taken and nothing moved.
-    expect(reader.calls, 1);
+    expect(reader.calls, 0, reason: 'the model answered; the phone is not a second reader');
     expect(find.text('راجع الأرقام'), findsOneWidget);
     expect(find.text('82.4'), findsOneWidget);
   });
