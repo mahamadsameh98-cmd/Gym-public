@@ -93,13 +93,43 @@ class GeminiInBodyReader implements InBodyAiReader {
   /// different bugs, and only the raw answer tells them apart.
   final void Function(String answer)? onAnswer;
 
+  /// How long the second ask waits when Google says it is busy.
+  static const Duration busyWait = Duration(milliseconds: 1200);
+
   @override
   Future<InBodyRead> read(Uint8List image) async {
+    InBodyRead read = await _readOnce(image);
+    // Google's free tier answers «overloaded» under load, and the next ask a
+    // second later usually works. One retry, only for that answer: a refusal
+    // about the request itself is not a queue, and retrying it just doubles the
+    // wait before the member is told.
+    if (read.failure == InBodyFailure.aiRefused && _refusalWasBusy) {
+      await Future<void>.delayed(busyWait);
+      read = await _readOnce(image);
+    }
+    return read;
+  }
+
+  /// The last refusal the server gave, so a retry can tell «busy» from «no».
+  String _lastRefusal = '';
+
+  bool get _refusalWasBusy =>
+      _busy.any((String word) => _lastRefusal.contains(word));
+
+  static const Set<String> _busy = <String>{
+    '429',
+    'resource_exhausted',
+    'overloaded',
+    'quota',
+  };
+
+  Future<InBodyRead> _readOnce(Uint8List image) async {
     try {
       final String? text = await _send(image: image);
       onAnswer?.call(text ?? '');
       return readAiAnswer(text ?? '');
     } on FirebaseAIException catch (e) {
+      _lastRefusal = '$e'.toLowerCase();
       // The request reached Google and Google said no. That is the one failure
       // that is not the member's network, and he is told so.
       debugPrint('InBody AI refused: $e');

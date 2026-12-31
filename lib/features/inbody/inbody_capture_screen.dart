@@ -112,6 +112,12 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   /// member needs so he knows the app is not at its best today.
   bool _aiUnavailable = false;
 
+  /// What became of the model on this read, in one sentence, or null when it
+  /// did its job. Shown on the confirmation screen even when the phone's own
+  /// reader found a few numbers: a form with three of fifteen filled and no
+  /// word about why is the screen that made a member ask what went wrong.
+  String? _aiNote;
+
   @override
   void initState() {
     super.initState();
@@ -286,6 +292,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
         // Nothing that may leave the phone: the on-device reader is the answer,
         // and the consent screen must not promise a send that will not happen.
         debugPrint('InBody AI skipped: the personal block could not be cut');
+        _aiNote = 'الذكاء الاصطناعي ماتبعتش: مقدرناش نجهّز الصورة للبعت.';
       } else if (await _askAboutAi()) {
         if (!mounted) {
           return;
@@ -296,6 +303,13 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
           aiRead = fromModel;
         } else {
           aiFailure = fromModel.failure;
+          _aiNote = switch (fromModel.failure) {
+            InBodyFailure.aiRefused =>
+              'الذكاء الاصطناعي اترفض من السيرفر (مش مشكلة نت عندك).',
+            InBodyFailure.aiUnreachable =>
+              'الذكاء الاصطناعي ما وصلوش من التطبيق.',
+            _ => 'الذكاء الاصطناعي رد من غير أرقام مفهومة.',
+          };
         }
       }
     }
@@ -345,6 +359,8 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       _aiUnavailable = aiFailure != null;
     } else {
       _emptyRead = null;
+      // The AI still failed; the numbers on screen are the phone's. The note
+      // stays, so a half-filled form says which reader filled it.
       _aiUnavailable = false;
     }
     setState(() => _stage = InBodyReadStage.saving);
@@ -475,6 +491,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
           photoBytes: _bytes,
           emptyReason: _emptyRead,
           aiUnavailable: _aiUnavailable,
+          aiNote: _aiNote,
         ),
       ),
     );

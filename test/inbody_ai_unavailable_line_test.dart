@@ -86,4 +86,33 @@ void main() {
     expect(line, isNot(contains('الذكاء الاصطناعي')));
     expect(line, contains('ما لقاش كلام في الصورة'));
   });
+
+  testWidgets('a half-filled form still says the model did not answer',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(400, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final MockApiClient api = MockApiClient(latency: Duration.zero);
+    await tester.pumpWidget(_app(
+      InBodyConfirmScreen(
+        api: api,
+        memberId: 'GR-1',
+        read: const InBodyRead(values: <InBodyField, InBodyValue>{
+          InBodyField.weight: InBodyValue(value: 60.6, confidence: 1, raw: 'AI'),
+        }),
+        aiNote: 'الذكاء الاصطناعي اترفض من السيرفر (مش مشكلة نت عندك).',
+      ),
+      const NavyTokens(),
+    ));
+    await _settle(tester);
+
+    // The count line says what came off the sheet, and the note says why it was
+    // not more: three boxes filled with no reason is the screen that made a
+    // member ask what went wrong.
+    expect(find.byKey(const Key('inbody-read-count')), findsOneWidget);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
+    expect(find.textContaining('الذكاء الاصطناعي اترفض'), findsOneWidget);
+  });
 }

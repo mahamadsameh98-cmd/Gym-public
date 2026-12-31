@@ -33,6 +33,7 @@ class InBodyConfirmScreen extends StatefulWidget {
     this.photoBytes,
     this.emptyReason,
     this.aiUnavailable = false,
+    this.aiNote,
     this.onSaved,
   });
 
@@ -53,6 +54,11 @@ class InBodyConfirmScreen extends StatefulWidget {
   /// says so beside the phone's own reason, so a member is not left thinking a
   /// blank form is the best this app can do.
   final bool aiUnavailable;
+
+  /// What became of the model, when it was asked and did not deliver. Shown
+  /// under the count line whatever the phone's reader found, because «قرينا ٣
+  /// من ١٥» with no reason is the sentence that leaves a member guessing.
+  final String? aiNote;
 
   /// Where to go once the member has saved. Null keeps him here with the
   /// confirmation in view.
@@ -360,6 +366,15 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
                     key: const Key('inbody-read-count'),
                     style: AppText.meta(t, size: 13),
                   ),
+                  if (widget.aiNote != null) ...<Widget>[
+                    const SizedBox(height: 6),
+                    Text(
+                      widget.aiNote!,
+                      key: const Key('inbody-ai-note'),
+                      style: AppText.meta(t, size: 12.5)
+                          .copyWith(color: t.accent),
+                    ),
+                  ],
                 ],
               ),
             ),
