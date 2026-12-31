@@ -81,7 +81,9 @@ void main() {
     ));
     await _settle(tester);
 
-    expect(find.byKey(const Key('rest-timer-card')), findsOneWidget);
+    // The timer is a door now, not a clock sitting open on the tab.
+    expect(find.byKey(const Key('rest-timer-button')), findsOneWidget);
+    expect(find.byKey(const Key('rest-timer-card')), findsNothing);
     expect(find.byKey(const Key('water-card')), findsOneWidget);
   });
 }
