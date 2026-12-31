@@ -104,16 +104,42 @@ jobs:
       - name: Install packages
         run: flutter pub get
 
-      - name: Run the ads flow on an emulator
+      - name: Let the runner use the machine's own CPU acceleration
+        # The runner is a VM with /dev/kvm, but the kvm group's rule is not in
+        # place, so the emulator action's probe answered "no hardware
+        # acceleration" and started the emulator with -accel off. Emulator
+        # 37 refuses software CPU emulation outright ("A hardware CPU
+        # accelerator is required"), so it died at once and every adb command
+        # after it said "device emulator-5554 not found" — which is what a
+        # boot timeout looks like from the outside. This is the permission the
+        # probe needed, and it is why the run never got as far as the tests.
+        run: |
+          set -euo pipefail
+          ls -l /dev/kvm || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
+
+      - name: Run the app and the reader on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          emulator-boot-timeout: 900
           disable-animations: true
           # 10.0.2.2 is the runner as seen from inside the Android emulator.
           script: |
+            set -e
+            adb devices
+            # The crash that reached the member eight times: the app opens, and
+            # the on-device recogniser reads a sheet. Both happen on the device.
+            flutter test integration_test/ocr_flow_test.dart -d emulator-5554
             flutter test integration_test/ads_flow_test.dart -d emulator-5554 \
               --dart-define=EMULATOR_HOST=10.0.2.2 \
               --dart-define=FIRESTORE_PORT=8181 \
