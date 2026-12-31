@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../models/coach.dart';
 import '../../models/gym.dart';
+import '../firebase/bounded_read.dart';
 
 /// The catalogue: gyms, their branches, and coaches, read from Firestore.
 ///
@@ -30,7 +31,7 @@ class CatalogueRepository {
     if (seededOnly) {
       query = query.where('seed', isEqualTo: true);
     }
-    final QuerySnapshot<Map<String, dynamic>> snap = await query.get();
+    final QuerySnapshot<Map<String, dynamic>> snap = await query.get().bounded();
     final List<Gym> out = <Gym>[];
     for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs) {
       final Gym? gym = gymFrom(doc.id, doc.data());
@@ -43,7 +44,7 @@ class CatalogueRepository {
 
   Future<Gym?> gym(String gymId) async {
     final DocumentSnapshot<Map<String, dynamic>> doc =
-        await _db.collection(gymsCollection).doc(gymId).get();
+        await _db.collection(gymsCollection).doc(gymId).get().bounded();
     final Map<String, dynamic>? data = doc.data();
     if (data == null) {
       return null;
@@ -53,7 +54,7 @@ class CatalogueRepository {
 
   Future<List<GymBranch>> branches(String gymId) async {
     final QuerySnapshot<Map<String, dynamic>> snap =
-        await _db.collection(gymsCollection).doc(gymId).collection('branches').get();
+        await _db.collection(gymsCollection).doc(gymId).collection('branches').get().bounded();
     return <GymBranch>[
       for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs)
         branchFrom(doc.id, doc.data()),
@@ -65,7 +66,7 @@ class CatalogueRepository {
     if (seededOnly) {
       query = query.where('seed', isEqualTo: true);
     }
-    final QuerySnapshot<Map<String, dynamic>> snap = await query.get();
+    final QuerySnapshot<Map<String, dynamic>> snap = await query.get().bounded();
     final List<Coach> out = <Coach>[];
     for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs) {
       final Coach? coach = coachFrom(doc.id, doc.data());

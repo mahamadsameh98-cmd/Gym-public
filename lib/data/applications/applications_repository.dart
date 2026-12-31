@@ -12,6 +12,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../models/admin_dashboard.dart';
 import '../providers/providers_repository.dart';
+import '../firebase/bounded_read.dart';
 
 class ApplicationCollections {
   static const String applications = 'applications';
@@ -93,7 +94,7 @@ class ApplicationsRepository {
   /// A refusal writes nothing but the decision, and neither is ever deleted.
   Future<void> decide(String applicationId, {required bool approve}) async {
     final DocumentReference<Map<String, dynamic>> ref = _col.doc(applicationId);
-    final DocumentSnapshot<Map<String, dynamic>> snap = await ref.get();
+    final DocumentSnapshot<Map<String, dynamic>> snap = await ref.get().bounded();
     final Map<String, dynamic>? data = snap.data();
     if (data == null) {
       throw StateError('الطلب مش موجود.');
@@ -144,7 +145,7 @@ class ApplicationsRepository {
 
   Future<int> pendingCount() async {
     final AggregateQuerySnapshot snap =
-        await _col.where('status', isEqualTo: 'pending').count().get();
+        await _col.where('status', isEqualTo: 'pending').count().get().bounded();
     return snap.count ?? 0;
   }
 }

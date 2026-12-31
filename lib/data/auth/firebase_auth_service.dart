@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../demo_flags.dart';
 import '../firebase/member_document.dart';
@@ -20,12 +21,36 @@ class FirebaseAuthService implements AuthService {
   FirebaseAuthService({
     fb.FirebaseAuth? auth,
     FirebaseFirestore? firestore,
+    Duration readBudget = const Duration(seconds: 3),
   })  : _auth = auth ?? fb.FirebaseAuth.instance,
-        _firestore = firestore ?? FirebaseFirestore.instance;
+        _firestore = firestore ?? FirebaseFirestore.instance,
+        _readBudget = readBudget;
 
   final fb.FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
   final OwnerRecord _owner = OwnerRecord();
+
+  /// How long a database read may hold a session up.
+  ///
+  /// The session itself is the device's: these two reads only add the name the
+  /// account was created with and the role the server gave it. Firestore does
+  /// not fail on a phone with no network, it waits, and the account screen sat
+  /// blank while it did. Three seconds is longer than a read takes on a working
+  /// connection and short enough that nobody watches it.
+  final Duration _readBudget;
+
+  /// The last answer each read gave, kept on the device, so a session that
+  /// comes up with no network still carries the name and role it had last time.
+  static String _nameKey(String uid) => 'auth.name.v1:$uid';
+  static String _adminKey(String uid) => 'auth.superadmin.v1:$uid';
+
+  Future<SharedPreferences?> _prefs() async {
+    try {
+      return await SharedPreferences.getInstance();
+    } on Object {
+      return null;
+    }
+  }
 
   /// The owner record for the signed-in address, kept here so the session
   /// stream can answer without a device read on every event.
@@ -61,10 +86,7 @@ class FirebaseAuthService implements AuthService {
         // it without the role is a session that loses the role the moment the
         // account state changes — which is exactly what happened to the first
         // account given an owners document.
-        return _withServerRole(
-          _sessionFor(user, name: await _nameFor(user)),
-          user,
-        );
+        return _sessionWithRole(user);
       });
 
   @override
@@ -86,10 +108,7 @@ class FirebaseAuthService implements AuthService {
     } on Object {
       _ownerEmail = null;
     }
-    return _withServerRole(
-      _sessionFor(user, name: await _nameFor(user)),
-      user,
-    );
+    return _sessionWithRole(user);
   }
 
   /// The name the account gave at sign-up.
@@ -105,17 +124,24 @@ class FirebaseAuthService implements AuthService {
     if (display.isNotEmpty) {
       return display;
     }
+    final SharedPreferences? prefs = await _prefs();
+    final String? remembered = prefs?.getString(_nameKey(user.uid));
     try {
-      final DocumentSnapshot<Map<String, dynamic>> snap =
-          await _firestore.collection('members').doc(user.uid).get();
+      final DocumentSnapshot<Map<String, dynamic>> snap = await _firestore
+          .collection('members')
+          .doc(user.uid)
+          .get()
+          .timeout(_readBudget);
       final Object? name = snap.data()?['name'];
       if (name is String && name.trim().isNotEmpty) {
+        await prefs?.setString(_nameKey(user.uid), name.trim());
         return name.trim();
       }
     } on Object {
-      // No document, no network, no permission: the session still stands.
+      // No document, no network, no permission: the session still stands, and
+      // the name it learned on an earlier run is the one it shows.
     }
-    return null;
+    return remembered;
   }
 
   /// The owner role is the device's owner record (plus a verified address on
@@ -213,10 +239,7 @@ class FirebaseAuthService implements AuthService {
       } on Object {
         _ownerEmail = null;
       }
-      return _withServerRole(
-        _sessionFor(user, name: await _nameFor(user)),
-        user,
-      );
+      return _sessionWithRole(user);
     } on fb.FirebaseAuthException catch (e) {
       throw _failureFor(e);
     }
@@ -399,20 +422,29 @@ class FirebaseAuthService implements AuthService {
   /// client write by the rules. Reading it is the only thing the app does with
   /// it, and a failed read is not an error: it means "not a super admin".
   Future<bool> _isSuperAdmin(fb.User user) async {
+    final SharedPreferences? prefs = await _prefs();
     try {
-      final DocumentSnapshot<Map<String, dynamic>> snap =
-          await _firestore.collection('owners').doc(user.uid).get();
-      if (!snap.exists) {
-        return false;
-      }
-      final Object? role = snap.data()?['role'];
-      return role is String && role.trim().toLowerCase() == 'superadmin';
+      final DocumentSnapshot<Map<String, dynamic>> snap = await _firestore
+          .collection('owners')
+          .doc(user.uid)
+          .get()
+          .timeout(_readBudget);
+      final Map<String, dynamic>? data = snap.exists ? snap.data() : null;
+      final Object? role = data?['role'];
+      final bool admin =
+          role is String && role.trim().toLowerCase() == 'superadmin';
+      await prefs?.setBool(_adminKey(user.uid), admin);
+      return admin;
     } on Object {
-      return false;
+      // No network: the role the server last gave this account stands, and an
+      // account that was never an admin is never made one by a failed read.
+      return prefs?.getBool(_adminKey(user.uid)) ?? false;
     }
   }
 
-  Session _sessionFor(fb.User user, {String? name}) => Session(
+  Session _sessionFor(fb.User user,
+          {String? name, bool isSuperAdmin = false}) =>
+      Session(
         memberId: user.uid,
         email: user.email ?? '',
         name: name ?? user.displayName ?? '',
@@ -420,24 +452,25 @@ class FirebaseAuthService implements AuthService {
         isOwner: user.emailVerified &&
             _ownerEmail != null &&
             _ownerEmail == canonicalEmail(user.email ?? ''),
-        // Filled by [_withServerRole], which asks the database.
-        isSuperAdmin: false,
+        // Filled by [_sessionWithRole], which asks the database.
+        isSuperAdmin: isSuperAdmin,
       );
 
-  /// The session with the server's role on it. One extra read at sign-in, and
-  /// a failure costs the role, not the session.
-  Future<Session> _withServerRole(Session session, fb.User user) async {
-    final bool admin = await _isSuperAdmin(user);
-    if (!admin) {
-      return session;
-    }
-    return Session(
-      memberId: session.memberId,
-      email: session.email,
-      name: session.name,
-      isOwner: session.isOwner,
-      isDemoOwner: session.isDemoOwner,
-      isSuperAdmin: true,
+  /// The session, with the name the account was created with and the role the
+  /// server gave it.
+  ///
+  /// Both reads run together and both are bounded by [_readBudget], so a phone
+  /// with no network costs at most one budget instead of two, and the session
+  /// comes back either way.
+  Future<Session> _sessionWithRole(fb.User user) async {
+    final List<Object?> both = await Future.wait<Object?>(<Future<Object?>>[
+      _nameFor(user),
+      _isSuperAdmin(user),
+    ]);
+    return _sessionFor(
+      user,
+      name: both[0] as String?,
+      isSuperAdmin: both[1] as bool,
     );
   }
 

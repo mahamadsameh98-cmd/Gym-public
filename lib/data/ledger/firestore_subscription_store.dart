@@ -17,6 +17,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../models/member_subscription.dart';
 import '../subscription_store.dart';
+import '../firebase/bounded_read.dart';
 
 class FirestoreSubscriptionStore implements SubscriptionStore {
   FirestoreSubscriptionStore({FirebaseFirestore? db, FirebaseAuth? auth})
@@ -61,7 +62,7 @@ class FirestoreSubscriptionStore implements SubscriptionStore {
     if (col == null) {
       return <MemberSubscription>[];
     }
-    final QuerySnapshot<Map<String, dynamic>> snap = await col.get();
+    final QuerySnapshot<Map<String, dynamic>> snap = await col.get().bounded();
     final List<MemberSubscription> out = <MemberSubscription>[
       for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs)
         if (MemberSubscription.fromJson(doc.data()) != null)

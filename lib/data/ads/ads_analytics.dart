@@ -9,6 +9,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../models/ad.dart';
 import '../../models/ad_performance.dart';
 import 'ads_repository.dart';
+import '../firebase/bounded_read.dart';
 
 class AdsAnalytics {
   AdsAnalytics({FirebaseFirestore? db, this.tooFewViews = AdPerformance.defaultTooFewViews})
@@ -49,7 +50,7 @@ class AdsAnalytics {
         .collection(collection)
         .where('adId', isEqualTo: adId)
         .count()
-        .get();
+        .get().bounded();
     return snap.count ?? 0;
   }
 
@@ -64,7 +65,7 @@ class AdsAnalytics {
   Future<DateTime?> _edge(String adId, String collection,
       {required bool first}) async {
     final QuerySnapshot<Map<String, dynamic>> snap =
-        await _db.collection(collection).where('adId', isEqualTo: adId).get();
+        await _db.collection(collection).where('adId', isEqualTo: adId).get().bounded();
     DateTime? edge;
     for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs) {
       final Object? at = doc.data()['at'];

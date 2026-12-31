@@ -5,6 +5,7 @@
 // platform has activated that branch and until when.
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../firebase/bounded_read.dart';
 
 /// A provider that signed up in the app, with the page and the branches the
 /// approval created for him.
@@ -99,7 +100,7 @@ class ProviderPagesRepository {
   /// A provider record with no account behind it is not one of these.
   Future<List<RealProvider>> realProviders() async {
     final QuerySnapshot<Map<String, dynamic>> snap =
-        await _db.collection('providers').get();
+        await _db.collection('providers').get().bounded();
     final List<RealProvider> rows = <RealProvider>[];
     for (final QueryDocumentSnapshot<Map<String, dynamic>> d in snap.docs) {
       final Map<String, dynamic> m = d.data();
@@ -108,9 +109,9 @@ class ProviderPagesRepository {
         continue;
       }
       final DocumentSnapshot<Map<String, dynamic>> gym =
-          await _db.collection('gyms').doc(d.id).get();
+          await _db.collection('gyms').doc(d.id).get().bounded();
       final QuerySnapshot<Map<String, dynamic>> branches =
-          await _db.collection('gyms').doc(d.id).collection('branches').get();
+          await _db.collection('gyms').doc(d.id).collection('branches').get().bounded();
       rows.add(RealProvider(
         id: d.id,
         uid: uid,
@@ -162,7 +163,7 @@ class ProviderPagesRepository {
         .doc(gymId)
         .collection('branches')
         .doc(branchId)
-        .get();
+        .get().bounded();
     final Object? v = doc.data()?['activatedUntil'];
     return v is String ? DateTime.tryParse(v)?.toUtc() : null;
   }

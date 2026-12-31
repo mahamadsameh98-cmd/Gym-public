@@ -10,4 +10,4 @@
 /// installed. The fallback is for a build made without that define, and it is
 /// bumped with every release so a stray build cannot claim an old version.
 const String appVersion =
-    String.fromEnvironment('APP_VERSION', defaultValue: '2.5.12');
+    String.fromEnvironment('APP_VERSION', defaultValue: '2.5.13');

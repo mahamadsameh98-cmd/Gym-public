@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 
 import '../../models/community_group.dart';
+import '../firebase/bounded_read.dart';
 
 /// The community, on one shape.
 ///
@@ -463,7 +464,7 @@ class FirestoreCommunityDocs implements CommunityDocs {
     // Filtered by `suspended`, which is the field the read rule checks: a query
     // for every group would be refused rather than filtered.
     final QuerySnapshot<Map<String, dynamic>> snap =
-        await _groups.where('suspended', isEqualTo: false).get();
+        await _groups.where('suspended', isEqualTo: false).get().bounded();
     return <MapEntry<String, Map<String, dynamic>>>[
       for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs)
         MapEntry<String, Map<String, dynamic>>(doc.id, doc.data()),
@@ -472,14 +473,14 @@ class FirestoreCommunityDocs implements CommunityDocs {
 
   @override
   Future<Map<String, dynamic>?> group(String id) async {
-    final DocumentSnapshot<Map<String, dynamic>> doc = await _groups.doc(id).get();
+    final DocumentSnapshot<Map<String, dynamic>> doc = await _groups.doc(id).get().bounded();
     return doc.data();
   }
 
   @override
   Future<Map<String, Map<String, dynamic>>> members(String groupId) async {
     final QuerySnapshot<Map<String, dynamic>> snap =
-        await _groups.doc(groupId).collection('members').get();
+        await _groups.doc(groupId).collection('members').get().bounded();
     return <String, Map<String, dynamic>>{
       for (final QueryDocumentSnapshot<Map<String, dynamic>> doc in snap.docs)
         doc.id: doc.data(),
