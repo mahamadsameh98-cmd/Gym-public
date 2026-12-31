@@ -114,31 +114,27 @@ android {
     }
 }
 
-// The text recogniser's model ships inside this APK.
+// The text recogniser's model ships inside this APK, not in Play services.
 //
-// It used to be the Play-services copy: the plugin's bundled artifact was
-// excluded and the unbundled one added, so the APK stayed smaller and the model
-// arrived through Google Play services. The cost of that was the first read on
-// a fresh phone: the model is downloaded on first use, and every request made
-// before the download finishes returns nothing — a member photographs his
-// report and gets a blank form. The bundled model is about 1.3 MB and reads
-// from the first second, which is the right trade for the one feature whose
-// failure looks like the app being broken.
-// The recogniser, spelled out.
+// The model is downloaded on first use when it lives in Play services, and
+// every request made before that download finishes returns nothing: a member
+// photographs his report and gets a blank form. Bundled, it reads from the
+// first second, which is the right trade for the one feature whose failure
+// looks like the app being broken.
+// The recogniser is two artifacts, and both have to reach the package.
 //
-// Leaving it to the plugin was not enough: the Play-services flavour reached
-// the package anyway, through the plugin or through google_mlkit_commons, and
-// the APK came out byte-for-byte the same size as the build that excluded the
-// model. So the bundled artifact is named here and the Play-services one is
-// excluded by name, and the build is only accepted when the model file is
-// actually inside the APK.
-configurations.all {
-    // Only the unbundled text-recognition artifact is excluded. Excluding the
-    // shared common module or the barcode one breaks the scanner that shares
-    // them: R8 failed on com.google.mlkit.vision.barcode.BarcodeScanner, which
-    // mobile_scanner needs for the QR code.
-    exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
-}
+//   com.google.mlkit:text-recognition        the bundled model and pipeline
+//   play-services-mlkit-text-recognition     the API the plugin is compiled
+//                                            against: TextRecognizerOptions,
+//                                            TextRecognition, TextRecognizer
+//
+// The second arrives as a compile dependency of the first. Until 2.5.11 this
+// file excluded it by name while naming the bundled artifact, trying to force
+// the model into the package. The build still compiled, because the plugin
+// compiles against its own copy, but the dex came out without
+// com.google.mlkit.vision.text.latin.TextRecognizerOptions and every release
+// build died on the first read with NoClassDefFoundError while debug and the
+// tests passed. Nothing is excluded now.
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
