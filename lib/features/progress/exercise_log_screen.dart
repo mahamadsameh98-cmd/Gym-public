@@ -497,6 +497,24 @@ class _ExerciseLogScreenState extends State<ExerciseLogScreen> {
               ],
             ),
           ),
+          // The picture he took of the machine, beside the number it belongs
+          // to. A file that is no longer there costs the picture, not the row.
+          if (entry.photoPath != null)
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpace.sm),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.button),
+                child: Image.file(
+                  File(entry.photoPath!),
+                  key: Key('log-entry-photo-${entry.id}'),
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
+                  errorBuilder: (BuildContext _, Object __, StackTrace? ___) =>
+                      const SizedBox.shrink(),
+                ),
+              ),
+            ),
           Text('تصحيح',
               style: AppText.caption(t, size: 12).copyWith(color: t.action)),
         ],

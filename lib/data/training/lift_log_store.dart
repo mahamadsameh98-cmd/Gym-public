@@ -51,6 +51,16 @@ abstract class LiftLogStore {
   });
 
   Future<void> deleteEntry(String memberId, String entryId);
+
+  /// Puts the photo of the machine on a row that already exists.
+  ///
+  /// The path is a file on this device. Null when the row is not his, rather
+  /// than a photo attached to somebody else's record.
+  Future<LiftEntry?> attachPhoto(
+    String memberId,
+    String entryId,
+    String? photoPath,
+  );
 }
 
 class PrefsLiftLogStore implements LiftLogStore {
@@ -229,6 +239,41 @@ class PrefsLiftLogStore implements LiftLogStore {
       for (final LiftEntry row in rows)
         if (row.id != entryId) row,
     ]);
+  }
+
+  @override
+  Future<LiftEntry?> attachPhoto(
+    String memberId,
+    String entryId,
+    String? photoPath,
+  ) async {
+    final SharedPreferences prefs = await _store;
+    final List<LiftEntry> rows = await _readEntries(prefs, memberId);
+    final int index = rows.indexWhere((LiftEntry r) => r.id == entryId);
+    if (index < 0) {
+      return null;
+    }
+    final LiftEntry row = rows[index];
+    final LiftEntry withPhoto = LiftEntry(
+      id: row.id,
+      exerciseId: row.exerciseId,
+      exerciseName: row.exerciseName,
+      load: row.load,
+      weightKg: row.weightKg,
+      sets: row.sets,
+      reps: row.reps,
+      at: row.at,
+      recordedAt: row.recordedAt,
+      note: row.note,
+      editedAt: row.editedAt,
+      replacedWeightKg: row.replacedWeightKg,
+      corrections: row.corrections,
+      state: row.state,
+      photoPath: photoPath,
+    );
+    rows[index] = withPhoto;
+    await _writeEntries(prefs, memberId, rows);
+    return withPhoto;
   }
 
   /// Two records made in the same microsecond still get different ids.

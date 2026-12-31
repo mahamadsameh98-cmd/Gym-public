@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
@@ -13,11 +15,13 @@ import '../../widgets/app_button.dart';
 import '../../widgets/progress.dart';
 import '../../data/entitlements/entitlements.dart';
 import '../../data/training/lift_log_store.dart';
+import '../../data/training/lift_photo_store.dart';
 import '../../data/training/weight_unit.dart';
 import '../../models/lift_log.dart';
 import '../../widgets/entitlement_gate.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
+import '../inbody/inbody_camera_screen.dart';
 import '../progress/exercise_art.dart';
 
 /// Logging a session, one set at a time.
@@ -67,6 +71,14 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
   /// Set when the row could not be written, so the screen never pretends a
   /// set is on the device when it is not.
   String? _setFailed;
+
+  /// The row the last logged set wrote, and the picture of its machine when
+  /// he takes one. The photo is an extra on a record that already stands: a
+  /// member who never takes one has a complete log.
+  String? _lastSetId;
+  String? _lastPhoto;
+  String? _photoFailed;
+  late final LiftPhotoStore _photos = LiftPhotoStore();
 
   /// The library record for each exercise in this session, so the movement has
   /// a picture and not only a name. Loaded once; a missing record is a missing
@@ -155,7 +167,14 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
     // The set reaches the device before anything else can fail. A member
     // logging in a gym basement with no signal keeps the set; the session
     // counter below is what a server would have answered.
-    await _writeSet(exercise);
+    final String? setId = await _writeSet(exercise);
+    if (mounted && setId != null) {
+      setState(() {
+        _lastSetId = setId;
+        _lastPhoto = null;
+        _photoFailed = null;
+      });
+    }
 
     final Workout next = await widget.api.logSet(
       workoutId: _workout.id,
@@ -184,17 +203,17 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
   /// compared as one record. A movement with no library record has no id to
   /// file the row under, and a timed set has no repetitions to count: those
   /// sets still count in the session, they just have no number to keep.
-  Future<void> _writeSet(Exercise exercise) async {
+  Future<String?> _writeSet(Exercise exercise) async {
     final CatalogExercise? library = _currentLibrary;
     final int? reps = parseCount(_reps.text) ??
         (exercise.reps > 0 ? exercise.reps : null);
     if (library == null || reps == null) {
-      return;
+      return null;
     }
     try {
       final Member member = await widget.api.currentMember();
       final double? typed = parseWeight(_weight.text);
-      await _log.log(
+      final LiftEntry row = await _log.log(
         member.id,
         exerciseId: library.id,
         exerciseName: library.name,
@@ -204,9 +223,51 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
         reps: reps,
         at: DateTime.now(),
       );
+      return row.id;
     } on Object {
       if (mounted) {
         setState(() => _setFailed = 'المجموعة ما اتحفظتش على الجهاز. جرّب تاني.');
+      }
+      return null;
+    }
+  }
+
+  /// The machine he just used, photographed and filed with the set.
+  ///
+  /// The picture is taken by the same camera the report reader uses, then
+  /// copied into the app's own directory under the row's id, so it survives
+  /// the camera's cache being cleared. A photo that fails costs the photo: the
+  /// set is already written and stays written.
+  Future<void> _attachPhoto() async {
+    final String? id = _lastSetId;
+    if (id == null) {
+      return;
+    }
+    final String? shot = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(builder: (_) => const InBodyCameraScreen()),
+    );
+    if (shot == null || !mounted) {
+      return;
+    }
+    try {
+      final Uint8List bytes = await File(shot).readAsBytes();
+      final String saved = await _photos.save(id, bytes);
+      final Member member = await widget.api.currentMember();
+      final LiftEntry? row = await _log.attachPhoto(member.id, id, saved);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        if (row == null) {
+          _photoFailed = 'المجموعة مش موجودة، فالصورة ما اتربطتش.';
+        } else {
+          _lastPhoto = saved;
+          _photoFailed = null;
+        }
+      });
+    } on Object {
+      if (mounted) {
+        setState(() => _photoFailed = 'الصورة ما اتحفظتش. جرّب تاني.');
       }
     }
   }
@@ -566,6 +627,42 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
                         busy: _busy,
                         onPressed: _busy ? null : _logSet,
                       ),
+                      // The set is already on the device: the picture is an
+                      // extra he can take now, or never.
+                      if (_lastSetId != null) ...<Widget>[
+                        const SizedBox(height: AppSpace.sm),
+                        AppButton(
+                          key: const Key('session-photo'),
+                          label: _lastPhoto == null
+                              ? 'صوّر الجهاز'
+                              : 'غيّر صورة الجهاز',
+                          tone: AppButtonTone.outline,
+                          expand: false,
+                          onPressed: _attachPhoto,
+                        ),
+                        if (_lastPhoto != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpace.sm),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(AppRadius.button),
+                              child: Image.file(
+                                File(_lastPhoto!),
+                                key: const Key('session-photo-image'),
+                                height: 120,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        if (_photoFailed != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              _photoFailed!,
+                              style: AppText.caption(t, size: 12)
+                                  .copyWith(color: t.danger),
+                            ),
+                          ),
+                      ],
                     ],
                   ),
                 ),

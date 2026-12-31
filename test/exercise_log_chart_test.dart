@@ -2,11 +2,15 @@
 // line. Records measured a different way are counted out loud, never drawn as
 // a jump that never happened.
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/training/lift_log_store.dart';
 import 'package:gym_reach/features/progress/exercise_log_screen.dart';
 import 'package:gym_reach/models/exercise_catalog.dart';
+import 'package:gym_reach/models/lift_log.dart';
 import 'package:gym_reach/models/wger_exercise.dart';
 import 'package:gym_reach/theme/app_theme.dart';
 import 'package:gym_reach/theme/tokens.dart';
@@ -120,5 +124,48 @@ void main() {
     await _settle(tester);
     expect(find.byKey(const Key('log-chart-thin')), findsNothing);
     expect(find.byKey(const Key('log-chart-skipped')), findsOneWidget);
+  });
+
+  testWidgets('a row shows the picture of its machine', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    // Real file work has to happen outside the widget test's fake clock.
+    late Directory tmp;
+    late File photo;
+    await tester.runAsync(() async {
+      tmp = await Directory.systemTemp.createTemp('gymreach-log-photo');
+      photo = File('${tmp.path}/machine.jpg');
+      // A real one-pixel PNG: the row draws the file, so it has to decode.
+      await photo.writeAsBytes(base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='));
+    });
+    addTearDown(() {
+      try {
+        tmp.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Already gone.
+      }
+    });
+
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final PrefsLiftLogStore store = PrefsLiftLogStore();
+    final LiftEntry plain = await store.log('m1',
+        exerciseId: 73,
+        exerciseName: 'بنش برس بار',
+        load: LiftLoad.addedPlates,
+        weightKg: 40,
+        sets: 1,
+        reps: 8,
+        at: DateTime(2026, 12, 24, 12),
+        now: DateTime(2026, 12, 24, 14));
+    await store.attachPhoto('m1', plain.id, photo.path);
+
+    await tester.pumpWidget(_screen(store));
+    await _settle(tester);
+
+    expect(find.byKey(Key('log-entry-photo-${plain.id}')), findsOneWidget);
   });
 }

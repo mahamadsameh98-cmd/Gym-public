@@ -57,6 +57,8 @@ void main() {
     }
 
     expect(find.byKey(const Key('session-weight')), findsOneWidget);
+    // Nothing logged yet, so there is no row to put a picture on.
+    expect(find.byKey(const Key('session-photo')), findsNothing);
     await tester.enterText(find.byKey(const Key('session-weight')), '40');
     await tester.enterText(find.byKey(const Key('session-reps')), '12');
     await tester.pump();
@@ -68,6 +70,9 @@ void main() {
       });
       await tester.pump(const Duration(milliseconds: 60));
     }
+
+    expect(find.byKey(const Key('session-photo')), findsOneWidget,
+        reason: 'a logged set can carry the picture of its machine');
 
     final List<LiftEntry> rows = await store.entries(member.id);
     expect(rows, hasLength(1),

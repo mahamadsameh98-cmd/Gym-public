@@ -42,6 +42,7 @@ class LiftEntry {
     this.replacedWeightKg,
     this.corrections = 0,
     this.state = LiftEntryState.local,
+    this.photoPath,
   });
 
   final String id;
@@ -74,6 +75,14 @@ class LiftEntry {
   /// upload exists.
   final LiftEntryState state;
 
+  /// The photo of the machine, as a file on this device.
+  ///
+  /// A path, not a URL: the picture is taken in the gym and stays with the
+  /// row. A row is complete and usable with its photo never leaving the
+  /// phone, and a path that no longer resolves costs the picture, not the
+  /// record.
+  final String? photoPath;
+
   bool get wasCorrected => editedAt != null;
 
   bool get isBodyweightOnly => load == LiftLoad.bodyweight && weightKg == null;
@@ -105,6 +114,7 @@ class LiftEntry {
         replacedWeightKg: weightKg == this.weightKg ? replacedWeightKg : this.weightKg,
         corrections: corrections + 1,
         state: state,
+        photoPath: photoPath,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -122,6 +132,7 @@ class LiftEntry {
         'replacedWeightKg': replacedWeightKg,
         'corrections': corrections,
         'state': state.name,
+        'photoPath': photoPath,
       };
 
   static LiftEntry fromJson(Map<String, dynamic> json) => LiftEntry(
@@ -147,6 +158,7 @@ class LiftEntry {
           (LiftEntryState v) => v.name == json['state'],
           orElse: () => LiftEntryState.local,
         ),
+        photoPath: json['photoPath'] as String?,
       );
 }
 
