@@ -135,17 +135,7 @@ jobs:
           disable-animations: true
           # 10.0.2.2 is the runner as seen from inside the Android emulator.
           script: |
-            # Every command is one line: the action runs this block through sh
-            # and a backslash continuation is not carried across lines here.
-            # A test that hangs must fail the job, not eat it, so each run has
-            # its own timeout; and the logcat is printed after each one, because
-            # "0 tests passed" with no other word is what a crash at launch
-            # looks like from outside.
-            FAIL=0
-            adb devices
-            timeout 600 flutter test integration_test/smoke_test.dart -d emulator-5554 || FAIL=1
-            adb logcat -d -t 200 | tail -60 || true
-            timeout 900 flutter test integration_test/ocr_flow_test.dart -d emulator-5554 || FAIL=1
-            adb logcat -d -t 400 | tail -120 || true
-            timeout 900 flutter test integration_test/ads_flow_test.dart -d emulator-5554 --dart-define=EMULATOR_HOST=10.0.2.2 --dart-define=FIRESTORE_PORT=8181 --dart-define=AUTH_PORT=9199 || FAIL=1
-            exit $FAIL
+            # One command, one exit code: the action runs each line of this
+            # block in its own shell, so the script lives in the repository
+            # (tool/device_tests.sh) where a failure flag survives.
+            bash tool/device_tests.sh

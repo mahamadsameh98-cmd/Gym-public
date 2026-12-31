@@ -4,4 +4,11 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The device job talks to the Firebase emulators on the machine that runs
+         the emulator, which is plain http on 10.0.2.2. Android refuses cleartext
+         by default, and the refusal reached the test as
+         "Cleartext HTTP traffic to 10.0.2.2 not permitted" from inside Firebase
+         Auth. This is the debug manifest only: the release build keeps the
+         default, so nothing shipped talks over plain http. -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>
