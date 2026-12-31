@@ -4,12 +4,13 @@ import '../../models/admin_dashboard.dart';
 import '../../models/community_group.dart';
 import '../../models/gym.dart';
 import '../../theme/app_theme.dart';
-import '../../theme/tokens.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_field.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
 import '../../widgets/tag.dart';
+import '../../data/community/community_source.dart';
+import '../../util/format.dart';
 
 const _icons = <String, IconData>{
   'training': Icons.fitness_center,
@@ -39,17 +40,41 @@ class CommunityScreen extends StatefulWidget {
 
 class _CommunityScreenState extends State<CommunityScreen> {
   final _search = TextEditingController();
-  late Future<({GroupAuthority? who, bool create, List<CommunityGroup> rows})>
-      _data = _load();
-  Future<({GroupAuthority? who, bool create, List<CommunityGroup> rows})>
-      _load() async {
+  late Future<({
+    GroupAuthority? who,
+    bool create,
+    List<CommunityGroup> rows,
+    bool fromCache,
+    DateTime? cachedAt
+  })> _data = _load();
+  Future<({
+    GroupAuthority? who,
+    bool create,
+    List<CommunityGroup> rows,
+    bool fromCache,
+    DateTime? cachedAt
+  })> _load() async {
     final who = await widget.api.communityAuthority();
-    if (who == null)
-      return (who: null, create: false, rows: <CommunityGroup>[]);
+    if (who == null) {
+      return (
+        who: null,
+        create: false,
+        rows: <CommunityGroup>[],
+        fromCache: false,
+        cachedAt: null
+      );
+    }
+    // The list, and whether it is this device's last copy of it: a member with
+    // no signal still sees the groups he is in, and the screen says the list
+    // is old instead of showing an error or an empty community.
+    final CommunityList list =
+        await widget.api.communityGroupsWithState(search: _search.text);
     return (
       who: who,
       create: await widget.api.canCreateCommunityGroup(),
-      rows: await widget.api.communityGroups(search: _search.text)
+      rows: list.groups,
+      fromCache: list.fromCache,
+      cachedAt: list.cachedAt
     );
   }
 
@@ -126,12 +151,25 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                   tone: AppButtonTone.outline,
                                   onPressed: _refresh)
                             ]))),
+                        if (d.fromCache)
+                          Padding(
+                              padding: _pad,
+                              child: Text(
+                                d.cachedAt == null
+                                    ? 'مفيش نت دلوقتي: دي آخر قائمة محفوظة على الجهاز.'
+                                    : 'مفيش نت دلوقتي: دي آخر قائمة محفوظة على الجهاز من ${weekdayName(d.cachedAt!)} ${shortDate(d.cachedAt!)} الساعة ${clockTime(d.cachedAt!)}.',
+                                key: const Key('community-cached'),
+                                style: AppText.caption(t, size: 12)
+                                    .copyWith(color: t.textMuted),
+                              )),
                         if (d.rows.isEmpty)
                           Padding(
                               padding: _pad,
                               child: SurfaceCard(
                                   child: Text(
-                                      'مفيش جروبات متاحة للحساب ده بالبحث الحالي.',
+                                      d.fromCache
+                                          ? 'مفيش جروبات في القائمة المحفوظة.'
+                                          : 'مفيش جروبات متاحة للحساب ده بالبحث الحالي.',
                                       style: AppText.body(t)))),
                         for (final g in d.rows)
                           Padding(

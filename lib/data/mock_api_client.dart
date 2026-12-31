@@ -280,6 +280,11 @@ class MockApiClient implements ApiClient, GrantSource {
   @override
   Future<List<CommunityGroup>> communityGroups({String search = ''}) =>
       _asCommunity((GroupAuthority who) => _community.list(who, search: search));
+
+  @override
+  Future<CommunityList> communityGroupsWithState({String search = ''}) =>
+      _asCommunity((GroupAuthority who) =>
+          _community.listWithState(who, search: search));
   @override
   Future<String?> communityCreationScope() =>
       _asCommunity(_community.creationScope);

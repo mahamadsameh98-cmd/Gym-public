@@ -84,10 +84,123 @@ GroupDecision decisionOf(Object? state) {
 /// The checks here are the same checks the rules make, so the device and the
 /// server answer the same way; on the server they are a courtesy, and the rules
 /// are the gate.
+/// The group list, and whether it is the device's last copy of it.
+///
+/// A member standing in a gym basement still deserves to see the groups he is
+/// in; what he must not get is a stale list that pretends to be today's, or a
+/// cached list used to write anything. Reads fall back to the copy, writes
+/// never do, and the screen says when it is showing the copy.
+class CommunityList {
+  const CommunityList(
+    this.groups, {
+    this.fromCache = false,
+    this.cachedAt,
+  });
+
+  final List<CommunityGroup> groups;
+  final bool fromCache;
+  final DateTime? cachedAt;
+}
+
+/// The last group list this account saw, on this device.
+///
+/// Keyed by the member's own id, so one account's groups are never shown to
+/// another on the same phone. Nothing private is kept: a group's name, icon,
+/// scope and count, and whether he may manage it — the same facts the list
+/// draws. Messages and the member list are never cached.
+class CommunityGroupCache {
+  CommunityGroupCache([SharedPreferences? prefs]) : _prefs = prefs;
+
+  final SharedPreferences? _prefs;
+
+  static String keyFor(String memberId) => 'community.groups.v1:$memberId';
+
+  Future<SharedPreferences?> _store() async {
+    try {
+      return _prefs ?? await SharedPreferences.getInstance();
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<void> write(String memberId, List<CommunityGroup> rows,
+      {DateTime? now}) async {
+    final SharedPreferences? prefs = await _store();
+    if (prefs == null) {
+      return;
+    }
+    final Map<String, dynamic> doc = <String, dynamic>{
+      'at': (now ?? DateTime.now()).toIso8601String(),
+      'rows': <Map<String, dynamic>>[
+        for (final CommunityGroup g in rows)
+          <String, dynamic>{
+            'id': g.id,
+            'name': g.name,
+            'icon': g.icon,
+            'scope': g.scope.name,
+            'scopeId': g.scopeId,
+            'ownerId': g.ownerId,
+            'canManage': g.canManage,
+            'suspended': g.suspended,
+            'join': g.join.name,
+            'memberCount': g.memberCount,
+          },
+      ],
+    };
+    await prefs.setString(keyFor(memberId), jsonEncode(doc));
+  }
+
+  Future<CommunityList?> read(String memberId) async {
+    final SharedPreferences? prefs = await _store();
+    final String? raw = prefs?.getString(keyFor(memberId));
+    if (raw == null || raw.isEmpty) {
+      return null;
+    }
+    try {
+      final Object? decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return null;
+      }
+      final List<dynamic> rows = decoded['rows'] as List<dynamic>? ?? <dynamic>[];
+      return CommunityList(
+        <CommunityGroup>[
+          for (final dynamic row in rows)
+            if (row is Map<String, dynamic>)
+              CommunityGroup(
+                id: row['id'] as String? ?? '',
+                name: row['name'] as String? ?? '',
+                icon: row['icon'] as String? ?? '',
+                scope: CommunityScope.values.firstWhere(
+                  (CommunityScope v) => v.name == row['scope'],
+                  orElse: () => CommunityScope.platform,
+                ),
+                scopeId: row['scopeId'] as String? ?? '',
+                ownerId: row['ownerId'] as String? ?? '',
+                canManage: row['canManage'] == true,
+                suspended: row['suspended'] == true,
+                join: GroupDecision.values.firstWhere(
+                  (GroupDecision v) => v.name == row['join'],
+                  orElse: () => GroupDecision.none,
+                ),
+                memberCount: (row['memberCount'] as num?)?.toInt() ?? 0,
+              ),
+        ],
+        fromCache: true,
+        cachedAt: DateTime.tryParse(decoded['at'] as String? ?? ''),
+      );
+    } on Object {
+      // A cache that cannot be read is a cache that is not there.
+      return null;
+    }
+  }
+}
+
 class CommunityService {
-  CommunityService(this.docs, this.actor, this.eligible);
+  CommunityService(this.docs, this.actor, this.eligible, {CommunityGroupCache? cache})
+      : _cache = cache ?? CommunityGroupCache();
 
   final CommunityDocs docs;
+  final CommunityGroupCache _cache;
   final Future<GroupAuthority?> Function() actor;
   final Future<bool> Function(CommunityScope scope, String scopeId, String memberId)
       eligible;
@@ -143,6 +256,40 @@ class CommunityService {
     }
     return _isModerator(row, who.memberId) &&
         decisionOf(me?['state']) == GroupDecision.approved;
+  }
+
+  /// The groups, from the database, or from this device when the database
+  /// cannot be reached.
+  ///
+  /// A failed read is not an empty community: the member gets the list he saw
+  /// last, marked with when it was, and the screen says so. A search narrows
+  /// whatever came back; it never replaces the saved full list with a
+  /// narrowed one.
+  Future<CommunityList> listWithState(GroupAuthority who,
+      {String search = ''}) async {
+    final String needle = search.trim().toLowerCase();
+    try {
+      final List<CommunityGroup> rows = await list(who, search: search);
+      if (needle.isEmpty) {
+        await _cache.write(who.memberId, rows);
+      }
+      return CommunityList(rows);
+    } on Object {
+      final CommunityList? cached = await _cache.read(who.memberId);
+      if (cached == null) {
+        rethrow;
+      }
+      return CommunityList(
+        needle.isEmpty
+            ? cached.groups
+            : <CommunityGroup>[
+                for (final CommunityGroup g in cached.groups)
+                  if (g.name.toLowerCase().contains(needle)) g,
+              ],
+        fromCache: true,
+        cachedAt: cached.cachedAt,
+      );
+    }
   }
 
   Future<List<CommunityGroup>> list(GroupAuthority who, {String search = ''}) async {

@@ -14,6 +14,7 @@ import '../models/broadcast.dart';
 import '../models/branch_hours.dart';
 import '../models/chat.dart';
 import '../models/community_group.dart';
+import 'community/community_source.dart';
 import 'entitlements/entitlements.dart';
 import 'inbody/inbody_share_store.dart';
 import 'member_goal_store.dart';
@@ -95,6 +96,9 @@ abstract class ApiClient {
   void clearActiveAccount();
   Future<GroupAuthority?> communityAuthority();
   Future<List<CommunityGroup>> communityGroups({String search = ''});
+
+  /// The same list, with the answer to "is this the device's last copy?".
+  Future<CommunityList> communityGroupsWithState({String search = ''});
   Future<String?> communityCreationScope();
   Future<bool> canCreateCommunityGroup();
   Future<void> grantCommunityCreation(String providerId, String? scopeId);
