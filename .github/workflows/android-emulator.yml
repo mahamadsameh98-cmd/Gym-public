@@ -137,14 +137,9 @@ jobs:
           script: |
             set -e
             adb devices
-            # The crash that reached the member eight times: the app opens, and
-            # the on-device recogniser reads a sheet. Both happen on the device.
-            # A test that hangs must fail the build, not eat the job: the
-            # first attempt sat silent for half an hour after the APK installed.
-            flutter test integration_test/ocr_flow_test.dart -d emulator-5554 \
-              --timeout 240s
-            flutter test integration_test/ads_flow_test.dart -d emulator-5554 \
-              --timeout 240s \
-              --dart-define=EMULATOR_HOST=10.0.2.2 \
-              --dart-define=FIRESTORE_PORT=8181 \
-              --dart-define=AUTH_PORT=9199
+            # A test that hangs must fail the build, not eat the job: the first
+            # attempt sat silent for half an hour after the APK installed.
+            # One line per command: the action runs this block through sh, and
+            # a backslash continuation is not carried across lines here.
+            timeout 600 flutter test integration_test/ocr_flow_test.dart -d emulator-5554
+            timeout 900 flutter test integration_test/ads_flow_test.dart -d emulator-5554 --dart-define=EMULATOR_HOST=10.0.2.2 --dart-define=FIRESTORE_PORT=8181 --dart-define=AUTH_PORT=9199
