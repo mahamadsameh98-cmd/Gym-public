@@ -12,6 +12,9 @@ import '../../theme/tokens.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/progress.dart';
 import '../../data/entitlements/entitlements.dart';
+import '../../data/training/lift_log_store.dart';
+import '../../data/training/weight_unit.dart';
+import '../../models/lift_log.dart';
 import '../../widgets/entitlement_gate.dart';
 import '../../widgets/screen_header.dart';
 import '../../widgets/surface_card.dart';
@@ -28,10 +31,15 @@ class ExerciseTrackingScreen extends StatefulWidget {
     super.key,
     required this.api,
     required this.workout,
+    this.store,
   });
 
   final ApiClient api;
   final Workout workout;
+
+  /// Where a set's numbers are kept. The device, unless a test hands in
+  /// another store.
+  final LiftLogStore? store;
 
   @override
   State<ExerciseTrackingScreen> createState() => _ExerciseTrackingScreenState();
@@ -50,6 +58,16 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
   String? _saveFailed;
   Timer? _timer;
 
+  /// Every set is a row of its own, written the moment it is logged.
+  late final LiftLogStore _log = widget.store ?? PrefsLiftLogStore();
+  WeightUnit _unit = WeightUnit.kg;
+  final TextEditingController _weight = TextEditingController();
+  final TextEditingController _reps = TextEditingController();
+
+  /// Set when the row could not be written, so the screen never pretends a
+  /// set is on the device when it is not.
+  String? _setFailed;
+
   /// The library record for each exercise in this session, so the movement has
   /// a picture and not only a name. Loaded once; a missing record is a missing
   /// picture, not an error on the screen.
@@ -59,6 +77,27 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
   void initState() {
     super.initState();
     unawaited(_loadLibrary());
+    unawaited(_loadUnit());
+    _seedReps();
+  }
+
+  Future<void> _loadUnit() async {
+    try {
+      final WeightUnit unit = await WeightUnitStore().read();
+      if (mounted) {
+        setState(() => _unit = unit);
+      }
+    } on Object {
+      // Kilograms are the default, and the stored number is kilograms either
+      // way: the unit only decides how it is typed.
+    }
+  }
+
+  /// The repetitions field starts at what the session prescribes, and follows
+  /// the movement the member is on.
+  void _seedReps() {
+    final Exercise? current = _current;
+    _reps.text = current != null && current.reps > 0 ? '${current.reps}' : '';
   }
 
   Future<void> _loadLibrary() async {
@@ -89,6 +128,8 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _weight.dispose();
+    _reps.dispose();
     super.dispose();
   }
 
@@ -106,7 +147,16 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
     if (exercise == null || _busy) {
       return;
     }
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _setFailed = null;
+    });
+
+    // The set reaches the device before anything else can fail. A member
+    // logging in a gym basement with no signal keeps the set; the session
+    // counter below is what a server would have answered.
+    await _writeSet(exercise);
+
     final Workout next = await widget.api.logSet(
       workoutId: _workout.id,
       exerciseId: exercise.id,
@@ -119,9 +169,45 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
       _busy = false;
       _rest = exercise.restSeconds;
     });
+    _seedReps();
     _startRest();
     if (_current == null) {
       await _saveCompletion();
+    }
+  }
+
+  /// One set, as a row of its own, on this device.
+  ///
+  /// It carries the movement's own convention ([LiftLoad]) because a number
+  /// without it is not a record: 20 kg is a dumbbell in each hand for one
+  /// exercise and the plates on the bar for another, and the two are never
+  /// compared as one record. A movement with no library record has no id to
+  /// file the row under, and a timed set has no repetitions to count: those
+  /// sets still count in the session, they just have no number to keep.
+  Future<void> _writeSet(Exercise exercise) async {
+    final CatalogExercise? library = _currentLibrary;
+    final int? reps = parseCount(_reps.text) ??
+        (exercise.reps > 0 ? exercise.reps : null);
+    if (library == null || reps == null) {
+      return;
+    }
+    try {
+      final Member member = await widget.api.currentMember();
+      final double? typed = parseWeight(_weight.text);
+      await _log.log(
+        member.id,
+        exerciseId: library.id,
+        exerciseName: library.name,
+        load: library.load,
+        weightKg: typed == null ? null : toKilograms(typed, _unit),
+        sets: 1,
+        reps: reps,
+        at: DateTime.now(),
+      );
+    } on Object {
+      if (mounted) {
+        setState(() => _setFailed = 'المجموعة ما اتحفظتش على الجهاز. جرّب تاني.');
+      }
     }
   }
 
@@ -417,6 +503,63 @@ class _ExerciseTrackingScreenState extends State<ExerciseTrackingScreen> {
                             : 'المجموعة ${current.doneSets + 1} من ${current.sets} · ${current.reps} تكرار',
                         style: AppText.caption(t, size: 13),
                       ),
+                      // A timed set has no repetitions to count and no number
+                      // to keep: it says its seconds, and the fields would be
+                      // asking for something that does not exist.
+                      if (current.reps > 0) ...<Widget>[
+                      const SizedBox(height: AppSpace.md),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(
+                            child: TextField(
+                              key: const Key('session-weight'),
+                              controller: _weight,
+                              keyboardType: const TextInputType.numberWithOptions(
+                                decimal: true,
+                              ),
+                              textDirection: TextDirection.ltr,
+                              decoration: InputDecoration(
+                                labelText: 'الوزن (${_unit.short})',
+                                hintText: 'لو فاضي يبقى وزن الجسم',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: AppSpace.md),
+                          Expanded(
+                            child: TextField(
+                              key: const Key('session-reps'),
+                              controller: _reps,
+                              keyboardType: TextInputType.number,
+                              textDirection: TextDirection.ltr,
+                              decoration: const InputDecoration(
+                                labelText: 'التكرارات',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      // How the number is read, on the screen where he types
+                      // it: the same number means different things on a
+                      // dumbbell, a bar and a machine.
+                      if (_currentLibrary != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            _currentLibrary!.load.hint,
+                            style: AppText.caption(t, size: 12),
+                          ),
+                        ),
+                      ],
+                      if (_setFailed != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            _setFailed!,
+                            style: AppText.caption(t, size: 12)
+                                .copyWith(color: t.danger),
+                          ),
+                        ),
                       const SizedBox(height: AppSpace.lg),
                       AppButton(
                         label: _busy ? 'بيتسجل...' : 'خلصت المجموعة',

@@ -150,4 +150,49 @@ void main() {
     await units.write(WeightUnit.lb);
     expect(await WeightUnitStore().read(), WeightUnit.lb);
   });
+
+  test('a record carries its own id, its moment and a state from the start', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final PrefsLiftLogStore store = PrefsLiftLogStore();
+    final DateTime now = DateTime(2026, 12, 20, 18, 30);
+    final LiftEntry entry = await store.log('m1',
+        exerciseId: 73,
+        exerciseName: 'بنش برس بار',
+        load: LiftLoad.addedPlates,
+        weightKg: 40,
+        sets: 3,
+        reps: 10,
+        at: DateTime(2026, 12, 20),
+        now: now);
+
+    // The three things a later upload needs, on the row itself: a stable id,
+    // the moment it was written, and whether it has gone up. Nothing uploads
+    // yet, so the answer is local.
+    expect(entry.id, isNotEmpty);
+    expect(entry.recordedAt, now);
+    expect(entry.state, LiftEntryState.local);
+
+    // It survives a reload with all three.
+    final List<LiftEntry> reread =
+        await PrefsLiftLogStore().entries('m1');
+    expect(reread, hasLength(1));
+    expect(reread.single.id, entry.id);
+    expect(reread.single.recordedAt, now);
+    expect(reread.single.state, LiftEntryState.local);
+  });
+
+  test('a row written before the state existed still reads as local', () {
+    final Map<String, dynamic> old = <String, dynamic>{
+      'id': 'lift-1',
+      'exerciseId': 73,
+      'exerciseName': 'بنش',
+      'load': 'addedPlates',
+      'weightKg': 40,
+      'sets': 3,
+      'reps': 10,
+      'at': '2026-12-20T00:00:00.000',
+      'recordedAt': '2026-12-20T18:30:00.000',
+    };
+    expect(LiftEntry.fromJson(old).state, LiftEntryState.local);
+  });
 }

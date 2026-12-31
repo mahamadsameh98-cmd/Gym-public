@@ -13,6 +13,19 @@ import 'exercise_catalog.dart';
 /// library later: a per-hand dumbbell number and a bar's plates are different
 /// quantities, and a record has to keep saying which one it is even if the
 /// library's equipment tags change.
+/// Whether a record has reached the server yet.
+///
+/// Nothing uploads today: the log is the device's, by design, and the member
+/// asked for a log that works in a gym with no signal, not for a copy on a
+/// server. The field is here from the start anyway, so the day an upload
+/// exists it is a new value on a row that already carries its own id and the
+/// moment it was recorded, and not a migration of every row the member has.
+///
+/// * [local]   written on this device and meant to stay here.
+/// * [pending] written here and waiting to go up.
+/// * [synced]  the server has it.
+enum LiftEntryState { local, pending, synced }
+
 class LiftEntry {
   const LiftEntry({
     required this.id,
@@ -28,6 +41,7 @@ class LiftEntry {
     this.editedAt,
     this.replacedWeightKg,
     this.corrections = 0,
+    this.state = LiftEntryState.local,
   });
 
   final String id;
@@ -55,6 +69,10 @@ class LiftEntry {
   /// The weight this row held before the most recent correction.
   final double? replacedWeightKg;
   final int corrections;
+
+  /// Whether this row has reached the server. [LiftEntryState.local] until an
+  /// upload exists.
+  final LiftEntryState state;
 
   bool get wasCorrected => editedAt != null;
 
@@ -86,6 +104,7 @@ class LiftEntry {
         editedAt: now ?? DateTime.now(),
         replacedWeightKg: weightKg == this.weightKg ? replacedWeightKg : this.weightKg,
         corrections: corrections + 1,
+        state: state,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -102,6 +121,7 @@ class LiftEntry {
         'editedAt': editedAt?.toIso8601String(),
         'replacedWeightKg': replacedWeightKg,
         'corrections': corrections,
+        'state': state.name,
       };
 
   static LiftEntry fromJson(Map<String, dynamic> json) => LiftEntry(
@@ -123,6 +143,10 @@ class LiftEntry {
             : DateTime.parse(json['editedAt'] as String),
         replacedWeightKg: (json['replacedWeightKg'] as num?)?.toDouble(),
         corrections: (json['corrections'] as num?)?.toInt() ?? 0,
+        state: LiftEntryState.values.firstWhere(
+          (LiftEntryState v) => v.name == json['state'],
+          orElse: () => LiftEntryState.local,
+        ),
       );
 }
 
