@@ -75,7 +75,7 @@ typedef InBodyAiSend = Future<String?> Function({required Uint8List image});
 /// create a second Firebase app at read time, which is what crashed the app on
 /// a real phone in 2.5.6.
 class GeminiInBodyReader implements InBodyAiReader {
-  GeminiInBodyReader({InBodyAiSend? send, this.onFailure})
+  GeminiInBodyReader({InBodyAiSend? send, this.onFailure, this.onAnswer})
       : _send = send ?? _sendThroughFirebaseAI;
 
   final InBodyAiSend _send;
@@ -86,10 +86,16 @@ class GeminiInBodyReader implements InBodyAiReader {
   /// they exist before they are turned into a sentence.
   final void Function(Object error)? onFailure;
 
+  /// What the model actually said, before this app decided what it means.
+  /// A device test needs it: «0 من 15» and «الرد كان نثر مش JSON» are two very
+  /// different bugs, and only the raw answer tells them apart.
+  final void Function(String answer)? onAnswer;
+
   @override
   Future<InBodyRead> read(Uint8List image) async {
     try {
       final String? text = await _send(image: image);
+      onAnswer?.call(text ?? '');
       return readAiAnswer(text ?? '');
     } on FirebaseAIException catch (e) {
       // The request reached Google and Google said no. That is the one failure
@@ -135,7 +141,22 @@ Future<String?> _sendThroughFirebaseAI({required Uint8List image}) async {
       ]),
     ],
   );
-  return response.text;
+  // The answer, and not the model's thinking. A thinking part is text too, and
+  // reading it as part of the answer is how a request that worked comes back as
+  // "no numbers": the thinking is prose, the answer is the JSON, and only one
+  // of them can be decoded.
+  final StringBuffer answer = StringBuffer();
+  for (final Candidate candidate in response.candidates) {
+    for (final Part part in candidate.content.parts) {
+      if (part is TextPart && part.isThought != true) {
+        answer.write(part.text);
+      }
+    }
+  }
+  if (answer.isEmpty) {
+    return response.text;
+  }
+  return answer.toString();
 }
 
 /// Why the picture was never read, when the model was asked and could not help.
@@ -183,7 +204,7 @@ InBodyRead readAiAnswer(String raw) {
   }
   Object? decoded;
   try {
-    decoded = jsonDecode(text);
+    decoded = jsonDecode(_jsonIn(text));
   } on FormatException {
     return const InBodyRead(
       values: <InBodyField, InBodyValue>{},
@@ -218,6 +239,21 @@ InBodyRead readAiAnswer(String raw) {
     values: values,
     failure: values.isEmpty ? InBodyFailure.nothingPlaced : InBodyFailure.none,
   );
+}
+
+/// The JSON object inside an answer, whatever the model wrapped it in.
+///
+/// A model asked for JSON usually answers with JSON, and sometimes with JSON
+/// inside a fenced block or behind a sentence. That is not a failed read — the
+/// numbers are all there — so the object is taken out before it is decoded. An
+/// answer with no object in it is still a read that placed nothing.
+String _jsonIn(String text) {
+  final int start = text.indexOf('{');
+  final int end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) {
+    return text;
+  }
+  return text.substring(start, end + 1);
 }
 
 /// The on-device read with the model's fields filling only what it missed.

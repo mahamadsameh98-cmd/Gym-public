@@ -66,6 +66,7 @@ void main() {
   testWidgets('the model reads a printed sheet from inside the app',
       (WidgetTester tester) async {
     Object? error;
+    String? raw;
     InBodyRead? read;
 
     await tester.runAsync(() async {
@@ -80,12 +81,17 @@ void main() {
           ),
         );
       }
-      final GeminiInBodyReader reader =
-          GeminiInBodyReader(onFailure: (Object e) => error = e);
+      final GeminiInBodyReader reader = GeminiInBodyReader(
+        onFailure: (Object e) => error = e,
+        onAnswer: (String answer) => raw = answer,
+      );
       read = await reader.read(await _sheet());
     });
 
     final InBodyRead answer = read!;
+    final String said = raw ?? '';
+    debugPrint('AI raw answer: '
+        '${said.length > 400 ? said.substring(0, 400) : said}');
     debugPrint('AI read: ${answer.values.length} of '
         '${InBodyField.values.length} fields; failure=${answer.failure.name}; '
         'error=$error');
@@ -95,18 +101,18 @@ void main() {
       expect(answer.of(InBodyField.weight), closeTo(72.4, 0.2));
       return;
     }
-    final String said = '$error';
-    final bool googleBusy = said.contains('429') ||
-        said.contains('RESOURCE_EXHAUSTED') ||
-        said.toLowerCase().contains('overloaded') ||
-        said.toLowerCase().contains('quota');
+    final String refused = '$error';
+    final bool googleBusy = refused.contains('429') ||
+        refused.contains('RESOURCE_EXHAUSTED') ||
+        refused.toLowerCase().contains('overloaded') ||
+        refused.toLowerCase().contains('quota');
     if (googleBusy) {
       debugPrint('AI INCONCLUSIVE: Google answered with a quota/overload '
           'error, not with a reading. The app sent the request; Google said '
           'try later.');
       return;
     }
-    fail('the model was asked from inside the app and did not answer: '
-        '${answer.failure.name} / $said');
+    fail('the model was asked from inside the app and gave nothing this app '
+        'could place: ${answer.failure.name} / $refused / raw=$said');
   });
 }
