@@ -200,6 +200,11 @@ void main() {
     expect(find.byKey(const Key('ai-consent-accept')), findsOneWidget,
         reason: 'the picture leaves the phone only after he says yes');
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
+    // The read was started inside runAsync, so its continuations live on the
+    // real event loop: give them real time before pumping again.
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    });
     await _settle(tester);
 
     // One tap on the camera, and the numbers are on the confirmation screen.
