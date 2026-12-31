@@ -43,4 +43,22 @@ void main() {
   test('an empty answer is no text seen', () {
     expect(readAiAnswer('   ').failure, InBodyFailure.noTextSeen);
   });
+
+  test('an answer cut off mid-object keeps what was complete', () {
+    // What the model actually did on the device: one number written as a
+    // three-hundred-digit decimal, the answer cut off, no closing brace.
+    final String runaway = '72.4${'0' * 296}';
+    final InBodyRead read = readAiAnswer(
+      '{"weight": $runaway, "bmi": 23.6',
+    );
+    expect(read.of(InBodyField.weight), 72.4);
+    expect(read.of(InBodyField.bmi), 23.6);
+  });
+
+  test('two objects in one answer: the first one is the answer', () {
+    final InBodyRead read =
+        readAiAnswer('{"weight": 72.4}{"bmi": 23.6}');
+    expect(read.of(InBodyField.weight), 72.4);
+    expect(read.failure, InBodyFailure.none);
+  });
 }

@@ -46,6 +46,8 @@ Return only the numbers the sheet prints, in the units it prints them.
 - bmi, height (centimetres), age (years), targetWeight, fatControl, muscleControl (kilograms), bmr (kcal)
 If a number is not printed on the sheet, leave it out. Never estimate a value
 that is not printed. Ignore every other number on the page.
+Write every number as it is printed: at most two decimal places — 72.4, never
+72.40000000000001. A long decimal fills the answer and cuts the rest off.
 ''';
 
 /// The schema the model answers in: one optional number per field the parser
@@ -202,16 +204,19 @@ InBodyRead readAiAnswer(String raw) {
       failure: InBodyFailure.noTextSeen,
     );
   }
-  Object? decoded;
-  try {
-    decoded = jsonDecode(_jsonIn(text));
-  } on FormatException {
-    return const InBodyRead(
-      values: <InBodyField, InBodyValue>{},
-      failure: InBodyFailure.nothingPlaced,
-    );
+  Map<String, dynamic>? decoded;
+  for (final String candidate in _jsonCandidates(text)) {
+    try {
+      final Object? answer = jsonDecode(candidate);
+      if (answer is Map<String, dynamic>) {
+        decoded = answer;
+        break;
+      }
+    } on FormatException {
+      // The next shape of the same answer, if there is one.
+    }
   }
-  if (decoded is! Map<String, dynamic>) {
+  if (decoded == null) {
     return const InBodyRead(
       values: <InBodyField, InBodyValue>{},
       failure: InBodyFailure.nothingPlaced,
@@ -241,19 +246,66 @@ InBodyRead readAiAnswer(String raw) {
   );
 }
 
-/// The JSON object inside an answer, whatever the model wrapped it in.
+/// The JSON object inside an answer, whatever the model wrapped it in, in the
+/// order worth trying.
 ///
 /// A model asked for JSON usually answers with JSON, and sometimes with JSON
 /// inside a fenced block or behind a sentence. That is not a failed read — the
-/// numbers are all there — so the object is taken out before it is decoded. An
-/// answer with no object in it is still a read that placed nothing.
-String _jsonIn(String text) {
+/// numbers are all there — so the object is taken out before it is decoded.
+///
+/// The second shape is the one a real phone produced: the model wrote one
+/// number as a three-hundred-digit decimal, ran out of room, and the object
+/// never closed. That answer had the member's weight in it and placed nothing.
+/// So an unterminated object is tried closed as it stands, and then with its
+/// last half-written field dropped.
+List<String> _jsonCandidates(String text) {
   final int start = text.indexOf('{');
-  final int end = text.lastIndexOf('}');
-  if (start < 0 || end <= start) {
-    return text;
+  if (start < 0) {
+    return const <String>[];
   }
-  return text.substring(start, end + 1);
+  final String body = text.substring(start);
+  final String? whole = _firstObject(body);
+  if (whole != null) {
+    return <String>[whole];
+  }
+  final int lastComma = body.lastIndexOf(',');
+  final int lastOpen = body.lastIndexOf('{');
+  final int cut = lastComma > lastOpen ? lastComma : lastOpen + 1;
+  return <String>[
+    '$body}',
+    '${body.substring(0, cut)}}',
+  ];
+}
+
+/// The first complete `{...}` in [text], braces balanced and strings respected.
+String? _firstObject(String text) {
+  int depth = 0;
+  bool inString = false;
+  bool escaped = false;
+  for (int i = 0; i < text.length; i++) {
+    final String ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch == r'\') {
+        escaped = true;
+      } else if (ch == '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch == '"') {
+      inString = true;
+    } else if (ch == '{') {
+      depth++;
+    } else if (ch == '}') {
+      depth--;
+      if (depth == 0) {
+        return text.substring(0, i + 1);
+      }
+    }
+  }
+  return null;
 }
 
 /// The on-device read with the model's fields filling only what it missed.
