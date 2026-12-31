@@ -30,13 +30,26 @@ void main() {
   test('the button says what he has drunk out of what he is aiming for',
       () async {
     await water.load();
-    expect(water.label, '0 من 2 لتر');
+    expect(water.label, '0 من 3 لتر');
 
     for (int i = 0; i < 5; i++) {
       expect(await water.add(), isTrue);
     }
     expect(water.totalMl, 1250);
-    expect(water.label, '1.25 من 2 لتر');
+    expect(water.label, '1.25 من 3 لتر');
+  });
+
+  test('the target is a target, not a ceiling', () async {
+    await water.load();
+    expect(water.targetMl, 3000);
+
+    // Past three litres the day keeps counting, and a glass still lands.
+    for (int i = 0; i < 13; i++) {
+      expect(await water.add(), isTrue);
+    }
+    expect(water.totalMl, 3250);
+    expect(water.reachedTarget, isTrue);
+    expect(water.label, '3.25 من 3 لتر');
   });
 
   test('what he drank survives a reload, and a new day starts at zero',

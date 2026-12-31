@@ -74,6 +74,7 @@ class _WaterCardState extends State<WaterCard> {
     _serving.text = '${s.servingMl}';
     _from.text = _clock(s.windowStartMinute);
     _to.text = _clock(s.windowEndMinute);
+    _times = <int>[...?s.manualReminders];
   }
 
   static String _clock(int minute) =>
@@ -128,6 +129,25 @@ class _WaterCardState extends State<WaterCard> {
     );
   }
 
+  /// The reminder times he set himself, in minutes from midnight.
+  List<int> _times = <int>[];
+
+  Future<void> _addTime() async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: const TimeOfDay(hour: 10, minute: 0),
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    final int minute = picked.hour * 60 + picked.minute;
+    setState(() {
+      if (!_times.contains(minute)) {
+        _times = <int>[..._times, minute]..sort();
+      }
+    });
+  }
+
   Future<void> _add() async {
     final bool ok = await _water.add();
     if (!mounted) {
@@ -156,12 +176,16 @@ class _WaterCardState extends State<WaterCard> {
       servingMl: serving,
       windowStartMinute: from,
       windowEndMinute: to,
-      manualReminders: _water.settings.manualReminders,
+      // His own times when he set any; the computed spread otherwise.
+      manualReminders: _times.isEmpty ? null : List<int>.of(_times),
     ));
     if (!mounted) {
       return;
     }
     setState(() {
+      if (ok) {
+        _times = <int>[...?_water.settings.manualReminders];
+      }
       _refused = ok
           ? null
           : 'الهدف لازم يكون من 0.5 لـ6 لتر، والحصة من 100 لـ1000 مل، والنهاية بعد البداية.';
@@ -274,6 +298,41 @@ class _WaterCardState extends State<WaterCard> {
                 ),
               ],
             ),
+            const SizedBox(height: AppSpace.sm),
+            Text('مواعيد التنبيه', style: AppText.meta(t, size: 13)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                for (final int m in _times)
+                  InputChip(
+                    key: Key('water-time-$m'),
+                    label: Text(_clock(m)),
+                    onDeleted: () => setState(() {
+                      _times = <int>[..._times]..remove(m);
+                    }),
+                  ),
+                ActionChip(
+                  key: const Key('water-time-add'),
+                  avatar: Icon(Icons.add, size: 16, color: t.text),
+                  label: Text('أضف وقت',
+                      style: AppText.meta(t, size: 12)
+                          .copyWith(color: t.text)),
+                  onPressed: _addTime,
+                ),
+              ],
+            ),
+            if (_times.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  'من غير مواعيد، التطبيق يوزّع التنبيهات على اليوم بنفسه.',
+                  key: const Key('water-times-computed'),
+                  style: AppText.caption(t, size: 12)
+                      .copyWith(color: t.textMuted),
+                ),
+              ),
             const SizedBox(height: AppSpace.sm),
             AppButton(
               key: const Key('water-save'),

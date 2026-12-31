@@ -49,15 +49,15 @@ void main() {
     await tester.pumpWidget(_screen(water));
     await tester.pumpAndSettle();
 
-    expect(find.text('0 من 2 لتر'), findsOneWidget);
+    expect(find.text('0 من 3 لتر'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('water-add')));
     await tester.pumpAndSettle();
-    expect(find.text('0.25 من 2 لتر'), findsOneWidget);
+    expect(find.text('0.25 من 3 لتر'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('water-undo')));
     await tester.pumpAndSettle();
-    expect(find.text('0 من 2 لتر'), findsOneWidget);
+    expect(find.text('0 من 3 لتر'), findsOneWidget);
   });
 
   testWidgets('a target he types is saved and the line follows it',
@@ -102,7 +102,7 @@ void main() {
     await tester.tap(find.byKey(const Key('water-save')));
     await tester.pumpAndSettle();
 
-    expect(water.settings.targetMl, 2000);
+    expect(water.settings.targetMl, 3000);
     expect(find.textContaining('من 0.5 لـ6 لتر'), findsOneWidget);
   });
 }

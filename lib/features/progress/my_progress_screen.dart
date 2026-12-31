@@ -27,7 +27,7 @@ import '../../data/inbody/ai_reader.dart';
 import '../inbody/inbody_capture_screen.dart';
 import '../inbody/inbody_dashboard_screen.dart';
 import 'rest_timer_screen.dart';
-import 'water_card.dart';
+import 'water_screen.dart';
 
 /// «تقدّمي»: everything that is his, in the order he asked for.
 ///
@@ -132,7 +132,7 @@ class _MyProgressScreenState extends State<MyProgressScreen> {
                 // what he did, with the timer somewhere he goes on purpose.
                 RestTimerButton(memberId: mine.member.id),
                 const SizedBox(height: AppSpace.md),
-                WaterCard(memberId: mine.member.id),
+                WaterButton(memberId: mine.member.id),
                 const SizedBox(height: AppSpace.lg),
                 _bodyCard(t, mine),
                 const SizedBox(height: AppSpace.lg),

@@ -15,14 +15,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   is a reminder he turns off.
 class WaterSettings {
   const WaterSettings({
-    this.targetMl = 2000,
+    this.targetMl = 3000,
     this.servingMl = 250,
     this.windowStartMinute = 8 * 60,
     this.windowEndMinute = 22 * 60,
     this.manualReminders,
   });
 
-  /// What he is aiming for in a day.
+  /// What he is aiming for in a day. A target, not a ceiling: the day keeps
+  /// counting past it, because a hot day or a long session is not a mistake.
   final int targetMl;
 
   /// One press of the button.
@@ -90,7 +91,7 @@ class WaterSettings {
       };
 
   static WaterSettings fromJson(Map<String, dynamic> json) => WaterSettings(
-        targetMl: (json['targetMl'] as num?)?.toInt() ?? 2000,
+        targetMl: (json['targetMl'] as num?)?.toInt() ?? 3000,
         servingMl: (json['servingMl'] as num?)?.toInt() ?? 250,
         windowStartMinute:
             (json['windowStartMinute'] as num?)?.toInt() ?? 8 * 60,
