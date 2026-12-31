@@ -112,9 +112,9 @@ void main() {
 
   test('being behind is measured against the clock, not the mood', () async {
     await water.load();
-    // Noon, window 8 to 22: four hours of fourteen, so about 570 ml should be
-    // done. Nothing drunk is more than a glass behind.
-    expect(water.expectedByNowMl, closeTo(571, 2));
+    // Noon, window 8 to 22: four hours of fourteen, so about 857 ml of the
+    // three litres should be done. Nothing drunk is more than a glass behind.
+    expect(water.expectedByNowMl, closeTo(857, 2));
     expect(water.isLate, isTrue);
 
     await water.add();
@@ -127,13 +127,13 @@ void main() {
   test('the next reminder is worked out from what is left and the hours left',
       () async {
     await water.load();
-    // Noon, nothing drunk: two litres left, eight glasses, ten hours to go.
+    // Noon, nothing drunk: three litres left, twelve glasses, ten hours to go.
     final DateTime? next = water.nextReminder();
     expect(next, isNotNull);
-    expect(next, DateTime(2026, 12, 31, 13, 15));
+    expect(next, DateTime(2026, 12, 31, 12, 50));
 
     // Once the target is reached there is nothing left to say.
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 12; i++) {
       await water.add();
     }
     expect(water.reachedTarget, isTrue);
