@@ -1,0 +1,102 @@
+// Typing a machine's name, on the path a keyboard actually uses.
+//
+// On a real phone the name went into a box that stayed empty: the save button
+// never lit and the sheet asked for a name that had already been typed. The
+// tests that existed before this one set the field's text directly, which is
+// the one path that cannot fail — so they were green while the member was
+// stuck. These go through the text input channel, and they check that what was
+// typed survives the sheet rebuilding around it.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_reach/features/progress/machine_sheet.dart';
+import 'package:gym_reach/models/exercise_catalog.dart';
+import 'package:gym_reach/theme/app_theme.dart';
+import 'package:gym_reach/theme/tokens.dart';
+
+Future<void> _settle(WidgetTester tester) async {
+  for (int i = 0; i < 20; i++) {
+    await tester.pump(const Duration(milliseconds: 60));
+    tester.takeException();
+  }
+}
+
+Future<void> _open(WidgetTester tester, {ValueChanged<MachineDraft?>? onDone}) async {
+  await tester.pumpWidget(TokensScope(
+    tokens: const NavyTokens(),
+    child: MaterialApp(
+      theme: buildAppTheme(const NavyTokens()),
+      home: Scaffold(
+        body: Builder(
+          builder: (BuildContext context) => Center(
+            child: TextButton(
+              key: const Key('open'),
+              onPressed: () async {
+                final MachineDraft? draft = await showMachineSheet(
+                  context,
+                  title: 'جهاز عندك',
+                );
+                onDone?.call(draft);
+              },
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ));
+  await tester.tap(find.byKey(const Key('open')));
+  await _settle(tester);
+}
+
+void main() {
+  testWidgets('a typed name reaches the button that saves it',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    MachineDraft? saved;
+    await _open(tester, onDone: (MachineDraft? d) => saved = d);
+
+    // The sheet opens with the field focused, so a keyboard is already there.
+    expect(tester.testTextInput.hasAnyClients, isTrue,
+        reason: 'the name field must be connected to the keyboard when the '
+            'sheet opens');
+
+    await tester.enterText(
+        find.byKey(const Key('machine-name')), 'جهاز الصدر');
+    await _settle(tester);
+    // The warning about a missing name is gone the moment a name exists.
+    expect(find.byKey(const Key('machine-save-why')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('machine-section-chest')));
+    await _settle(tester);
+    // Toggling a muscle rebuilds the sheet; the name must still be there.
+    expect(find.text('جهاز الصدر'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('machine-save')));
+    await _settle(tester);
+    expect(saved, isNotNull);
+    expect(saved!.name, 'جهاز الصدر');
+    expect(saved!.groups, <ExerciseGroup>[ExerciseGroup.chest]);
+  });
+
+  testWidgets('a name alone is not enough to save', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    MachineDraft? saved;
+    await _open(tester, onDone: (MachineDraft? d) => saved = d);
+
+    await tester.enterText(
+        find.byKey(const Key('machine-name')), 'جهاز الصدر');
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('machine-save')));
+    await _settle(tester);
+    expect(saved, isNull, reason: 'a machine with no muscle is not browsable');
+  });
+}

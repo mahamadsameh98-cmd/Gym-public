@@ -47,139 +47,224 @@ Future<MachineDraft?> showMachineSheet(
   bool showLoad = true,
 }) {
   final AppTokens t = TokensScope.of(context);
-  final TextEditingController typed = TextEditingController(text: name);
-  final Set<ExerciseGroup> chosen = <ExerciseGroup>{...groups};
-  LiftLoad convention = load;
-  String? photo = photoPath;
-
   return showModalBottomSheet<MachineDraft>(
     context: context,
     isScrollControlled: true,
     backgroundColor: t.surface,
-    builder: (BuildContext sheet) => StatefulBuilder(
-      builder: (BuildContext context, StateSetter setSheet) {
-        final bool ready = typed.text.trim().isNotEmpty && chosen.isNotEmpty;
-        return Padding(
-          padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewInsets.bottom),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpace.lg, AppSpace.md, AppSpace.lg, AppSpace.lg),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    builder: (BuildContext sheet) => _MachineSheet(
+      title: title,
+      name: name,
+      groups: groups,
+      load: load,
+      photoPath: photoPath,
+      exerciseId: exerciseId,
+      pickPhoto: pickPhoto,
+      showLoad: showLoad,
+    ),
+  );
+}
+
+/// The sheet as a widget with its own state.
+///
+/// It used to be a `StatefulBuilder` over a controller built outside it, and a
+/// member on a real phone typed his machine's name into a box that stayed
+/// empty: the save button never lit, the sheet said «اكتب اسم الجهاز» under a
+/// name he had already written. A controller owned by a widget's state cannot
+/// be rebuilt out from under the field, the field is focused when the sheet
+/// opens so the keyboard is already there, and every keystroke rebuilds the
+/// button from the text the field actually holds.
+class _MachineSheet extends StatefulWidget {
+  const _MachineSheet({
+    required this.title,
+    required this.name,
+    required this.groups,
+    required this.load,
+    required this.photoPath,
+    required this.exerciseId,
+    required this.pickPhoto,
+    required this.showLoad,
+  });
+
+  final String title;
+  final String name;
+  final List<ExerciseGroup> groups;
+  final LiftLoad load;
+  final String? photoPath;
+  final int? exerciseId;
+  final Future<String?> Function()? pickPhoto;
+  final bool showLoad;
+
+  @override
+  State<_MachineSheet> createState() => _MachineSheetState();
+}
+
+class _MachineSheetState extends State<_MachineSheet> {
+  late final TextEditingController _name =
+      TextEditingController(text: widget.name);
+  late final Set<ExerciseGroup> _chosen = <ExerciseGroup>{...widget.groups};
+  late LiftLoad _load = widget.load;
+  String? _photo;
+  final FocusNode _focus = FocusNode();
+  final GlobalKey _fieldKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _photo = widget.photoPath;
+    // The keyboard is asked for when the sheet opens, not when the member
+    // finds the box: a sheet that looks ready for a name and does nothing when
+    // he types is the bug this whole widget exists to prevent.
+    _focus.addListener(_keepFieldInView);
+  }
+
+  @override
+  void dispose() {
+    _focus.removeListener(_keepFieldInView);
+    _focus.dispose();
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _keepFieldInView() {
+    if (!_focus.hasFocus) {
+      return;
+    }
+    final BuildContext? ctx = _fieldKey.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 150));
+    }
+  }
+
+  bool get _ready => _name.text.trim().isNotEmpty && _chosen.isNotEmpty;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppTokens t = TokensScope.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg, AppSpace.md, AppSpace.lg, AppSpace.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(widget.title, style: AppText.label(t, size: 15)),
+              const SizedBox(height: AppSpace.sm),
+              KeyedSubtree(
+                key: _fieldKey,
+                child: TextField(
+                key: const Key('machine-name'),
+                controller: _name,
+                focusNode: _focus,
+                autofocus: true,
+                style: AppText.body(t, size: 14),
+                textDirection: TextDirection.rtl,
+                textInputAction: TextInputAction.done,
+                decoration: const InputDecoration(
+                  hintText: 'اسم الجهاز، بالعربي أو الإنجليزي',
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => setState(() {}),
+                ),
+              ),
+              const SizedBox(height: AppSpace.md),
+              Text('بيشتغل على أنهي عضلات؟ اختار واحدة على الأقل.',
+                  style: AppText.meta(t, size: 13)),
+              const SizedBox(height: AppSpace.sm),
+              Wrap(
+                spacing: AppSpace.sm,
+                runSpacing: AppSpace.sm,
                 children: <Widget>[
-                  Text(title, style: AppText.label(t, size: 15)),
-                  const SizedBox(height: AppSpace.sm),
-                  TextField(
-                    key: const Key('machine-name'),
-                    controller: typed,
-                    style: AppText.body(t, size: 14),
-                    textDirection: TextDirection.rtl,
-                    decoration: const InputDecoration(
-                      hintText: 'اسم الجهاز، بالعربي أو الإنجليزي',
+                  for (final ExerciseGroup g in ExerciseGroup.values)
+                    _Chip(
+                      key: Key('machine-section-${g.key}'),
+                      label: g.ar,
+                      on: _chosen.contains(g),
+                      onTap: () => setState(() {
+                        if (_chosen.contains(g)) {
+                          _chosen.remove(g);
+                        } else {
+                          _chosen.add(g);
+                        }
+                      }),
                     ),
-                    onChanged: (_) => setSheet(() {}),
-                  ),
-                  const SizedBox(height: AppSpace.md),
-                  Text('بيشتغل على أنهي عضلات؟ اختار واحدة على الأقل.',
-                      style: AppText.meta(t, size: 13)),
-                  const SizedBox(height: AppSpace.sm),
-                  Wrap(
-                    spacing: AppSpace.sm,
-                    runSpacing: AppSpace.sm,
-                    children: <Widget>[
-                      for (final ExerciseGroup g in ExerciseGroup.values)
-                        _Chip(
-                          key: Key('machine-section-${g.key}'),
-                          label: g.ar,
-                          on: chosen.contains(g),
-                          onTap: () => setSheet(() {
-                            if (chosen.contains(g)) {
-                              chosen.remove(g);
-                            } else {
-                              chosen.add(g);
-                            }
-                          }),
-                        ),
-                    ],
-                  ),
-                  if (showLoad) ...<Widget>[
-                    const SizedBox(height: AppSpace.md),
-                    Text('الرقم بيتقاس إزاي على الجهاز ده؟',
-                        style: AppText.meta(t, size: 13)),
-                    const SizedBox(height: AppSpace.sm),
-                    Wrap(
-                      spacing: AppSpace.sm,
-                      runSpacing: AppSpace.sm,
-                      children: <Widget>[
-                        for (final LiftLoad l in LiftLoad.values)
-                          _Chip(
-                            key: Key('machine-load-${l.name}'),
-                            label: l.short,
-                            on: convention == l,
-                            onTap: () => setSheet(() => convention = l),
-                          ),
-                      ],
-                    ),
+                ],
+              ),
+              if (widget.showLoad) ...<Widget>[
+                const SizedBox(height: AppSpace.md),
+                Text('الرقم بيتقاس إزاي على الجهاز ده؟',
+                    style: AppText.meta(t, size: 13)),
+                const SizedBox(height: AppSpace.sm),
+                Wrap(
+                  spacing: AppSpace.sm,
+                  runSpacing: AppSpace.sm,
+                  children: <Widget>[
+                    for (final LiftLoad l in LiftLoad.values)
+                      _Chip(
+                        key: Key('machine-load-${l.name}'),
+                        label: l.short,
+                        on: _load == l,
+                        onTap: () => setState(() => _load = l),
+                      ),
                   ],
-                  const SizedBox(height: AppSpace.md),
-                  Row(
-                    children: <Widget>[
-                      _photoPreview(t, photo),
-                      const SizedBox(width: AppSpace.md),
-                      Expanded(
-                        child: AppButton(
-                          key: const Key('machine-photo'),
-                          label: photo == null ? 'صوّر الجهاز' : 'غيّر الصورة',
-                          tone: AppButtonTone.outline,
-                          arrow: false,
-                          onPressed: () async {
-                            if (pickPhoto == null) {
-                              return;
-                            }
-                            final String? path = await pickPhoto();
-                            if (path != null && path.isNotEmpty) {
-                              setSheet(() => photo = path);
-                            }
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpace.lg),
-                  if (!ready)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
-                        'اكتب اسم الجهاز واختار عضلة واحدة على الأقل عشان تحفظ.',
-                        key: const Key('machine-save-why'),
-                        style: AppText.caption(t, size: 13),
-                      ),
+                ),
+              ],
+              const SizedBox(height: AppSpace.md),
+              Row(
+                children: <Widget>[
+                  _photoPreview(t, _photo),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: AppButton(
+                      key: const Key('machine-photo'),
+                      label: _photo == null ? 'صوّر الجهاز' : 'غيّر الصورة',
+                      tone: AppButtonTone.outline,
+                      arrow: false,
+                      onPressed: () async {
+                        if (widget.pickPhoto == null) {
+                          return;
+                        }
+                        final String? path = await widget.pickPhoto!();
+                        if (path != null && path.isNotEmpty && mounted) {
+                          setState(() => _photo = path);
+                        }
+                      },
                     ),
-                  AppButton(
-                    key: const Key('machine-save'),
-                    label: 'احفظ',
-                    arrow: false,
-                    onPressed: ready
-                        ? () => Navigator.of(sheet).pop(MachineDraft(
-                              name: typed.text.trim(),
-                              groups: chosen.toList(growable: false),
-                              load: convention,
-                              photoPath: photo,
-                              exerciseId: exerciseId,
-                            ))
-                        : null,
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: AppSpace.lg),
+              if (!_ready)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    'اكتب اسم الجهاز واختار عضلة واحدة على الأقل عشان تحفظ.',
+                    key: const Key('machine-save-why'),
+                    style: AppText.caption(t, size: 13),
+                  ),
+                ),
+              AppButton(
+                key: const Key('machine-save'),
+                label: 'احفظ',
+                arrow: false,
+                onPressed: _ready
+                    ? () => Navigator.of(context).pop(MachineDraft(
+                          name: _name.text.trim(),
+                          groups: _chosen.toList(growable: false),
+                          load: _load,
+                          photoPath: _photo,
+                          exerciseId: widget.exerciseId,
+                        ))
+                    : null,
+              ),
+            ],
           ),
-        );
-      },
-    ),
-  );
+        ),
+      ),
+    );
+  }
 }
 
 Widget _photoPreview(AppTokens t, String? path) {
