@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/api_client.dart';
 import 'package:gym_reach/data/gym_offer_store.dart';
+import 'package:gym_reach/data/entitlements/entitlements.dart';
 import 'package:gym_reach/data/mock_api_client.dart';
 import 'package:gym_reach/models/gym_offer.dart';
 import 'package:gym_reach/models/booking.dart';
@@ -64,6 +65,11 @@ void main() {
   test('subscribing while the offer runs charges the offered price', () async {
     await GymOfferStore().add(offer(before: 2000, after: 1500));
     final MockApiClient api = MockApiClient(latency: Duration.zero);
+    // This file is about the price an offer charges, not about who may book:
+    // the free period is a calendar window and a test that leans on it passes
+    // on the 30th and fails on the 31st. The gate itself is tested in
+    // subscription_gate_test.dart.
+    api.grant(Grant.premium);
     final GymProfile profile = await api.gymProfile('iron-house');
     final Booking booking = await api.createBooking(
       BookingRequest(
