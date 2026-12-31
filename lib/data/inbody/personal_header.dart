@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
+import 'image_size.dart';
 import 'inbody_parser.dart';
 
 /// The top of a printed InBody sheet: what the sheet says about the person,
@@ -123,17 +125,22 @@ class PersonalHeader {
     Uint8List current = prepared;
     bool cutOnce = false;
     for (int attempt = 0; attempt < 3; attempt++) {
-      final img.Image? image = img.decodeImage(current);
-      if (image == null) {
+      // The height from the header, not from a decode: the picture is about to
+      // be decoded anyway, inside the cut, and decoding it here as well put two
+      // full-size copies of a twelve-megapixel page on the thread that draws
+      // the screen.
+      final int height = imageSizeOf(current).height;
+      if (height <= 0) {
         return null;
       }
-      final int? y = cutBelow(await rowsOf(current), image.height);
+      final int? y = cutBelow(await rowsOf(current), height);
       if (y == null) {
         // Nothing personal found: sendable only if a cut already happened,
         // otherwise the block was never located and this picture stays here.
         return cutOnce ? current : null;
       }
-      final Uint8List? next = cutAt(current, y);
+      // The cut is pixels, and pixels do not belong on the UI thread.
+      final Uint8List? next = await compute(_cutAt, (current, y));
       if (next == null) {
         return null;
       }
@@ -143,3 +150,8 @@ class PersonalHeader {
     return null;
   }
 }
+
+/// [PersonalHeader.cutAt] on a background isolate: same cut, off the thread
+/// that draws the screen.
+Uint8List? _cutAt((Uint8List, int) request) =>
+    PersonalHeader.cutAt(request.$1, request.$2);

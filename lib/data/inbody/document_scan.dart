@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
 /// Turns a photograph of a sheet into something worth reading.
@@ -41,65 +42,16 @@ class DocumentScan {
     if (cacheKey != null && remembered != null && remembered.key == cacheKey) {
       return remembered.bytes;
     }
-    img.Image? source = img.decodeImage(bytes);
-    if (source == null) {
-      return bytes;
-    }
-    // One cap, and only downward. A photo wider than the cap is reduced once,
-    // at the start, and nothing after this point ever scales it back up: a
-    // downscale followed by an upscale throws detail away and then invents
-    // some back, which is the one thing a reader of small print cannot afford.
-    if (source.width > maxInputWidth) {
-      source = img.copyResize(source,
-          width: maxInputWidth, interpolation: img.Interpolation.average);
-    }
-
-    final img.Image grey = img.grayscale(source);
-    final ({int x, int y, int w, int h}) paper =
-        _findPaper(grey) ?? (x: 0, y: 0, w: grey.width, h: grey.height);
-    final img.Image cropped =
-        img.copyCrop(grey, x: paper.x, y: paper.y, width: paper.w, height: paper.h);
-
-    final double angle = _bestAngle(cropped);
-
-    // The page is only ever left as it is or shrunk to the target width. A
-    // capture narrower than the target keeps its own pixels: they are the only
-    // detail that exists.
-    final int width = math.min(targetWidth, cropped.width);
-    final img.Image scaled = width == cropped.width
-        ? cropped
-        : img.copyResize(cropped,
-            width: width, interpolation: img.Interpolation.cubic);
-
-    // The straightening happens on the scaled page, not on the full-resolution
-    // one. Rotating 12 megapixels with cubic interpolation took 12.2 seconds on
-    // a desktop; the same rotation on the 1800-pixel page takes 0.7 and the
-    // print is what the recogniser reads either way.
-    final img.Image upright = angle.abs() < 0.25
-        ? scaled
-        : img.copyRotate(scaled,
-            angle: angle, interpolation: img.Interpolation.linear);
-    // A histogram stretch, not a brightness knob: the photo is grey because it
-    // was shot in room light, and what the recogniser needs is the full range
-    // from paper to ink. The one percent at each end is ignored so a glare
-    // spot or a shadow does not set the scale.
-    // Measured on the owner's photo: the crop, the straightening and the
-    // scale-up took the read from 138 words to 180.
-    //
-    // The unsharp mask is implemented below and is NOT in the path: at amount
-    // 1.6, radius 2 and a threshold of 4 it dropped the same photo to 93
-    // words, and at 1.4 with no threshold it dropped it to 48. Every one of
-    // those counts came from tesseract, which is not the engine the phone
-    // runs, so the number to trust is the one from a real capture. The code
-    // stays because the arithmetic is right and only the parameters are
-    // unproven, and an unused private method is cheaper than losing it.
-    final img.Image contrast =
-        img.adjustColor(upright, contrast: 1.25, saturation: 0);
-    final Uint8List out = Uint8List.fromList(img.encodePng(contrast, level: 1));
+    // The pixels are somebody else's job. Decoding a twelve-megapixel photo,
+    // greying it, finding the paper, cropping, scaling and stretching its
+    // contrast is seconds of work on one thread — and on the thread that draws
+    // the screen it is the «isn't responding» dialog over a spinner that never
+    // moves. Everything below this line runs on a background isolate.
+    final Uint8List prepared = await compute(_preparePicture, bytes);
     if (cacheKey != null) {
-      _last = (key: cacheKey, bytes: out);
+      _last = (key: cacheKey, bytes: prepared);
     }
-    return out;
+    return prepared;
   }
 
   /// An unsharp mask: the picture plus the difference between itself and a
@@ -134,7 +86,7 @@ class DocumentScan {
   }
 
   /// Stretches the tones so the darkest ink is black and the paper is white.
-  img.Image _stretch(img.Image grey) {
+  static img.Image _stretch(img.Image grey) {
     final List<int> histogram = List<int>.filled(256, 0);
     for (int y = 0; y < grey.height; y += 2) {
       for (int x = 0; x < grey.width; x += 2) {
@@ -178,7 +130,7 @@ class DocumentScan {
   /// The paper in the frame: the bright, connected region, taken as the box
   /// that holds most of it. A bedsheet with a pattern in it is darker than the
   /// page, which is why brightness alone is enough to separate them.
-  ({int x, int y, int w, int h})? _findPaper(img.Image grey) {
+  static ({int x, int y, int w, int h})? _findPaper(img.Image grey) {
     final int w = grey.width;
     final int h = grey.height;
     final List<int> columnHits = List<int>.filled(w, 0);
@@ -227,7 +179,7 @@ class DocumentScan {
   /// change sharply from ink to paper, and when it is tilted they smear. So the
   /// angle with the largest variation between neighbouring row means is the
   /// angle the page was printed at.
-  double _bestAngle(img.Image grey) {
+  static double _bestAngle(img.Image grey) {
     final img.Image small = grey.width > 400
         ? img.copyResize(grey, width: 400, interpolation: img.Interpolation.average)
         : grey;
@@ -265,4 +217,64 @@ class DocumentScan {
     }
     return best;
   }
+}
+
+/// The preparation itself, on its own isolate. Same steps, same result, none of
+/// it on the thread that draws the screen.
+Uint8List _preparePicture(Uint8List bytes) {
+    img.Image? source = img.decodeImage(bytes);
+    if (source == null) {
+      return bytes;
+    }
+    // One cap, and only downward. A photo wider than the cap is reduced once,
+    // at the start, and nothing after this point ever scales it back up: a
+    // downscale followed by an upscale throws detail away and then invents
+    // some back, which is the one thing a reader of small print cannot afford.
+    if (source.width > DocumentScan.maxInputWidth) {
+      source = img.copyResize(source,
+          width: DocumentScan.maxInputWidth, interpolation: img.Interpolation.average);
+    }
+
+    final img.Image grey = img.grayscale(source);
+    final ({int x, int y, int w, int h}) paper =
+        DocumentScan._findPaper(grey) ?? (x: 0, y: 0, w: grey.width, h: grey.height);
+    final img.Image cropped =
+        img.copyCrop(grey, x: paper.x, y: paper.y, width: paper.w, height: paper.h);
+
+    final double angle = DocumentScan._bestAngle(cropped);
+
+    // The page is only ever left as it is or shrunk to the target width. A
+    // capture narrower than the target keeps its own pixels: they are the only
+    // detail that exists.
+    final int width = math.min(DocumentScan.targetWidth, cropped.width);
+    final img.Image scaled = width == cropped.width
+        ? cropped
+        : img.copyResize(cropped,
+            width: width, interpolation: img.Interpolation.cubic);
+
+    // The straightening happens on the scaled page, not on the full-resolution
+    // one. Rotating 12 megapixels with cubic interpolation took 12.2 seconds on
+    // a desktop; the same rotation on the 1800-pixel page takes 0.7 and the
+    // print is what the recogniser reads either way.
+    final img.Image upright = angle.abs() < 0.25
+        ? scaled
+        : img.copyRotate(scaled,
+            angle: angle, interpolation: img.Interpolation.linear);
+    // A histogram stretch, not a brightness knob: the photo is grey because it
+    // was shot in room light, and what the recogniser needs is the full range
+    // from paper to ink. The one percent at each end is ignored so a glare
+    // spot or a shadow does not set the scale.
+    // Measured on the owner's photo: the crop, the straightening and the
+    // scale-up took the read from 138 words to 180.
+    //
+    // The unsharp mask is implemented below and is NOT in the path: at amount
+    // 1.6, radius 2 and a threshold of 4 it dropped the same photo to 93
+    // words, and at 1.4 with no threshold it dropped it to 48. Every one of
+    // those counts came from tesseract, which is not the engine the phone
+    // runs, so the number to trust is the one from a real capture. The code
+    // stays because the arithmetic is right and only the parameters are
+    // unproven, and an unused private method is cheaper than losing it.
+    final img.Image contrast =
+        img.adjustColor(upright, contrast: 1.25, saturation: 0);
+    return Uint8List.fromList(img.encodePng(contrast, level: 1));
 }

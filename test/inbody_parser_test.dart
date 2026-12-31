@@ -74,13 +74,14 @@ Body Fat Mass 18.6 kg
     expect(bare.of(InBodyField.bodyFatPercent), 22.6);
   });
 
-  test('a bare number among several others is still only a suspect', () {
-    // A segmental row prints five numbers; none of them is a reading this
-    // parser will take on its own.
+  test('a segmental row fills the nearest number and says to check it', () {
+    // A row with a reading, a reference band and two segmental numbers. The
+    // band is not a reading, so it is dropped; what is left is three numbers,
+    // and the box takes the one beside the label — marked, because it is a
+    // choice and not a reading.
     final InBodyRead read =
         parseInBodyText('Body Fat  22.6   10.0 ~ 20.0   21.1   23.9');
-    expect(read.of(InBodyField.bodyFatPercent), isNull);
-    expect(read.suspects[InBodyField.bodyFatPercent], contains('22.6'));
+    expect(read.of(InBodyField.bodyFatPercent), 22.6);
     expect(read.toCheck, contains(InBodyField.bodyFatPercent));
   });
 
@@ -119,12 +120,13 @@ Body Fat Mass 18.6 kg
     expect(read.toCheck, contains(InBodyField.bodyFatMass));
   });
 
-  test('two numbers that both fit stay empty and show the line', () {
+  test('two numbers that both fit: the nearest one is filled, marked', () {
     // No weight to judge the row by, and both numbers are ones a fat mass
-    // could be: the app says what it saw and does not pick.
+    // could be. The box gets the number beside the label — the sheet prints the
+    // reading there and the reference further right — and says to check it.
     final InBodyRead read = parseInBodyText('Body Fat Mass 12.0 24.0');
-    expect(read.of(InBodyField.bodyFatMass), isNull);
-    expect(read.suspects[InBodyField.bodyFatMass], contains('24.0'));
+    expect(read.of(InBodyField.bodyFatMass), 12.0);
+    expect(read.toCheck, contains(InBodyField.bodyFatMass));
   });
 
   test('a label one letter off never fills a box', () {

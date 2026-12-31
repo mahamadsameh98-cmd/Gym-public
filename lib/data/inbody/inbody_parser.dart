@@ -552,6 +552,16 @@ _Pick? _valueFor(
       fill: true,
     );
   }
+  // Four or more numbers on one row is not a measurement row: a real row
+  // prints its reading and a reference band, and the bar charts on the same
+  // page print an axis of six. Nothing on a chart is the member's weight, so
+  // the row stays a suspect line and no box is filled from it.
+  if (others.length + 1 > 3) {
+    return _Pick(
+      InBodyValue(value: number, confidence: 0.6, raw: raw),
+      fill: false,
+    );
+  }
   // Two numbers on one row: the sheet prints a reading and, beside it, a
   // reference or a neighbouring column's band. Only one of them can be a
   // number this field could print — a fat mass above two thirds of the body
@@ -569,9 +579,15 @@ _Pick? _valueFor(
       fill: true,
     );
   }
+  // Nothing settles it: no number fits the field, or two of them do. The box
+  // still gets the number nearest the label — the sheet prints the reading
+  // beside its label and the reference further right — and the box says it is
+  // one to look at. An empty box he has to fill from the paper is more work
+  // than a number he corrects, and a wrong number marked «راجع الرقم» is the
+  // one kind of wrong this screen can live with: he is looking at it.
   return _Pick(
     InBodyValue(value: number, confidence: 0.6, raw: raw),
-    fill: false,
+    fill: true,
   );
 }
 
