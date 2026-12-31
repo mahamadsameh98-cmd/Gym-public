@@ -12,13 +12,26 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// The release key is a file on the machine that builds the handover APK, not
+// something in the repository: key.properties is written by the release
+// workflow just before it signs, and a checkout without it (a developer's
+// clone, the emulator run) must still be able to build. Asking for it
+// unconditionally made every Gradle build without the key fail with
+// "null cannot be cast to non-null type kotlin.String", which is what the
+// emulator run hit the moment it tried to install the app.
+val hasReleaseKey = keystorePropertiesFile.exists() &&
+    keystoreProperties["keyAlias"] != null &&
+    keystoreProperties["storeFile"] != null
+
 android {
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
         }
     }
     namespace = "com.gymreach.gym_reach"
@@ -75,7 +88,10 @@ android {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("release")
+            // With no key on the machine, the debug key is what a build
+            // that is not a handover gets. The release workflow always writes one.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             // R8 is OFF in the release build, on purpose.
             //
             // It was on by Flutter's default and its rules file was never
