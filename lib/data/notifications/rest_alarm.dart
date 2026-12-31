@@ -11,16 +11,24 @@ import '../training/rest_timer.dart';
 /// that time whether the app is in front, in the background, or closed, and
 /// with the screen locked.
 class LocalRestAlarm implements RestAlarm {
-  LocalRestAlarm({FlutterLocalNotificationsPlugin? plugin})
-      : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  LocalRestAlarm({
+    FlutterLocalNotificationsPlugin? plugin,
+    this.channelId = defaultChannelId,
+    this.channelName = 'مؤقت الراحة',
+    this.channelDescription = 'بيرن لما وقت الراحة بين الجولات يخلص.',
+    this.notificationId = 4401,
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
 
-  static const String channelId = 'gymreach_rest';
-  static const String channelName = 'مؤقت الراحة';
-  static const String channelDescription =
-      'بيرن لما وقت الراحة بين الجولات يخلص.';
-  static const int notificationId = 4401;
+  /// One channel per kind of ring: a member who silences the rest timer has
+  /// not asked to silence his water reminders.
+  final String channelId;
+  final String channelName;
+  final String channelDescription;
+  final int notificationId;
+
+  static const String defaultChannelId = 'gymreach_rest';
 
   bool _ready = false;
 
@@ -48,7 +56,7 @@ class LocalRestAlarm implements RestAlarm {
         _plugin.resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>();
     await androidPlugin?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         channelId,
         channelName,
         description: channelDescription,
@@ -72,7 +80,7 @@ class LocalRestAlarm implements RestAlarm {
         title: title,
         body: body,
         scheduledDate: tz.TZDateTime.from(when, tz.local),
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             channelId,
             channelName,
@@ -83,7 +91,7 @@ class LocalRestAlarm implements RestAlarm {
             enableVibration: true,
             category: AndroidNotificationCategory.alarm,
           ),
-          iOS: DarwinNotificationDetails(presentSound: true),
+          iOS: const DarwinNotificationDetails(presentSound: true),
         ),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );

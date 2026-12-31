@@ -82,5 +82,6 @@ void main() {
     await _settle(tester);
 
     expect(find.byKey(const Key('rest-timer-card')), findsOneWidget);
+    expect(find.byKey(const Key('water-card')), findsOneWidget);
   });
 }
