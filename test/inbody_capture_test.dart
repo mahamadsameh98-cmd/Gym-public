@@ -111,6 +111,10 @@ void main() {
     expect(readButton.onPressed, isNotNull);
     readButton.onPressed!();
     await _settle(tester);
+    // The picture leaves the phone only with his yes, so the question comes
+    // first and the confirmation screen comes after it.
+    await tester.tap(find.byKey(const Key('ai-consent-accept')));
+    await _settle(tester);
 
     expect(reader.calls, 0, reason: 'the model answered; the phone is not a second reader');
     expect(find.text('راجع الأرقام'), findsOneWidget);
@@ -186,6 +190,9 @@ void main() {
       camera.onPressed!();
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
+    await _settle(tester);
+    // The question about sending the picture comes first, then the numbers.
+    await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
     // One tap on the camera, and the numbers are on the confirmation screen.

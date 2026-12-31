@@ -236,8 +236,9 @@ void main() {
       );
 
       expect(run.reader.calls, 0);
-      expect(find.textContaining('اتأكد من الشبكة'), findsOneWidget);
-      expect(find.textContaining('اترفضت من السيرفر'), findsNothing);
+      // The reason appears on the count line and again as the model's note.
+      expect(find.textContaining('اتأكد من الشبكة'), findsWidgets);
+      expect(find.textContaining('اترفض من السيرفر'), findsNothing);
     });
   });
 }
