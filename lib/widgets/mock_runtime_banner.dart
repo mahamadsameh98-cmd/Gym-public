@@ -13,13 +13,28 @@ import '../theme/tokens.dart';
 /// next launch. Nobody looking at the screen could tell, so the screen says it
 /// until the last screen is off the mock.
 class MockRuntimeBanner extends StatelessWidget {
-  const MockRuntimeBanner({super.key, this.firebasePresent, this.onMock});
+  const MockRuntimeBanner({
+    super.key,
+    this.firebasePresent,
+    this.onMock,
+    this.memoryOnly = true,
+  });
 
   /// Injected by tests. Null means: ask Firebase whether a project is up.
   final bool? firebasePresent;
 
   /// Injected by tests. Null means: ask the client the app was given.
   final bool? onMock;
+
+  /// Whether the screen this sits on really writes to memory only.
+  ///
+  /// The banner used to ignore this and appear over every screen in the app, on
+  /// every build: a member read a red bar saying his work was not saved while
+  /// he was looking at a screen whose numbers live on the phone, or at a plan
+  /// list that comes from Firestore. A warning that is always on is a warning
+  /// nobody reads, and the one screen where it is true stops being believed.
+  /// The shell says, per tab, whether that tab's data survives.
+  final bool memoryOnly;
 
   static bool _firebase() {
     try {
@@ -32,7 +47,8 @@ class MockRuntimeBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool project = firebasePresent ?? _firebase();
-    if (!project) {
+    final bool mock = onMock ?? false;
+    if (!project || !mock || !memoryOnly) {
       return const SizedBox.shrink();
     }
     final AppTokens t = TokensScope.of(context);

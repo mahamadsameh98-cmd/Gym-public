@@ -149,6 +149,37 @@ void main() {
       expect(apiIsMock(MockApiClient(latency: Duration.zero)), isTrue);
     });
 
+    testWidgets('a screen whose data survives gets no red bar',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(TokensScope(
+        tokens: const NavyTokens(),
+        child: MaterialApp(
+          home: Scaffold(
+            body: MockRuntimeBanner(
+              firebasePresent: true,
+              onMock: true,
+              memoryOnly: false,
+            ),
+          ),
+        ),
+      ));
+      expect(find.byKey(const Key('mock-runtime-banner')), findsNothing,
+          reason: 'a red bar over a screen that saves is a bar nobody reads');
+    });
+
+    testWidgets('no bar when the client is not the mock one',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(TokensScope(
+        tokens: const NavyTokens(),
+        child: MaterialApp(
+          home: Scaffold(
+            body: MockRuntimeBanner(firebasePresent: true, onMock: false),
+          ),
+        ),
+      ));
+      expect(find.byKey(const Key('mock-runtime-banner')), findsNothing);
+    });
+
     testWidgets('stays out of the way when there is no project',
         (WidgetTester tester) async {
       await tester.pumpWidget(TokensScope(

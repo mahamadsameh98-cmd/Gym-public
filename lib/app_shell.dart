@@ -232,7 +232,13 @@ class _AppShellState extends State<AppShell> {
     return Scaffold(
       body: Column(
         children: <Widget>[
-          MockRuntimeBanner(onMock: apiIsMock(widget.api)),
+          // The tabs whose data lives only in memory get the warning; the ones
+          // whose numbers are on the device (تقدّمي, حسابك) do not, because
+          // there the warning would be false.
+          MockRuntimeBanner(
+            onMock: apiIsMock(widget.api),
+            memoryOnly: _index == 0 || _index == 2 || _index == 3,
+          ),
           Expanded(
             child: IndexedStack(
               index: _index,
