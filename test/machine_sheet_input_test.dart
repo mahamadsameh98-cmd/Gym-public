@@ -9,6 +9,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_reach/data/member_machine_store.dart';
+import 'package:gym_reach/features/progress/gym_equipment_picker_screen.dart';
 import 'package:gym_reach/features/progress/machine_sheet.dart';
 import 'package:gym_reach/models/exercise_catalog.dart';
 import 'package:gym_reach/theme/app_theme.dart';
@@ -101,4 +103,89 @@ void main() {
     await _settle(tester);
     expect(saved, isNull, reason: 'a machine with no muscle is not browsable');
   });
+
+  testWidgets('a save that fails says so instead of closing over nothing',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(TokensScope(
+      tokens: const NavyTokens(),
+      child: MaterialApp(
+        theme: buildAppTheme(const NavyTokens()),
+        home: MachinePickerScreen(
+          memberId: 'm1',
+          catalog: <CatalogExercise>[],
+          selected: const <int>{},
+          machines: _BrokenStore(),
+          onSelect: (int logId) async {},
+          pickPhoto: () async => null,
+        ),
+      ),
+    ));
+    await _settle(tester);
+
+    await tester.tap(find.byKey(const Key('machine-picker-add-own')));
+    await _settle(tester);
+    await tester.enterText(
+        find.byKey(const Key('machine-name')), 'جهاز الصدر');
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('machine-section-chest')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('machine-save')));
+    await _settle(tester);
+
+    // The sheet closed, the write threw, and the member is told — not left
+    // looking at a screen where nothing happened.
+    expect(find.textContaining('الجهاز ما اتحفظش'), findsOneWidget);
+  });
+}
+
+/// A store whose write fails, for the one path that must not be silent.
+class _BrokenStore implements MemberMachineStore {
+  @override
+  Future<List<MemberMachine>> list(String memberId) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<List<MemberMachine>> add(
+    String memberId, {
+    required String name,
+    required List<ExerciseGroup> groups,
+    LiftLoad load = LiftLoad.stack,
+    int? exerciseId,
+    String? photoPath,
+    DateTime? now,
+  }) async {
+    throw StateError('the disk said no');
+  }
+
+  @override
+  Future<List<MemberMachine>> rename(
+          String memberId, String id, String name) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<List<MemberMachine>> setGroups(
+          String memberId, String id, List<ExerciseGroup> groups) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<List<MemberMachine>> setLoad(
+          String memberId, String id, LiftLoad load) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<List<MemberMachine>> setPhoto(
+          String memberId, String id, String? path) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<List<MemberMachine>> remove(String memberId, String id) async =>
+      <MemberMachine>[];
+
+  @override
+  Future<MemberMachine?> byLogId(String memberId, int logId) async => null;
 }

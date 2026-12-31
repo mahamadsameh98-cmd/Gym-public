@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/gym_equipment_store.dart';
@@ -87,27 +88,46 @@ class _MachinePickerScreenState extends State<MachinePickerScreen> {
     if (draft == null || !mounted) {
       return;
     }
-    final List<MemberMachine> rows = await _machines.add(
-      widget.memberId,
-      name: draft.name,
-      groups: draft.groups,
-      load: draft.load,
-      photoPath: draft.photoPath,
-    );
-    final MemberMachine added = rows.firstWhere(
-      (MemberMachine m) =>
-          GymEquipment.nameKey(m.name) == GymEquipment.nameKey(draft.name),
-      orElse: () => rows.last,
-    );
-    await widget.onSelect(added.logId);
-    if (!mounted) {
-      return;
+    // A save that throws must not look like a save that worked. Everything
+    // from the write to the selection is caught, and what the member gets is a
+    // sentence with the reason, not a sheet that closes over nothing.
+    try {
+      final List<MemberMachine> rows = await _machines.add(
+        widget.memberId,
+        name: draft.name,
+        groups: draft.groups,
+        load: draft.load,
+        photoPath: draft.photoPath,
+      );
+      if (rows.isEmpty) {
+        throw StateError('the machine was not written');
+      }
+      final String wanted = GymEquipment.nameKey(draft.name);
+      final MemberMachine added = rows.firstWhere(
+        (MemberMachine m) => GymEquipment.nameKey(m.name) == wanted,
+        orElse: () => rows.last,
+      );
+      await widget.onSelect(added.logId);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _mine = rows;
+        _tracked = <int>{..._tracked, added.logId};
+      });
+      Navigator.of(context).pop();
+    } catch (e) {
+      debugPrint('Machine save failed: $e');
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('الجهاز ما اتحفظش. جرّب تاني، ولو نفس الحكاية اقفل '
+              'الصفحة وافتحها من جديد.'),
+        ),
+      );
     }
-    setState(() {
-      _mine = rows;
-      _tracked = <int>{..._tracked, added.logId};
-    });
-    Navigator.of(context).pop();
   }
 
   /// Camera or gallery, then the file is copied into the app's own folder so

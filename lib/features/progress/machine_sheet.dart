@@ -137,6 +137,32 @@ class _MachineSheetState extends State<_MachineSheet> {
 
   bool get _ready => _name.text.trim().isNotEmpty && _chosen.isNotEmpty;
 
+  /// Whether a tap on save has already been answered with what is missing.
+  bool _triedToSave = false;
+
+  void _save() {
+    final String typed = _name.text.trim();
+    if (typed.isEmpty || _chosen.isEmpty) {
+      setState(() => _triedToSave = true);
+      final String missing = typed.isEmpty && _chosen.isEmpty
+          ? 'اكتب اسم الجهاز واختار عضلة واحدة على الأقل.'
+          : (typed.isEmpty
+              ? 'اكتب اسم الجهاز الأول.'
+              : 'اختار عضلة واحدة على الأقل.');
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(content: Text(missing)),
+      );
+      return;
+    }
+    Navigator.of(context).pop(MachineDraft(
+      name: typed,
+      groups: _chosen.toList(growable: false),
+      load: _load,
+      photoPath: _photo,
+      exerciseId: widget.exerciseId,
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppTokens t = TokensScope.of(context);
@@ -236,7 +262,7 @@ class _MachineSheetState extends State<_MachineSheet> {
                 ],
               ),
               const SizedBox(height: AppSpace.lg),
-              if (!_ready)
+              if (!_ready || _triedToSave)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text(
@@ -249,15 +275,11 @@ class _MachineSheetState extends State<_MachineSheet> {
                 key: const Key('machine-save'),
                 label: 'احفظ',
                 arrow: false,
-                onPressed: _ready
-                    ? () => Navigator.of(context).pop(MachineDraft(
-                          name: _name.text.trim(),
-                          groups: _chosen.toList(growable: false),
-                          load: _load,
-                          photoPath: _photo,
-                          exerciseId: widget.exerciseId,
-                        ))
-                    : null,
+                // Always tappable, and it always answers. A disabled button
+                // that looks enabled is a button a member presses for a minute
+                // and gets nothing from: if he has not finished the form, the
+                // tap says which part is missing; if he has, it saves.
+                onPressed: _save,
               ),
             ],
           ),

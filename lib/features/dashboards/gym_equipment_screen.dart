@@ -212,18 +212,32 @@ class _GymEquipmentScreenState extends State<GymEquipmentScreen> {
     if (draft == null || !mounted) {
       return;
     }
-    final List<GymEquipment> rows = await _store.add(
-      widget.gymId,
-      name: draft.name,
-      groups: draft.groups,
-      load: draft.load,
-      exerciseId: draft.exerciseId ?? linked,
-      photoPath: draft.photoPath,
-    );
-    if (!mounted) {
-      return;
+    try {
+      final List<GymEquipment> rows = await _store.add(
+        widget.gymId,
+        name: draft.name,
+        groups: draft.groups,
+        load: draft.load,
+        exerciseId: draft.exerciseId ?? linked,
+        photoPath: draft.photoPath,
+      );
+      if (!mounted) {
+        return;
+      }
+      setState(() => _rows = rows);
+    } catch (e) {
+      // A write that throws must not look like a write that worked.
+      debugPrint('Machine save failed: $e');
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('الجهاز ما اتحفظش. جرّب تاني، ولو نفس الحكاية اقفل '
+              'الصفحة وافتحها من جديد.'),
+        ),
+      );
     }
-    setState(() => _rows = rows);
   }
 
   Future<void> _edit(GymEquipment item) async {
