@@ -103,11 +103,14 @@ void main() {
     await tester.enterText(find.byKey(const Key('machine-name')), 'جهاز');
     await _settle(tester);
 
-    final AppButtonProbe save =
-        AppButtonProbe(tester, const Key('machine-save'));
-    expect(save.enabled, isFalse,
+    // The button answers every tap now: a disabled button that looks enabled
+    // is a member pressing it and getting nothing. A tap without a section
+    // saves nothing and says which part is missing.
+    await tester.tap(find.byKey(const Key('machine-save')));
+    await _settle(tester);
+    expect(find.byKey(const Key('machine-save-why')), findsOneWidget);
+    expect(await store.list('g1'), isEmpty,
         reason: 'a machine with no section is not browsable');
-    expect(await store.list('g1'), isEmpty);
   });
 
   testWidgets('the library is still there as a shortcut',
