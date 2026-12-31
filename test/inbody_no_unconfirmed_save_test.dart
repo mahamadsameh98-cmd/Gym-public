@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/inbody/inbody_parser.dart';
+import 'package:gym_reach/data/inbody/ai_reader.dart';
 import 'package:gym_reach/data/inbody/inbody_reader.dart';
 import 'package:gym_reach/data/inbody/read_strategy.dart';
 import 'package:gym_reach/data/mock_api_client.dart';
@@ -11,6 +12,21 @@ import 'package:gym_reach/models/inbody.dart';
 import 'package:gym_reach/theme/app_theme.dart';
 import 'package:gym_reach/theme/tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// The model, answering with the read the test built. The flow asks one
+/// reader now: the phone's own recogniser is not a second opinion, it is a
+/// source of numbers nobody checked.
+class _AiReader implements InBodyAiReader {
+  _AiReader(this.result);
+
+  final InBodyRead result;
+
+  @override
+  Future<InBodyRead> read(Uint8List image) async => result;
+
+  @override
+  Future<void> close() async {}
+}
 
 class _Reader implements InBodyReader {
   @override
@@ -55,6 +71,9 @@ void main() {
           api: api,
           memberId: me,
           reader: _Reader(),
+          aiReader: _AiReader(
+            const InBodyRead(values: <InBodyField, InBodyValue>{}),
+          ),
           initialPhotoPath: '/tmp/synthetic-sheet.png',
         ),
       ),

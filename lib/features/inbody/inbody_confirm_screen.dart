@@ -34,6 +34,7 @@ class InBodyConfirmScreen extends StatefulWidget {
     this.emptyReason,
     this.aiUnavailable = false,
     this.aiNote,
+    this.onRetry,
     this.onSaved,
   });
 
@@ -59,6 +60,11 @@ class InBodyConfirmScreen extends StatefulWidget {
   /// under the count line whatever the phone's reader found, because «قرينا ٣
   /// من ١٥» with no reason is the sentence that leaves a member guessing.
   final String? aiNote;
+
+  /// Ask the model again. The screen that says «مفيش أرقام» has to be able to
+  /// do something about it, or the member types fifteen numbers because a
+  /// server was busy.
+  final VoidCallback? onRetry;
 
   /// Where to go once the member has saved. Null keeps him here with the
   /// confirmation in view.
@@ -373,6 +379,20 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
                       key: const Key('inbody-ai-note'),
                       style: AppText.meta(t, size: 12.5)
                           .copyWith(color: t.accent),
+                    ),
+                  ],
+                  if (widget.onRetry != null) ...<Widget>[
+                    const SizedBox(height: 10),
+                    AppButton(
+                      key: const Key('inbody-retry'),
+                      label: 'جرّب القراءة تاني',
+                      tone: AppButtonTone.outline,
+                      arrow: false,
+                      height: 44,
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        widget.onRetry!();
+                      },
                     ),
                   ],
                 ],

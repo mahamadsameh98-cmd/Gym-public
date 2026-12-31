@@ -178,7 +178,7 @@ void main() {
     expect(onDevice.calls, 0);
   });
 
-  testWidgets('saying no reads on the phone and never calls the model',
+  testWidgets('saying no reads nothing and never calls the model',
       (WidgetTester tester) async {
     final _OnDevice onDevice = _OnDevice(_read(<InBodyField, double>{
       InBodyField.weight: 82.4,
@@ -192,11 +192,12 @@ void main() {
     await _settle(tester);
 
     expect(model.calls, 0);
-    expect(onDevice.calls, 1);
-    expect(find.text('82.4'), findsOneWidget);
+    expect(onDevice.calls, 0, reason: 'the phone is not a second reader');
+    expect(find.text('82.4'), findsNothing);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
   });
 
-  testWidgets('a model that fails falls back to the phone',
+  testWidgets('a model that fails leaves the boxes empty and says why',
       (WidgetTester tester) async {
     final _OnDevice onDevice = _OnDevice(_read(<InBodyField, double>{
       InBodyField.weight: 82.4,
@@ -208,8 +209,10 @@ void main() {
     await _settle(tester);
 
     expect(model.calls, 1);
-    expect(onDevice.calls, 1);
-    expect(find.text('82.4'), findsOneWidget);
+    expect(onDevice.calls, 0);
+    expect(find.text('82.4'), findsNothing);
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
+    expect(find.byKey(const Key('inbody-retry')), findsOneWidget);
   });
 
   testWidgets('both readers empty says which one failed, not a blank stop',

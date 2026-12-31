@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/inbody/inbody_parser.dart';
+import 'package:gym_reach/data/inbody/ai_reader.dart';
 import 'package:gym_reach/data/inbody/inbody_reader.dart';
 import 'package:gym_reach/data/inbody/read_strategy.dart';
 import 'package:image_picker/image_picker.dart';
@@ -20,6 +21,21 @@ import 'package:gym_reach/widgets/app_button.dart';
 import 'package:gym_reach/theme/app_theme.dart';
 import 'package:gym_reach/theme/tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// The model, answering with the read the test built. The flow asks one
+/// reader now: the phone's own recogniser is not a second opinion, it is a
+/// source of numbers nobody checked.
+class _AiReader implements InBodyAiReader {
+  _AiReader(this.result);
+
+  final InBodyRead result;
+
+  @override
+  Future<InBodyRead> read(Uint8List image) async => result;
+
+  @override
+  Future<void> close() async {}
+}
 
 class _FakeReader implements InBodyReader {
   _FakeReader(this.result);
@@ -81,6 +97,9 @@ void main() {
       api: api,
       memberId: 'GR-1',
       reader: reader,
+      aiReader: _AiReader(reader.result),
+      pictureForAi: (String path) async =>
+          Uint8List.fromList(<int>[1, 2, 3]),
       initialPhotoPath: photo.path,
     )));
     await _settle(tester);
@@ -111,6 +130,9 @@ void main() {
       api: api,
       memberId: 'GR-1',
       reader: reader,
+      aiReader: _AiReader(reader.result),
+      pictureForAi: (String path) async =>
+          Uint8List.fromList(<int>[1, 2, 3]),
     )));
     await _settle(tester);
 
@@ -147,6 +169,9 @@ void main() {
       api: api,
       memberId: 'GR-1',
       reader: reader,
+      aiReader: _AiReader(reader.result),
+      pictureForAi: (String path) async =>
+          Uint8List.fromList(<int>[1, 2, 3]),
       pickPhoto: (ImageSource _) async => photo.path,
     )));
     await _settle(tester);

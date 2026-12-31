@@ -81,8 +81,8 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
-  testWidgets('no network: the model fails and the phone reads the sheet',
-      (WidgetTester tester) async {
+  testWidgets('no network: the model fails, the screen says so, and nothing '
+      'from the phone lands in a field', (WidgetTester tester) async {
     // What the phone's own recogniser gives the parser on the synthetic sheet.
     final InBodyRead onDevice = parseInBody(syntheticRows(loadSyntheticDump()));
     expect(onDevice.values[InBodyField.weight], isNotNull);
@@ -122,16 +122,18 @@ void main() {
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
-    // The request failed; the phone answered.
+    // The request failed and the phone's reader was not asked at all: a number
+    // from a reader that guesses is worse than an empty box.
     expect(model.calls, 1);
-    expect(reader.calls, 1);
-    expect(find.text('راجع الأرقام'), findsOneWidget);
-    // The weight the sheet carries, from the real parser.
-    expect(find.text('68.5'), findsOneWidget);
-    // And it is a read, not a blank form.
-    expect(find.textContaining('قرينا'), findsOneWidget);
-
-    // Saving works with no network at all: the reading is written on the phone.
+    expect(reader.calls, 0);
+    expect(find.text('68.5'), findsNothing);
+    // The screen says what happened, and offers to ask again.
+    expect(find.byKey(const Key('inbody-ai-note')), findsOneWidget);
+    expect(find.byKey(const Key('inbody-retry')), findsOneWidget);
+    // The fields are still his to fill, and saving still works with no network.
+    await tester.enterText(
+        find.byKey(const Key('inbody-field-weight')), '68.5');
+    await _settle(tester);
     final AppButton save = tester.widget<AppButton>(
       find.byKey(const Key('inbody-save')),
     );

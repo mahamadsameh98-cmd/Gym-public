@@ -8,7 +8,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../data/api_client.dart';
 import 'ai_consent_screen.dart';
 import 'inbody_read_stages.dart';
-import '../../data/inbody/read_strategy.dart';
 import '../../data/inbody/capture_quality.dart';
 import 'inbody_camera_screen.dart';
 import '../../data/inbody/image_size.dart';
@@ -271,96 +270,64 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       _error = '';
     });
 
-    // The model reads first, and the phone's own reader is what happens when it
-    // cannot. That order is the whole decision: the on-device reader has been
-    // the primary path and it reads some numbers and misses others, which is a
-    // half-filled form the member has to finish by hand. The model is asked
-    // first, the picture leaves the phone only after he agrees, and the phone's
-    // reader still answers when there is no network, when the model refuses,
-    // and when he says no.
-    InBodyRead? aiRead;
-    // Why the model came up empty, when it did: the server's refusal and a
-    // phone that could not reach it are two different sentences.
+    // One reader: the model. The phone's own recogniser used to fill what the
+    // model missed, and on a real sheet it put the weight into «الوزن
+    // المستهدف», a zero into «التحكم في العضلات», and left eleven boxes empty
+    // with a line under each one. A number from a reader that guesses is worse
+    // than an empty box: the member types it in a second, and the form never
+    // claims something he did not check. So the flow asks the model, and when
+    // the model cannot answer the screen says why and offers to ask again.
+    InBodyRead read = const InBodyRead(values: <InBodyField, InBodyValue>{});
     InBodyFailure? aiFailure;
     final InBodyAiReader? ai = _ai;
-    if (ai != null) {
+    if (ai == null) {
+      aiFailure = InBodyFailure.aiUnreachable;
+      _aiNote = 'القراءة بالذكاء الاصطناعي مش متاحة في النسخة دي.';
+    } else {
       final Uint8List? toSend = await _pictureToSend(path);
       if (!mounted) {
         return;
       }
       if (toSend == null) {
-        // Nothing that may leave the phone: the on-device reader is the answer,
-        // and the consent screen must not promise a send that will not happen.
+        aiFailure = InBodyFailure.aiUnreachable;
         debugPrint('InBody AI skipped: the personal block could not be cut');
-        _aiNote = 'الذكاء الاصطناعي ماتبعتش: مقدرناش نجهّز الصورة للبعت.';
-      } else if (await _askAboutAi()) {
+        _aiNote = 'القراءة ماتبعتتش: مقدرناش نجهّز الصورة للبعت. جرّب صورة تانية.';
+      } else if (!await _askAboutAi()) {
+        aiFailure = InBodyFailure.aiUnreachable;
+        _aiNote = 'القراءة بالذكاء الاصطناعي محتاجة موافقتك على بعت الصورة.';
+      } else {
         if (!mounted) {
           return;
         }
         setState(() => _stage = InBodyReadStage.placing);
         final InBodyRead fromModel = await _readWithAi(toSend);
         if (fromModel.values.isNotEmpty) {
-          aiRead = fromModel;
+          read = fromModel;
+          _aiNote = null;
         } else {
           aiFailure = fromModel.failure;
           _aiNote = switch (fromModel.failure) {
             InBodyFailure.aiRefused =>
-              'الذكاء الاصطناعي اترفض من السيرفر (مش مشكلة نت عندك).',
+              'الذكاء الاصطناعي اترفض من السيرفر (مش مشكلة نت عندك). جرّب تاني '
+                  'بعد شوية.',
             InBodyFailure.aiUnreachable =>
-              'الذكاء الاصطناعي ما وصلوش من التطبيق.',
-            _ => 'الذكاء الاصطناعي رد من غير أرقام مفهومة.',
+              'الذكاء الاصطناعي ما وصلوش. اتأكد من الشبكة وجرّب تاني.',
+            _ => 'الذكاء الاصطناعي رد من غير أرقام مفهومة. جرّب صورة أوضح.',
           };
         }
       }
     }
 
-    InBodyRead read;
-    if (aiRead != null) {
-      read = aiRead;
-    } else {
-      // The fallback, and the only path when there is no model at all.
-      setState(() => _stage = InBodyReadStage.reading);
-      try {
-        read = await _reader.read(path, onPass: (ReadPass pass) {
-          if (pass == ReadPass.prepared && mounted) {
-            setState(() => _stage = InBodyReadStage.secondPass);
-          }
-        });
-        // The reader has finished with the photo; what is left is deciding what
-        // its words mean, which is a different wait.
-        if (mounted) {
-          setState(() => _stage = InBodyReadStage.placing);
-        }
-        // What the reader returned decides the sentence, not the photo: no text
-        // at all and text it could not place are two different failures, and
-        // neither of them is "your picture is unclear".
-        read = read.withFailure(read.text.trim().isEmpty
-            ? InBodyFailure.noTextSeen
-            : (read.values.isEmpty
-                ? InBodyFailure.nothingPlaced
-                : InBodyFailure.none));
-      } on Exception catch (e) {
-        // The reader did not run. The member is told that in a sentence he can
-        // act on; the technical detail stays in the log and off his screen.
-        debugPrint('InBody reader failed: $e');
-        read = const InBodyRead(
-          values: <InBodyField, InBodyValue>{},
-          failure: InBodyFailure.recognizerFailed,
-        );
-      }
-    }
     if (!mounted) {
       return;
     }
     // Both readers came up empty: the screen says so in words, and the member
     // types the numbers. There is no silent stop between here and the form.
     if (read.values.isEmpty) {
-      _emptyRead = reasonForEmptyRead(read.failure, aiFailure);
+      _emptyRead = aiFailure ?? InBodyFailure.aiUnreachable;
       _aiUnavailable = aiFailure != null;
     } else {
       _emptyRead = null;
-      // The AI still failed; the numbers on screen are the phone's. The note
-      // stays, so a half-filled form says which reader filled it.
       _aiUnavailable = false;
     }
     setState(() => _stage = InBodyReadStage.saving);
@@ -476,6 +443,18 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     return jsonEncode(dump);
   }
 
+  /// Ask the model again, from the confirmation screen.
+  ///
+  /// The screen that says «مفيش أرقام» must be able to do something about it:
+  /// the sheet is in his hand, the model was busy a second ago, and typing
+  /// fifteen numbers because a queue was long is not an answer.
+  void _retryRead() {
+    if (!mounted || _reading) {
+      return;
+    }
+    _read();
+  }
+
   /// Always goes on to the confirmation screen, even with nothing read: the
   /// member types what the camera missed rather than being turned away.
   Future<void> _openConfirm(InBodyRead read) async {
@@ -492,6 +471,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
           emptyReason: _emptyRead,
           aiUnavailable: _aiUnavailable,
           aiNote: _aiNote,
+          onRetry: _retryRead,
         ),
       ),
     );
