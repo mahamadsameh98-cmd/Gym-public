@@ -68,13 +68,15 @@ void main() {
     await tester.enterText(
         find.byKey(const Key('machine-name')), 'جهاز الصدر');
     await _settle(tester);
-    // The warning about a missing name is gone the moment a name exists.
-    expect(find.byKey(const Key('machine-save-why')), findsNothing);
+    // A name without a muscle is still not saveable, and the sheet says why.
+    expect(find.byKey(const Key('machine-save-why')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('machine-section-chest')));
     await _settle(tester);
-    // Toggling a muscle rebuilds the sheet; the name must still be there.
+    // Toggling a muscle rebuilds the sheet; the name must still be there, and
+    // the warning must be gone because both halves are now filled.
     expect(find.text('جهاز الصدر'), findsOneWidget);
+    expect(find.byKey(const Key('machine-save-why')), findsNothing);
 
     await tester.tap(find.byKey(const Key('machine-save')));
     await _settle(tester);
