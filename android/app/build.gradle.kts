@@ -76,6 +76,19 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("release")
+            // The rules in android/app/proguard-rules.pro are only read when
+            // they are named here. They were not, so every line in that file —
+            // the -dontwarn lines and the -keep lines that keep the on-device
+            // recogniser's classes from being renamed — was never applied. The
+            // release build crashed on a real phone with
+            // NoClassDefFoundError for the text recogniser's options class
+            // while the debug build and every test passed, because only the
+            // release build is shrunk.
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
