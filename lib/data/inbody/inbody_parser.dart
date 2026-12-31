@@ -391,36 +391,52 @@ InBodyRead parseInBody(List<TextRow> rows) {
   // at or below that line can fill a field.
   final double? historyTop = _historyTop(tokens);
 
-  for (final MapEntry<InBodyField, List<String>> entry in _labels.entries) {
-    final InBodyField field = entry.key;
-    // Exact matches first, and a field they fill is done. A damaged label is
-    // only looked at when nothing exact was found, and then it can raise a
-    // suspect but never fill a box.
-    for (final bool exactOnly in <bool>[true, false]) {
-    for (final int start
-        in _labelStarts(tokens, entry.value, exactOnly: exactOnly)) {
-      final int end = _labelEnd(tokens, start, entry.value, exactOnly: exactOnly);
-      if (end < 0) {
-        continue;
+  // The weight first. It is the one number the other rows are checked against
+  // — fat mass and water are printed under it, never above it — so a row that
+  // prints two numbers can only be told apart once the weight is known.
+  final List<InBodyField> order = <InBodyField>[
+    InBodyField.weight,
+    for (final InBodyField field in InBodyField.values)
+      if (field != InBodyField.weight) field,
+  ];
+
+  for (final InBodyField field in order) {
+    final List<String> labels = _labels[field]!;
+    // Three passes, narrowest first. An exact label fills a box. A label the
+    // camera glued a stray letter to («EBody Fat Mass<g)») still fills one: the
+    // row is recognisably this field's, and the number is marked for review.
+    // A label that is a letter off is only a suspect — that row might be a
+    // different field altogether.
+    for (final _Match match in _Match.values) {
+      for (final int start in _labelStarts(tokens, labels, match: match)) {
+        final int end = _labelEnd(tokens, start, labels, match: match);
+        if (end < 0) {
+          continue;
+        }
+        final _Token label = tokens[end];
+        if (historyTop != null && label.box.top >= historyTop) {
+          continue;
+        }
+        final _Pick? pick = _valueFor(
+          tokens,
+          label,
+          historyTop,
+          field: field,
+          weight: found[InBodyField.weight]?.value,
+        );
+        if (pick == null) {
+          continue;
+        }
+        if (pick.fill && match != _Match.loose) {
+          found[field] = pick.value;
+        } else {
+          suspects.putIfAbsent(field, () => pick.value.raw);
+        }
+        break;
       }
-      final _Token label = tokens[end];
-      if (historyTop != null && label.box.top >= historyTop) {
-        continue;
+      if (found.containsKey(field)) {
+        break;
       }
-      final InBodyValue? value = _valueFor(tokens, label, historyTop);
-      if (value == null) {
-        continue;
-      }
-      if (value.shaky || !exactOnly) {
-        suspects.putIfAbsent(field, () => value.raw);
-      } else {
-        found[field] = value;
-      }
-      break;
-    }
-    if (found.containsKey(field)) {
-      break;
-    }
     }
   }
 
@@ -442,7 +458,13 @@ InBodyRead parseInBody(List<TextRow> rows) {
 /// camera split is joined only when the row's printed band decides it; and a
 /// number with other numbers beside it that are not the band is a suspect, not
 /// a reading.
-InBodyValue? _valueFor(List<_Token> tokens, _Token label, double? historyTop) {
+_Pick? _valueFor(
+  List<_Token> tokens,
+  _Token label,
+  double? historyTop, {
+  required InBodyField field,
+  required double? weight,
+}) {
   final double band = label.box.height <= 0 ? 6 : label.box.height * 0.34;
   final List<_Token> row = <_Token>[
     for (final _Token t in tokens)
@@ -502,28 +524,139 @@ InBodyValue? _valueFor(List<_Token> tokens, _Token label, double? historyTop) {
       if (joinedFits == plainFits) {
         return null;
       }
-      return InBodyValue(
-        value: joinedFits ? joined : number,
-        confidence: 1,
-        raw: raw,
+      return _Pick(
+        InBodyValue(
+          value: joinedFits ? joined : number,
+          confidence: 1,
+          raw: raw,
+        ),
+        fill: true,
       );
     }
   }
 
-  // Several numbers past this one, none of them the band, means the row is a
-  // chart axis or a table of columns: the read is not sure enough to fill a
-  // box, so the member sees the line and types the number.
-  int others = 0;
-  for (int i = at + 1; i < row.length; i++) {
-    if (row[i].number != null && !_inBand(row[i], bandOnRow)) {
-      others++;
+  // Every other number on the row that is not part of a printed range and not
+  // the reference band: the ones a reading could be confused with.
+  final Set<int> inRange = _rangeMembers(row);
+  final List<double> others = <double>[
+    for (int i = 0; i < row.length; i++)
+      if (i != at &&
+          !inRange.contains(i) &&
+          row[i].number != null &&
+          !_inBand(row[i], bandOnRow))
+        row[i].number!,
+  ];
+  if (others.isEmpty) {
+    return _Pick(
+      InBodyValue(value: number, confidence: 1, raw: raw),
+      fill: true,
+    );
+  }
+  // Two numbers on one row: the sheet prints a reading and, beside it, a
+  // reference or a neighbouring column's band. Only one of them can be a
+  // number this field could print — a fat mass above two thirds of the body
+  // weight is not a printed reading — and when exactly one fits, that is the
+  // reading, marked so he checks it. When none or both fit, the row is
+  // ambiguous and the member reads it off the paper.
+  final List<double> plausible = <double>[
+    if (_plausible(field, number, weight)) number,
+    for (final double other in others)
+      if (_plausible(field, other, weight)) other,
+  ];
+  if (plausible.length == 1) {
+    return _Pick(
+      InBodyValue(value: plausible.first, confidence: 0.6, raw: raw),
+      fill: true,
+    );
+  }
+  return _Pick(
+    InBodyValue(value: number, confidence: 0.6, raw: raw),
+    fill: false,
+  );
+}
+
+/// Which of a row's numbers are the ends of a printed range («55.0 ~ 72.0»).
+/// A range is a reference, never a reading, so neither end can fill a box.
+Set<int> _rangeMembers(List<_Token> row) {
+  final Set<int> members = <int>{};
+  for (int i = 0; i + 2 < row.length; i++) {
+    if (row[i].number != null &&
+        (row[i + 1].text == '~' ||
+            row[i + 1].text == '-' ||
+            row[i + 1].text == '–') &&
+        row[i + 2].number != null) {
+      members.add(i);
+      members.add(i + 2);
     }
   }
-  return InBodyValue(
-    value: number,
-    confidence: others == 0 ? 1 : 0.6,
-    raw: raw,
-  );
+  return members;
+}
+
+/// Whether a number is one this field could plausibly print on a real sheet.
+///
+/// Not a guess at the answer: a filter that throws out numbers no report would
+/// ever print in that row. It is what tells a fat mass from the reference band
+/// printed beside it, and it never invents a number — a row where nothing fits,
+/// or two things fit, still comes back empty.
+bool _plausible(InBodyField field, double n, double? weight) {
+  if (n <= 0) {
+    return false;
+  }
+  switch (field) {
+    case InBodyField.weight:
+    case InBodyField.targetWeight:
+      return n >= 20 && n <= 300;
+    case InBodyField.height:
+      return n >= 90 && n <= 250;
+    case InBodyField.age:
+      return n >= 3 && n <= 110;
+    case InBodyField.bodyFatPercent:
+      return n >= 2 && n <= 75;
+    case InBodyField.visceralFat:
+      return n >= 1 && n <= 40;
+    case InBodyField.bmi:
+      return n >= 8 && n <= 70;
+    case InBodyField.waistHip:
+      return n >= 0.4 && n <= 1.6;
+    case InBodyField.inBodyScore:
+      return n <= 100;
+    case InBodyField.bmr:
+      return n >= 500 && n <= 5000;
+    case InBodyField.fatControl:
+    case InBodyField.muscleControl:
+      return n <= 60;
+    case InBodyField.skeletalMuscle:
+      return n >= 5 && n <= 70 && (weight == null || n < weight);
+    case InBodyField.bodyWater:
+      return n >= 5 && n <= 90 && (weight == null || n <= weight);
+    case InBodyField.bodyFatMass:
+      // A body cannot be more than two thirds fat and still be a printed
+      // reading beside a weight; the number that survives that is the reading.
+      return n >= 1 && n <= 100 && (weight == null || n <= weight * 0.65);
+  }
+}
+
+/// What one row gave for one field: the number, and whether it is good enough
+/// to sit in the box (marked for review) or only under an empty one.
+class _Pick {
+  const _Pick(this.value, {required this.fill});
+
+  final InBodyValue value;
+  final bool fill;
+}
+
+/// How strictly a label has to match before its row may fill a box.
+enum _Match {
+  /// The printed words, letter for letter.
+  exact,
+
+  /// A label the camera glued a stray letter or a unit to — «EBody», «Mass<g)».
+  /// The row is still that field's, so its number may fill the box.
+  glued,
+
+  /// A label one letter off. It raises a suspect and never fills a box: the
+  /// row might belong to a different field.
+  loose,
 }
 
 bool _inBand(_Token token, (double, double)? band) {
@@ -565,10 +698,10 @@ double? _historyTop(List<_Token> tokens) {
 
 /// Where a label starts, for every place on the page it appears.
 List<int> _labelStarts(List<_Token> tokens, List<String> labels,
-    {bool exactOnly = false}) {
+    {_Match match = _Match.exact}) {
   final List<int> starts = <int>[];
   for (int i = 0; i < tokens.length; i++) {
-    if (_labelEnd(tokens, i, labels, exactOnly: exactOnly) >= 0) {
+    if (_labelEnd(tokens, i, labels, match: match) >= 0) {
       starts.add(i);
     }
   }
@@ -582,7 +715,7 @@ List<int> _labelStarts(List<_Token> tokens, List<String> labels,
 /// rather than a reading: a value placed on a label the camera damaged is a
 /// value nobody can point at.
 int _labelEnd(List<_Token> tokens, int start, List<String> labels,
-    {bool exactOnly = false}) {
+    {_Match match = _Match.exact}) {
   for (final String label in labels) {
     final List<String> words =
         label.split(' ').where((String w) => w.isNotEmpty).toList();
@@ -591,9 +724,12 @@ int _labelEnd(List<_Token> tokens, int start, List<String> labels,
     }
     bool matched = true;
     for (int k = 0; k < words.length; k++) {
-      final bool same = exactOnly
-          ? _letters(tokens[start + k].text) == _letters(words[k])
-          : _sameWord(tokens[start + k].text, words[k]);
+      final bool same = switch (match) {
+        _Match.exact =>
+          _letters(tokens[start + k].text) == _letters(words[k]),
+        _Match.glued => _gluedWord(tokens[start + k].text, words[k]),
+        _Match.loose => _sameWord(tokens[start + k].text, words[k]),
+      };
       if (!same) {
         matched = false;
         break;
@@ -658,6 +794,27 @@ bool _sameWord(String read, String wanted) {
     return false;
   }
   return _oneEditApart(a, b);
+}
+
+/// Whether the camera read [wanted] with something glued to it: a stray letter
+/// in front («EBody» for «Body»), a unit stuck on the end («Mass<g)»), or the
+/// bracket of a unit («Weight(kg)»).
+///
+/// This is a different failure from a wrong letter. The word is there, whole
+/// and in order; what the camera did was fail to break the line where the
+/// print breaks it. So the row is still this field's row, and its number may
+/// fill the box — flagged, so the member checks it.
+bool _gluedWord(String read, String wanted) {
+  final String a = _letters(read);
+  final String b = _letters(wanted);
+  if (b.length < 3 || a.length < b.length) {
+    return false;
+  }
+  final int at = a.indexOf(b);
+  if (at < 0 || at > 2) {
+    return false;
+  }
+  return a.length - b.length <= 3;
 }
 
 /// True when [a] becomes [b] with a single substitution, insertion or deletion.

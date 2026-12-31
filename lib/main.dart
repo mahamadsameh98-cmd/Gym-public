@@ -1,6 +1,4 @@
-import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 
 import 'app.dart';
@@ -22,19 +20,19 @@ Future<void> main() async {
         storageBucket: FirebaseOptionsFor.storageBucket,
       ),
     );
-    // Firebase enforces App Check on AI Logic for every project, so a request
-    // without an attestation token is refused — which is how the AI reader was
-    // failing silently. Play Integrity on a phone, the debug provider on a
-    // development build. A device that cannot attest is not a device that
-    // crashes: the app opens and the reader falls back to the phone.
-    try {
-      await FirebaseAppCheck.instance.activate(
-        androidProvider:
-            kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
-      );
-    } catch (e) {
-      debugPrint('App Check did not start: $e');
-    }
+    // App Check is not switched on here, on purpose.
+    //
+    // It was, and it is what broke the AI reader: the SDK asks Play Integrity
+    // for a token before the request, a phone that cannot answer in time (or a
+    // Play Integrity registration that is not finished in the console) turns
+    // that into a request that never leaves the device, and the reader fell
+    // back to the phone with nothing said. The project does not enforce App
+    // Check on AI Logic today — the same request from outside the app answers
+    // 200 with no token at all — so activating it buys nothing and costs the
+    // one feature that needs the network.
+    //
+    // When the project does start enforcing it, this comes back as a token
+    // that is fetched without blocking the request, not before it.
   }
   // The theme is read before the first frame: no flash of the wrong mode for
   // someone who chose light.

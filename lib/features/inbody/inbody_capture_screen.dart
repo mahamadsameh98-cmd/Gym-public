@@ -106,6 +106,12 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
   /// which of the two readers failed instead of a sentence that covers both.
   InBodyFailure? _emptyRead;
 
+  /// Whether the model was asked and could not answer. Kept beside the reason
+  /// rather than inside it: the reason says what the phone's reader did, and
+  /// this says that the second reader was not there, which is the sentence a
+  /// member needs so he knows the app is not at its best today.
+  bool _aiUnavailable = false;
+
   @override
   void initState() {
     super.initState();
@@ -336,8 +342,10 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
     // types the numbers. There is no silent stop between here and the form.
     if (read.values.isEmpty) {
       _emptyRead = reasonForEmptyRead(read.failure, aiFailure);
+      _aiUnavailable = aiFailure != null;
     } else {
       _emptyRead = null;
+      _aiUnavailable = false;
     }
     setState(() => _stage = InBodyReadStage.saving);
     // What the camera saw is kept, so a wrong number can be traced back to it
@@ -466,6 +474,7 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
           read: read,
           photoBytes: _bytes,
           emptyReason: _emptyRead,
+          aiUnavailable: _aiUnavailable,
         ),
       ),
     );

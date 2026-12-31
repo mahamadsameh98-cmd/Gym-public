@@ -32,6 +32,7 @@ class InBodyConfirmScreen extends StatefulWidget {
     required this.read,
     this.photoBytes,
     this.emptyReason,
+    this.aiUnavailable = false,
     this.onSaved,
   });
 
@@ -47,6 +48,11 @@ class InBodyConfirmScreen extends StatefulWidget {
   /// because "no words in the picture" and "the reader did not run" are two
   /// different things to say to a member.
   final InBodyFailure? emptyReason;
+
+  /// Whether the model was asked and could not answer. The line under the form
+  /// says so beside the phone's own reason, so a member is not left thinking a
+  /// blank form is the best this app can do.
+  final bool aiUnavailable;
 
   /// Where to go once the member has saved. Null keeps him here with the
   /// confirmation in view.
@@ -194,12 +200,29 @@ class _InBodyConfirmScreenState extends State<InBodyConfirmScreen> {
   /// he has to argue with.
   /// The line for this screen: the count when there is one, and the reason
   /// when there is not.
+  ///
+  /// A member who is handed a blank form is owed the whole story in one line:
+  /// what the phone's reader did, and — when it happened — that the reader that
+  /// would have finished the job was not reachable. «الذكاء الاصطناعي مش متاح
+  /// دلوقتي» is not an excuse, it is the difference between "the app cannot do
+  /// this" and "the app is not at its best right now".
   String _readLine() {
     final InBodyRead read = widget.read;
     if (read.values.isNotEmpty) {
       return readCountLine(read.values.length, InBodyField.values.length);
     }
-    switch (widget.emptyReason ?? read.failure) {
+    final InBodyFailure why = widget.emptyReason ?? read.failure;
+    final String sentence = _emptySentence(why);
+    final bool aiSaid = why == InBodyFailure.aiRefused ||
+        why == InBodyFailure.aiUnreachable;
+    if (!widget.aiUnavailable || aiSaid) {
+      return sentence;
+    }
+    return 'الذكاء الاصطناعي مش متاح دلوقتي — $sentence';
+  }
+
+  static String _emptySentence(InBodyFailure why) {
+    switch (why) {
       case InBodyFailure.noTextSeen:
         return 'القارئ ما لقاش كلام في الصورة. جرّب صورة أوضح، أو اكتب الأرقام '
             'بإيدك تحت.';

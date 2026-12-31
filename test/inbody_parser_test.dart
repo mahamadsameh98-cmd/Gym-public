@@ -100,6 +100,38 @@ Body Fat Mass 18.6 kg
     expect(read.isEmpty, isTrue);
     expect(read.toCheck.length, InBodyField.values.length);
   });
+
+  // The lines a real phone's reader produced on a real InBody270 sheet:
+  // «EBody Fat Mass<g) 60 24.0» and «755 Fat Control 14.9 kg (kg)». The words
+  // are damaged, but the row is still that field's row and the number is on it.
+  test('a label the camera glued a stray letter to still gives its number', () {
+    final InBodyRead read = parseInBodyText(
+      'Body Weight (kg) 60.6\n'
+      'EBody Fat Mass<g) 60 24.0\n'
+      '755 Fat Control 14.9 kg (kg)',
+    );
+    expect(read.of(InBodyField.weight), 60.6);
+    expect(read.of(InBodyField.fatControl), 14.9);
+    // Two numbers on the row, and only one of them can be a fat mass beside a
+    // 60.6 kg body: the band printed next to the reading is not the reading.
+    expect(read.of(InBodyField.bodyFatMass), 24.0);
+    // Filled, but flagged: the member is the one who checks it.
+    expect(read.toCheck, contains(InBodyField.bodyFatMass));
+  });
+
+  test('two numbers that both fit stay empty and show the line', () {
+    // No weight to judge the row by, and both numbers are ones a fat mass
+    // could be: the app says what it saw and does not pick.
+    final InBodyRead read = parseInBodyText('Body Fat Mass 12.0 24.0');
+    expect(read.of(InBodyField.bodyFatMass), isNull);
+    expect(read.suspects[InBodyField.bodyFatMass], contains('24.0'));
+  });
+
+  test('a label one letter off never fills a box', () {
+    final InBodyRead read = parseInBodyText('Body Fat Mase 16.8');
+    expect(read.of(InBodyField.bodyFatMass), isNull);
+    expect(read.suspects[InBodyField.bodyFatMass], isNotNull);
+  });
 }
 
 extension on InBodyRead {
@@ -329,4 +361,3 @@ List<TextRow> _rowsAt(Map<double, List<String>> rows) {
     ]));
   });
   return out;
-}

@@ -75,10 +75,16 @@ typedef InBodyAiSend = Future<String?> Function({required Uint8List image});
 /// create a second Firebase app at read time, which is what crashed the app on
 /// a real phone in 2.5.6.
 class GeminiInBodyReader implements InBodyAiReader {
-  GeminiInBodyReader({InBodyAiSend? send})
+  GeminiInBodyReader({InBodyAiSend? send, this.onFailure})
       : _send = send ?? _sendThroughFirebaseAI;
 
   final InBodyAiSend _send;
+
+  /// What the SDK actually said, when it said anything. The member never sees
+  /// it — his sentence is the failure's, not the machine's — but a device test
+  /// and a bug report need the server's own words, and this is the only place
+  /// they exist before they are turned into a sentence.
+  final void Function(Object error)? onFailure;
 
   @override
   Future<InBodyRead> read(Uint8List image) async {
@@ -89,6 +95,7 @@ class GeminiInBodyReader implements InBodyAiReader {
       // The request reached Google and Google said no. That is the one failure
       // that is not the member's network, and he is told so.
       debugPrint('InBody AI refused: $e');
+      onFailure?.call(e);
       return const InBodyRead(
         values: <InBodyField, InBodyValue>{},
         failure: InBodyFailure.aiRefused,
@@ -98,6 +105,7 @@ class GeminiInBodyReader implements InBodyAiReader {
       // device with no Play services — is a read that did not happen. It is
       // never an exception the member sees, and never a crash.
       debugPrint('InBody AI did not answer: $e');
+      onFailure?.call(e);
       return const InBodyRead(
         values: <InBodyField, InBodyValue>{},
         failure: InBodyFailure.aiUnreachable,

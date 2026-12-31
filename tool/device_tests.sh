@@ -27,6 +27,12 @@ run timeout 900 flutter test integration_test/ocr_flow_test.dart -d emulator-555
   --dart-define=FIREBASE_ACCOUNTS=false
 adb logcat -d -t 400 | tail -120 || true
 
+# The model, from inside the app, on a device: the one test that opens a real
+# socket to Google. A quota answer from Google's side is printed and does not
+# fail the run; any other refusal does.
+run timeout 900 flutter test integration_test/ai_reader_flow_test.dart -d emulator-5554
+adb logcat -d -t 400 | tail -120 || true
+
 # The database path, against the emulators on the runner.
 run timeout 900 flutter test integration_test/ads_flow_test.dart -d emulator-5554 \
   --dart-define=FIREBASE_ACCOUNTS=true \
