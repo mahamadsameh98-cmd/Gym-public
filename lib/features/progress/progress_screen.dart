@@ -20,7 +20,6 @@ import '../inbody/inbody_capture_screen.dart';
 import 'achievements_screen.dart';
 import 'body_analytics_screen.dart';
 import 'goal_questionnaire_screen.dart';
-import 'rest_timer_card.dart';
 
 /// "تقدّمي": one screen that answers "how far am I from the goal".
 ///
@@ -110,17 +109,6 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                 ),
                 StaggeredIn(index: 1, child: _goalCard(t, data)),
-                // The rest between sets, under the ring he already looks at:
-                // a timer in a separate screen is a timer he will not open with
-                // a phone in one hand.
-                StaggeredIn(
-                  index: 1,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                        AppSpace.lg, 0, AppSpace.lg, AppSpace.lg),
-                    child: RestTimerCard(memberId: data.member.id),
-                  ),
-                ),
                 StaggeredIn(index: 2, child: _sectionTitle(t, 'آخر 8 أسابيع')),
                 StaggeredIn(index: 3, child: _weekStrip(t, data)),
                 StaggeredIn(index: 4, child: _sectionTitle(t, 'أرقامك')),

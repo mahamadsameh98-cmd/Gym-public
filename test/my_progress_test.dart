@@ -59,4 +59,28 @@ void main() {
     expect(find.byKey(const Key('progress-start-workout')), findsOneWidget);
     expect(find.byKey(const Key('progress-workout-board')), findsOneWidget);
   });
+
+  testWidgets('the rest timer is on the tab the app actually opens',
+      (WidgetTester tester) async {
+    // The card was written into a screen the app never builds, and shipped
+    // without being reachable. This is the test that would have caught it: the
+    // tab the shell opens has to carry the timer.
+    tester.view.physicalSize = const Size(430, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(TokensScope(
+      tokens: const NavyTokens(),
+      child: MaterialApp(
+        theme: buildAppTheme(const NavyTokens()),
+        builder: (BuildContext _, Widget? child) =>
+            Directionality(textDirection: TextDirection.rtl, child: child!),
+        home: MyProgressScreen(api: MockApiClient(latency: Duration.zero)),
+      ),
+    ));
+    await _settle(tester);
+
+    expect(find.byKey(const Key('rest-timer-card')), findsOneWidget);
+  });
 }

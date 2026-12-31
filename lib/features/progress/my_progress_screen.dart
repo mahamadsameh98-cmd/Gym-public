@@ -26,6 +26,7 @@ import 'body_analytics_screen.dart';
 import '../../data/inbody/ai_reader.dart';
 import '../inbody/inbody_capture_screen.dart';
 import '../inbody/inbody_dashboard_screen.dart';
+import 'rest_timer_card.dart';
 
 /// «تقدّمي»: everything that is his, in the order he asked for.
 ///
@@ -124,6 +125,12 @@ class _MyProgressScreenState extends State<MyProgressScreen> {
                 // opens the camera, so a member who came to write down a goal
                 // met a photo first. The card that never needs a camera leads.
                 _goalCard(t, mine),
+                const SizedBox(height: AppSpace.lg),
+                // The rest between sets. This is the tab he opens between
+                // exercises, so the timer lives here rather than behind its own
+                // door: a phone in one hand and a bar in the other is no time
+                // to go looking for a screen.
+                RestTimerCard(memberId: mine.member.id),
                 const SizedBox(height: AppSpace.lg),
                 _bodyCard(t, mine),
                 const SizedBox(height: AppSpace.lg),
