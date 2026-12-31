@@ -19,7 +19,7 @@ import '../models/branch_edits.dart';
 import '../models/chat.dart';
 import '../models/community_group.dart';
 import 'demo_flags.dart';
-import 'community_store.dart';
+import 'community/community_source.dart';
 import '../models/gym.dart';
 import '../models/inbody.dart';
 import '../models/member.dart';
@@ -208,8 +208,22 @@ class MockApiClient implements ApiClient, GrantSource {
     }
   }
 
-  late final CommunityStore _community =
-      CommunityStore(communityAuthority, _communityEligible);
+  /// The community's documents: the server when there is one, this device
+  /// otherwise. Both use the shape the published rules read, so the demo build
+  /// and the real one are the same product.
+  late final CommunityDocs _communityDocs =
+      FirestoreCommunityDocs.tryForApp() ?? MemoryCommunityDocs();
+  late final CommunityService _community =
+      CommunityService(_communityDocs, communityAuthority, _communityEligible);
+
+  /// Every community call is a call made by somebody: no account, no group.
+  Future<T> _asCommunity<T>(Future<T> Function(GroupAuthority who) run) async {
+    final GroupAuthority? who = await communityAuthority();
+    if (who == null) {
+      throw const GroupNotice('سجّل دخول الأول.');
+    }
+    return run(who);
+  }
   final Map<String, Set<Grant>> _grantsByAccount = <String, Set<Grant>>{};
 
   @override
@@ -265,11 +279,13 @@ class MockApiClient implements ApiClient, GrantSource {
 
   @override
   Future<List<CommunityGroup>> communityGroups({String search = ''}) =>
-      _community.list(search: search);
+      _asCommunity((GroupAuthority who) => _community.list(who, search: search));
   @override
-  Future<String?> communityCreationScope() => _community.creationScope();
+  Future<String?> communityCreationScope() =>
+      _asCommunity(_community.creationScope);
   @override
-  Future<bool> canCreateCommunityGroup() => _community.canCreate();
+  Future<bool> canCreateCommunityGroup() =>
+      _asCommunity(_community.canCreate);
   @override
   Future<void> grantCommunityCreation(
       String providerId, String? scopeId) async {
@@ -283,32 +299,39 @@ class MockApiClient implements ApiClient, GrantSource {
             (invite.kind == ProviderKind.gym &&
                 !_gyms.any((g) => g.id == scopeId))))
       throw const GroupNotice('اختار مقدم خدمة معتمد ونطاق صحيح.');
-    await _community.grant(providerId, scopeId);
+    await _asCommunity(
+        (GroupAuthority who) => _community.grant(who, providerId, scopeId));
   }
 
   @override
   Future<String> createCommunityGroup(
           String name, String icon, CommunityScope scope, String scopeId) =>
-      _community.create(name, icon, scope, scopeId);
+      _asCommunity((GroupAuthority who) =>
+          _community.create(who, name, icon, scope, scopeId));
   @override
   Future<void> editCommunityGroup(String id, String name, String icon) =>
-      _community.edit(id, name, icon);
+      _asCommunity(
+          (GroupAuthority who) => _community.edit(who, id, name, icon));
   @override
   Future<void> suspendCommunityGroup(String id, bool suspend) async {
     await _requireOwner('إيقاف جروب لصاحب المنصة بس.');
-    return _community.suspend(id, suspend);
+    return _asCommunity(
+        (GroupAuthority who) => _community.suspend(who, id, suspend));
   }
   @override
-  Future<void> requestCommunityJoin(String id) => _community.request(id);
+  Future<void> requestCommunityJoin(String id) =>
+      _asCommunity((GroupAuthority who) => _community.request(who, id));
   @override
   Future<List<GroupApplicant>> communityApplicants(String id) =>
-      _community.applicants(id);
+      _asCommunity((GroupAuthority who) => _community.applicants(who, id));
   @override
   Future<void> decideCommunityJoin(String id, String memberId, bool approve) =>
-      _community.decide(id, memberId, approve);
+      _asCommunity((GroupAuthority who) =>
+          _community.decide(who, id, memberId, approve));
   @override
   Future<void> setCommunityModerator(String id, String? memberId) =>
-      _community.moderator(id, memberId);
+      _asCommunity(
+          (GroupAuthority who) => _community.moderator(who, id, memberId));
 
   final NoticeStore _noticeStore = NoticeStore();
   final StreamController<String> _noticeChanges =
@@ -3090,7 +3113,8 @@ class MockApiClient implements ApiClient, GrantSource {
     // simply not in any community yet: that is a no, not an error.
     bool inCoachCommunity = false;
     try {
-      final List<CommunityGroup> groups = await _community.list();
+      final List<CommunityGroup> groups =
+          await _asCommunity((GroupAuthority who) => _community.list(who));
       inCoachCommunity = groups.any((CommunityGroup g) =>
           g.scope == CommunityScope.coach &&
           g.scopeId == providerId &&

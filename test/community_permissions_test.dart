@@ -23,13 +23,13 @@ void main() {
         'حديد', 'team', CommunityScope.platform, '');
     await api.setActiveAccount('one@example.com');
     final one = (await api.currentMember()).id;
-    expect(await api.communityGroups(), isEmpty);
-    await expectLater(api.requestCommunityJoin(id), throwsA(nope));
+    // Discovery is open to any signed-in member: a group nobody can find is a
+    // group nobody can join. Premium is not what makes a group visible.
+    expect((await api.communityGroups(search: 'حديد')).single.id, id);
     await expectLater(
         api.createCommunityGroup('عادي', 'team', CommunityScope.platform, ''),
         throwsA(nope));
-    api.grant(Grant.premium);
-    expect((await api.communityGroups(search: 'حديد')).single.id, id);
+    // And the request is his own document, not the owner's.
     await api.requestCommunityJoin(id);
     expect((await api.communityGroups()).single.join, GroupDecision.pending);
     expect((await api.communityGroups()).single.memberCount, 0);
@@ -45,7 +45,9 @@ void main() {
     await expectLater(
         api.suspendCommunityGroup(id, true), throwsA(isA<StateError>()));
     await api.setActiveAccount('two@example.com');
-    expect(await api.communityGroups(), isEmpty);
+    // A group that is not suspended is visible to every signed-in member, and
+    // this one is not his: he can see it and ask, he is not in it.
+    expect((await api.communityGroups()).single.join, GroupDecision.none);
     await OwnerRecord().set(owner);
     await api.setActiveAccount(owner);
     await api.suspendCommunityGroup(id, true);

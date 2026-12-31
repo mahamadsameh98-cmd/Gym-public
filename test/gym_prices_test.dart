@@ -4,6 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/api_client.dart';
 import 'package:gym_reach/data/gym_prices_store.dart';
+import 'package:gym_reach/data/entitlements/entitlements.dart';
 import 'package:gym_reach/data/mock_api_client.dart';
 import 'package:gym_reach/models/booking.dart';
 import 'package:gym_reach/models/gym.dart';
@@ -19,6 +20,11 @@ void main() {
     final MockApiClient api = MockApiClient(latency: Duration.zero);
     await api.setProviderGrant(
         providerId: 'p-iron', grant: 'prices', enabled: true);
+    // What this file is about is the price a booking charges, not who may
+    // book: the free period is a calendar window, and a test that leans on it
+    // passes on the 30th and fails on the 31st. The gate itself is tested in
+    // subscription_gate_test.dart.
+    api.grant(Grant.premium);
     return api;
   }
 

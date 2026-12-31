@@ -16,6 +16,7 @@ import '../../data/inbody/inbody_parser.dart';
 import '../../data/inbody/ai_reader.dart';
 import '../../data/inbody/document_scan.dart';
 import '../../data/inbody/inbody_reader.dart';
+import '../../data/inbody/picture_bound.dart';
 import '../../data/inbody/personal_header.dart';
 import '../../data/demo_flags.dart';
 import '../../data/inbody/last_read_store.dart';
@@ -389,8 +390,10 @@ class _InBodyCaptureScreenState extends State<InBodyCaptureScreen> {
       return injected(path);
     }
     try {
-      final Uint8List prepared = await const DocumentScan()
-          .prepare(await XFile(path).readAsBytes(), cacheKey: path);
+      final Uint8List raw = await XFile(path).readAsBytes();
+      final Uint8List bounded = await boundPicture(raw);
+      final Uint8List prepared =
+          await const DocumentScan().prepare(bounded, cacheKey: path);
       return await const PersonalHeader().forSending(prepared, _reader.rowsOf);
     } catch (e) {
       debugPrint('InBody AI picture step failed: $e');

@@ -1,10 +1,9 @@
-// App Check is a doorbell, not a key.
+// The model's answer, and the two ways it can be nothing.
 //
-// The token is fetched before the request, and a phone that cannot get one must
-// still ask the model: a console registration is not something a member can fix
-// from his phone. This file proves the request goes out without the token, and
-// that the two empty answers — the server saying no, and the phone never
-// reaching it — are told apart in the sentence the member reads.
+// Nothing here initialises Firebase: the reader asks the SDK for one request on
+// the app that is already running, and every failure — a refusal, no network, a
+// token that could not be attested — is a read that did not happen, never an
+// exception the member sees and never a crash.
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -31,8 +30,7 @@ class _Reader implements InBodyReader {
 
   final InBodyRead result;
 
-  /// When set, the reader does not run at all: this is the phone's own reader
-  /// failing, which is the case where the model's story explains the form.
+  /// When set, the reader does not run at all.
   final Object? error;
   int calls = 0;
 
@@ -133,65 +131,25 @@ Future<({_Reader reader, _ThrowingModel model})> _readWithFailingModel(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
-  group('the token is a doorbell', () {
-    test('a token that cannot be had still sends the request', () async {
-      bool? sentWithAppCheck;
-      int sends = 0;
+  group('the answer', () {
+    test('numbers the model placed are the read', () async {
       final GeminiInBodyReader reader = GeminiInBodyReader(
-        appCheckToken: () async => throw Exception('App Check not registered'),
-        send: ({required bool appCheck, required Uint8List image}) async {
-          sends++;
-          sentWithAppCheck = appCheck;
-          return '{"weight": 82.4}';
-        },
+        send: ({required Uint8List image}) async => '{"weight": 82.4}',
       );
 
       final InBodyRead read =
           await reader.read(Uint8List.fromList(<int>[1, 2, 3]));
 
-      expect(sends, 1, reason: 'the request must still be made');
-      expect(sentWithAppCheck, isFalse);
       expect(read.values[InBodyField.weight]?.value, 82.4);
-    });
-
-    test('a token that comes back rides along', () async {
-      bool? sentWithAppCheck;
-      final GeminiInBodyReader reader = GeminiInBodyReader(
-        appCheckToken: () async => 'token',
-        send: ({required bool appCheck, required Uint8List image}) async {
-          sentWithAppCheck = appCheck;
-          return '{"weight": 82.4}';
-        },
-      );
-
-      await reader.read(Uint8List.fromList(<int>[1, 2, 3]));
-
-      expect(sentWithAppCheck, isTrue);
-    });
-
-    test('a token that comes back empty is no token', () async {
-      bool? sentWithAppCheck;
-      final GeminiInBodyReader reader = GeminiInBodyReader(
-        appCheckToken: () async => null,
-        send: ({required bool appCheck, required Uint8List image}) async {
-          sentWithAppCheck = appCheck;
-          return '{"weight": 82.4}';
-        },
-      );
-
-      await reader.read(Uint8List.fromList(<int>[1, 2, 3]));
-
-      expect(sentWithAppCheck, isFalse);
+      expect(read.failure, InBodyFailure.none);
     });
   });
 
   group('two empty answers, two sentences', () {
     test('the server saying no is aiRefused, not a network story', () async {
       final GeminiInBodyReader reader = GeminiInBodyReader(
-        appCheckToken: () async => null,
-        send: ({required bool appCheck, required Uint8List image}) async {
-          throw FirebaseAIException('PERMISSION_DENIED');
-        },
+        send: ({required Uint8List image}) async =>
+            throw FirebaseAIException('PERMISSION_DENIED'),
       );
 
       final InBodyRead read =
@@ -203,10 +161,24 @@ void main() {
 
     test('no route to the model is aiUnreachable', () async {
       final GeminiInBodyReader reader = GeminiInBodyReader(
-        appCheckToken: () async => null,
-        send: ({required bool appCheck, required Uint8List image}) async {
-          throw const SocketException('no network');
-        },
+        send: ({required Uint8List image}) async =>
+            throw const SocketException('no network'),
+      );
+
+      final InBodyRead read =
+          await reader.read(Uint8List.fromList(<int>[1, 2, 3]));
+
+      expect(read.values, isEmpty);
+      expect(read.failure, InBodyFailure.aiUnreachable);
+    });
+
+    test('an App Check failure is a read that did not happen, not a crash',
+        () async {
+      // What the SDK throws when the token cannot be had: an ordinary
+      // exception, and the reader answers with a sentence instead of dying.
+      final GeminiInBodyReader reader = GeminiInBodyReader(
+        send: ({required Uint8List image}) async =>
+            throw Exception('App Check token unavailable'),
       );
 
       final InBodyRead read =
@@ -221,14 +193,11 @@ void main() {
         reasonForEmptyRead(InBodyFailure.noTextSeen, InBodyFailure.aiRefused),
         InBodyFailure.aiRefused,
       );
-      // The phone's own reader ran and found nothing: that sentence is better
-      // than a network story about a model that was never the problem.
       expect(
         reasonForEmptyRead(
             InBodyFailure.noTextSeen, InBodyFailure.aiUnreachable),
         InBodyFailure.noTextSeen,
       );
-      // The phone's reader did not run either: the model's story explains it.
       expect(
         reasonForEmptyRead(
             InBodyFailure.recognizerFailed, InBodyFailure.aiUnreachable),

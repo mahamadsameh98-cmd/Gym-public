@@ -19,8 +19,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../models/inbody.dart';
@@ -65,30 +63,27 @@ Schema get inBodyAiSchema => Schema.object(
 /// The token App Check hands out, or an exception when it cannot hand one out.
 typedef InBodyAppCheckToken = Future<String?> Function();
 
-/// The request that carries the picture, and whether it carries an App Check
-/// token with it. Injected so a test can prove the request goes without one.
-typedef InBodyAiSend = Future<String?> Function({
-  required bool appCheck,
-  required Uint8List image,
-});
+/// The request that carries the picture. Injected so a test can prove what the
+/// reader does with an answer and with a failure, without a network.
+typedef InBodyAiSend = Future<String?> Function({required Uint8List image});
 
 /// The real reader, over Firebase AI Logic.
+///
+/// Nothing here initialises Firebase and nothing here fetches a token: the
+/// SDK asks for the App Check token itself, on the app that is already running,
+/// and a request that cannot be attested fails as a request — it does not
+/// create a second Firebase app at read time, which is what crashed the app on
+/// a real phone in 2.5.6.
 class GeminiInBodyReader implements InBodyAiReader {
-  GeminiInBodyReader({InBodyAppCheckToken? appCheckToken, InBodyAiSend? send})
-      : _appCheckToken = appCheckToken ?? _deviceAppCheckToken,
-        _send = send ?? _sendThroughFirebaseAI;
+  GeminiInBodyReader({InBodyAiSend? send})
+      : _send = send ?? _sendThroughFirebaseAI;
 
-  final InBodyAppCheckToken _appCheckToken;
   final InBodyAiSend _send;
 
   @override
   Future<InBodyRead> read(Uint8List image) async {
-    // The token is asked for here, outside the request, and its failure is
-    // caught here: the model is asked either way. A device that cannot attest
-    // is a device with no doorbell, not a device that may not ask.
-    final bool withAppCheck = await _appCheckAnswers();
     try {
-      final String? text = await _send(appCheck: withAppCheck, image: image);
+      final String? text = await _send(image: image);
       return readAiAnswer(text ?? '');
     } on FirebaseAIException catch (e) {
       // The request reached Google and Google said no. That is the one failure
@@ -99,6 +94,9 @@ class GeminiInBodyReader implements InBodyAiReader {
         failure: InBodyFailure.aiRefused,
       );
     } catch (e) {
+      // Anything else — no network, a token that could not be attested, a
+      // device with no Play services — is a read that did not happen. It is
+      // never an exception the member sees, and never a crash.
       debugPrint('InBody AI did not answer: $e');
       return const InBodyRead(
         values: <InBodyField, InBodyValue>{},
@@ -107,53 +105,13 @@ class GeminiInBodyReader implements InBodyAiReader {
     }
   }
 
-  /// Whether App Check can hand out a token right now.
-  ///
-  /// False is not an error the member hears about: it only decides whether the
-  /// request carries the token.
-  Future<bool> _appCheckAnswers() async {
-    try {
-      final String? token = await _appCheckToken();
-      return token != null && token.isNotEmpty;
-    } catch (e) {
-      debugPrint('App Check token unavailable: $e');
-      return false;
-    }
-  }
-
   @override
   Future<void> close() async {}
 }
 
-/// The App Check token as the phone hands it out.
-Future<String?> _deviceAppCheckToken() => FirebaseAppCheck.instance.getToken();
-
-/// A second Firebase app for the request that goes out without App Check.
-///
-/// It is the same project and the same key: the only thing it lacks is the App
-/// Check service, which is what makes the SDK send the request without a token.
-const String _bareAppName = 'gymreach-ai-no-appcheck';
-
-Future<FirebaseApp> _appWithoutAppCheck() async {
-  try {
-    return Firebase.app(_bareAppName);
-  } catch (_) {
-    return Firebase.initializeApp(
-      name: _bareAppName,
-      options: Firebase.app().options,
-    );
-  }
-}
-
 /// The request itself, through Firebase AI Logic.
-Future<String?> _sendThroughFirebaseAI({
-  required bool appCheck,
-  required Uint8List image,
-}) async {
-  final FirebaseAI ai = appCheck
-      ? FirebaseAI.googleAI()
-      : FirebaseAI.googleAI(app: await _appWithoutAppCheck());
-  final GenerativeModel model = ai.generativeModel(
+Future<String?> _sendThroughFirebaseAI({required Uint8List image}) async {
+  final GenerativeModel model = FirebaseAI.googleAI().generativeModel(
     model: inBodyAiModel,
     generationConfig: GenerationConfig(
       responseMimeType: 'application/json',
