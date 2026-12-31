@@ -126,7 +126,7 @@ void main() {
   testWidgets('a non-owner sees no admin block at all', (tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final MockApiClient api = MockApiClient(latency: Duration.zero);
-    await OwnerRecord().set('member@example.com');
+    await OwnerRecord().set('owner@example.com');
     await api.setActiveAccount('member@example.com', name: 'محمد');
     final MockAuthService auth = await _signedInAs('member@example.com');
     tester.view.physicalSize = const Size(430, 2600);

@@ -188,10 +188,17 @@ void main() {
     // off disk, which is what the screen does before it starts reading it.
     await tester.runAsync(() async {
       camera.onPressed!();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await _settle(tester);
     // The question about sending the picture comes first, then the numbers.
+    for (int i = 0;
+        i < 10 && find.byKey(const Key('ai-consent-accept')).evaluate().isEmpty;
+        i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('ai-consent-accept')), findsOneWidget,
+        reason: 'the picture leaves the phone only after he says yes');
     await tester.tap(find.byKey(const Key('ai-consent-accept')));
     await _settle(tester);
 
