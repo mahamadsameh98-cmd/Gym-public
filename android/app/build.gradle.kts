@@ -57,31 +57,6 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
-        // One architecture, and only one. The build already targets arm64, so
-        // the Dart engine and the app's own code are arm64 only; what was left
-        // in the package was four JNI libraries that dependencies ship for
-        // every ABI. On a 32-bit phone that is worse than no APK at all: the
-        // package installs, because the package manager sees native libraries
-        // it recognises, and then dies at startup because there is no engine
-        // for its architecture. Filtering the ABIs here makes the package say
-        // what it is.
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
-    }
-
-    // The filter above is not enough on its own: Flutter's Gradle plugin sets
-    // abiFilters from --target-platform, and the libraries that still reached
-    // the package are AAR-provided JNI libs for the other ABIs. Packaging
-    // excludes are the rule that strips them.
-    packaging {
-        jniLibs {
-            excludes += listOf(
-                "lib/armeabi-v7a/**",
-                "lib/x86/**",
-                "lib/x86_64/**",
-            )
-        }
     }
 
     buildTypes {
@@ -109,6 +84,21 @@ android {
             // dex is checked for the classes every library looks up by name.
             isMinifyEnabled = false
             isShrinkResources = false
+
+            // One architecture, and only one, in the handover build.
+            //
+            // This used to sit in defaultConfig, which meant the debug build
+            // was arm64-only too — and an arm64-only APK on an x86_64 emulator
+            // installs (the package manager sees native libraries it knows) and
+            // then dies at startup, which is exactly what the device job saw:
+            // "0 tests passed. Error waiting for a debug connection: The log
+            // reader stopped unexpectedly". The emulator is how a release-only
+            // crash is supposed to be caught, so the device build has to carry
+            // the device's own architecture.
+            ndk {
+                abiFilters.clear()
+                abiFilters += listOf("arm64-v8a")
+            }
         }
     }
 }
@@ -116,6 +106,18 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// The ABI filter above is not enough on its own: Flutter's Gradle plugin sets
+// abiFilters from --target-platform, and the libraries that still reached the
+// package are AAR-provided JNI libs for the other ABIs. Stripping them is a
+// release rule: on the debug build the emulator needs its own architecture.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(
+            listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+        )
     }
 }
 
