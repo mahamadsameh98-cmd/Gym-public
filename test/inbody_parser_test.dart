@@ -361,3 +361,4 @@ List<TextRow> _rowsAt(Map<double, List<String>> rows) {
     ]));
   });
   return out;
+}
