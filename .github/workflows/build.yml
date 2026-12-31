@@ -147,7 +147,11 @@ jobs:
           text = re.sub(r'signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)',
                         'signingConfig = signingConfigs.getByName("release")', text)
           open(path, 'w').write(text)
-          if 'getByName("release")' not in text:
+          # The app's own build file may pick the release config conditionally
+          # (findByName("release") ?: getByName("debug")), which is how a
+          # checkout with no key still builds. Either spelling is the release
+          # config being used, and this run wrote the key a few lines above.
+          if 'getByName("release")' not in text and 'findByName("release")' not in text:
               sys.exit('signing config was not switched to release')
           print('signing config: release')
           PYEOF

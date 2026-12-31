@@ -20,7 +20,7 @@ jobs:
   emulator:
     name: Ads flow on an Android device
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -139,8 +139,12 @@ jobs:
             adb devices
             # The crash that reached the member eight times: the app opens, and
             # the on-device recogniser reads a sheet. Both happen on the device.
-            flutter test integration_test/ocr_flow_test.dart -d emulator-5554
+            # A test that hangs must fail the build, not eat the job: the
+            # first attempt sat silent for half an hour after the APK installed.
+            flutter test integration_test/ocr_flow_test.dart -d emulator-5554 \
+              --timeout 240s
             flutter test integration_test/ads_flow_test.dart -d emulator-5554 \
+              --timeout 240s \
               --dart-define=EMULATOR_HOST=10.0.2.2 \
               --dart-define=FIRESTORE_PORT=8181 \
               --dart-define=AUTH_PORT=9199

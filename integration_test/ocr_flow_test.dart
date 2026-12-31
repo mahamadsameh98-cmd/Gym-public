@@ -18,7 +18,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_reach/data/inbody/inbody_parser.dart';
 import 'package:gym_reach/data/inbody/inbody_reader.dart';
-import 'package:gym_reach/main.dart' as app;
+import 'package:gym_reach/app.dart';
+import 'package:gym_reach/data/theme_store.dart';
 import 'package:integration_test/integration_test.dart';
 
 Future<String> _syntheticSheet(Directory dir) async {
@@ -61,8 +62,13 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('the app opens on the device', (WidgetTester tester) async {
-    await app.main();
-    // The first frames: a splash, then whatever the device's own record says.
+    // The app's own widget tree, not main(): main() also starts Firebase and
+    // asks Play Integrity for an attestation, and on an emulator that ask has
+    // nothing to attest to. This is the check that the app builds and draws on
+    // Android; the Firebase path is the ads flow's job, against the emulators.
+    await tester.pumpWidget(
+      GymReachApp(themeStore: PrefsThemeStore(), startDark: false),
+    );
     for (int i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 250));
       if (tester.takeException() != null) {
