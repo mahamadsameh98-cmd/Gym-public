@@ -12,6 +12,13 @@ build/
 *.log
 
 # Android build output and local signing material
+#
+# The signing key is never in this repo. It went in once as
+# android-signing/upload-keystore.b64 with its passwords beside it, and the repo
+# is public, so that key was downloadable by anyone. CI reads the key from
+# Actions secrets and tool/local_release.sh reads it from outside the checkout.
+/android-signing/
+*.b64
 android/.gradle/
 android/local.properties
 android/key.properties

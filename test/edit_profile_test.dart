@@ -71,7 +71,7 @@ void main() {
 
     final Session first = await auth.signUp(
       name: 'محمد',
-      email: 'old@gmail.com',
+      email: 'old@example.com',
       password: 'password123',
       city: 'القاهرة',
       area: 'المعادي',
@@ -83,26 +83,26 @@ void main() {
 
     // The screen saves the name first, then moves the address carrying it.
     final Session moved =
-        await auth.changeEmail(' New@Gmail.com ', name: 'محمد سامح');
-    expect(moved.email, 'new@gmail.com');
+        await auth.changeEmail(' New@Example.com ', name: 'محمد سامح');
+    expect(moved.email, 'new@example.com');
     expect(moved.name, 'محمد سامح');
 
     // The old address is no longer a way in.
     await auth.signOut();
     await expectLater(
-      auth.signIn(email: 'old@gmail.com', password: 'password123'),
+      auth.signIn(email: 'old@example.com', password: 'password123'),
       throwsA(isA<AuthFailure>()),
     );
     // The new one is, with the password he already had.
     final Session back =
-        await auth.signIn(email: 'new@gmail.com', password: 'password123');
-    expect(back.email, 'new@gmail.com');
+        await auth.signIn(email: 'new@example.com', password: 'password123');
+    expect(back.email, 'new@example.com');
 
     // The new account starts empty; the old record is still on the device.
     await api.setActiveAccount(back.email, name: back.name);
     final Member fresh = await api.currentMember();
     expect(fresh.area, '');
-    await api.setActiveAccount('old@gmail.com');
+    await api.setActiveAccount('old@example.com');
     final Member kept = await api.currentMember();
     expect(kept.area, 'التجمع الخامس');
   });

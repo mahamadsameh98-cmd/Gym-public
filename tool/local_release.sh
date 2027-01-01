@@ -10,8 +10,10 @@
 # refuses to install over the previous build.
 #
 # This script is that list, runnable on a laptop. It prints no secret: the
-# keystore and its passwords are read from android-signing/, which is already in
-# the repo, and nothing is echoed but the checks.
+# keystore and its passwords are read from a directory outside the repo,
+# ${GYMREACH_KEYSTORE_DIR:-$HOME/.gymreach-signing}, and nothing is echoed but
+# the checks. They used to live in android-signing/ inside the repo, which put
+# a working signing key in a public repository; that key is retired.
 #
 #   tool/local_release.sh --check   # everything except the build
 #   tool/local_release.sh           # the build too
@@ -89,14 +91,15 @@ print('   manifest rewritten by this run' if changed else '   manifest already a
 PY
 
 say "== the signing material"
-[ -f android-signing/key.properties ] || fail 'android-signing/key.properties is missing'
-[ -f android-signing/upload-keystore.b64 ] || fail 'android-signing/upload-keystore.b64 is missing'
-STORE="$(sed -n 's/^storeFile=//p' android-signing/key.properties)"
+KEYS="${GYMREACH_KEYSTORE_DIR:-$HOME/.gymreach-signing}"
+[ -f "$KEYS/key.properties" ] || fail "key.properties is missing from $KEYS"
+[ -f "$KEYS/upload-keystore.b64" ] || fail "upload-keystore.b64 is missing from $KEYS"
+STORE="$(sed -n 's/^storeFile=//p' "$KEYS/key.properties")"
 [ -n "$STORE" ] || fail 'key.properties names no storeFile'
-base64 -d android-signing/upload-keystore.b64 > "android/app/$(basename "$STORE")"
+base64 -d "$KEYS/upload-keystore.b64" > "android/app/$(basename "$STORE")"
 head -c 4 "android/app/$(basename "$STORE")" | od -An -tx1 | grep -q 'fe ed fe ed\|30 82' \
   || fail 'the decoded keystore is not a keystore'
-cp android-signing/key.properties android/key.properties
+cp "$KEYS/key.properties" android/key.properties
 say "   keystore decoded to android/app/$(basename "$STORE"), key.properties in place"
 
 # The workflow deletes both at the end of its job, and so does this: a copy of

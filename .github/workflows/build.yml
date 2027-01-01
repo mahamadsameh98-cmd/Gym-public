@@ -75,6 +75,90 @@ jobs:
         # Infos and warnings are noise here; a real error still fails the job.
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
+      - name: No signing material in the tree
+        # The key was in this public repo for four days: android-signing/ held
+        # the keystore as base64 and its passwords in plain text. This step is
+        # the thing that should have caught it, and now does.
+        run: |
+          set -euo pipefail
+          tracked="$(git ls-files | grep -Ei '(^|/)(android-signing|\.?key\.properties|upload-keystore|[^/]*\.(jks|keystore|b64))$' || true)"
+          if [ -n "$tracked" ]; then
+            echo "signing material is tracked in this repo:"
+            echo "$tracked"
+            exit 1
+          fi
+          leaked="$(git grep -nE '^[[:space:]]*(storePassword|keyPassword)=' -- . || true)"
+          if [ -n "$leaked" ]; then
+            echo "a keystore password is written in a tracked file:"
+            echo "$leaked"
+            exit 1
+          fi
+          echo "no signing material in the tree"
+
+      - name: No personal contact details in the source
+        # The member's phone number reached this public repo through the same
+        # manual step that put the keystore here, and nothing stopped it. A
+        # number or a real mailbox in a tracked source file is a leak the
+        # moment it is pushed, so the build refuses it here.
+        #
+        # Test numbers are obvious fakes: a run of three identical digits, a
+        # run of four counting up or down, or a number built from doubled
+        # pairs. Mailboxes must sit on
+        # example.com, .test, .local, .invalid or one of the product's own
+        # domains. Anything else stops the build with the file and line.
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import re, subprocess, sys
+
+          PATHS = ['lib', 'test', 'integration_test', 'tool']
+          PHONE = re.compile(r'(?<![0-9])(?:\+?20|0020)?0?(1[0125][0-9]{8})(?![0-9])')
+          MAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+          OK_DOMAIN = re.compile(r'@(example\.(com|org|net)|[a-z0-9.-]+\.(test|local|invalid)|'
+                                 r'gymreach\.app|pulsegym\.app|powergym\.app)$', re.I)
+          FAKE_RUNS = set()
+          for i in range(10):
+              FAKE_RUNS.add(str(i) * 3)
+
+          def obvious_fake(digits):
+              if len(set(digits)) == 1:
+                  return True
+              tail = digits[-8:]
+              if all(tail[i] == tail[i + 1] for i in range(0, len(tail), 2)):
+                  return True
+              if any(run in digits for run in FAKE_RUNS):
+                  return True
+              seq = digits
+              for start in range(len(seq) - 3):
+                  chunk = seq[start:start + 4]
+                  if all(int(chunk[i + 1]) - int(chunk[i]) == 1 for i in range(3)):
+                      return True
+                  if all(int(chunk[i]) - int(chunk[i + 1]) == 1 for i in range(3)):
+                      return True
+              return False
+
+          files = subprocess.run(['git', 'ls-files', '--'] + PATHS,
+                                 capture_output=True, text=True, check=True).stdout.split()
+          bad = []
+          for path in files:
+              try:
+                  text = open(path, encoding='utf-8').read()
+              except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
+                  continue
+              for m in PHONE.finditer(text):
+                  if not obvious_fake(m.group(1)):
+                      bad.append('%s:%d: a phone number' % (path, text[:m.start()].count('\n') + 1))
+              for m in MAIL.finditer(text):
+                  if not OK_DOMAIN.search(m.group(0)):
+                      bad.append('%s:%d: a mailbox that is not a placeholder' % (
+                          path, text[:m.start()].count('\n') + 1))
+          if bad:
+              print('personal contact details in the source:')
+              print('\n'.join(sorted(set(bad))))
+              sys.exit(1)
+          print('no phone numbers or real mailboxes in the source')
+          PYEOF
+
       - name: The release is on the real accounts
         # A build that ships with the device's own account store locks a paying
         # member out of an account that exists on the server, and no screen can
@@ -112,13 +196,21 @@ jobs:
         # owner record and the readings with it. One fixed key makes every build
         # an in-place update.
         #
-        # The key sits in the repo as base64 because the token that drives these
-        # builds cannot write Actions secrets. The repo is private, and this is
-        # the app's own upload key: nothing else signs with it.
+        # The key comes from the repository's Actions secrets, never from the
+        # tree. It used to sit in android-signing/ as base64 with its passwords
+        # in plain text, on the belief that this repo was private; it is public,
+        # so that key was downloadable by anyone and had to be replaced.
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
         run: |
           set -euo pipefail
-          base64 -d android-signing/upload-keystore.b64 > android/app/upload-keystore.jks
-          cp android-signing/key.properties android/key.properties
+          if [ -z "${KEYSTORE_B64:-}" ] || [ -z "${KEY_PROPERTIES:-}" ]; then
+            echo "The signing secrets are not set on this repository." >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
+          printf '%s\n' "$KEY_PROPERTIES" > android/key.properties
           python3 - <<'PYEOF'
           import re, sys
           path = 'android/app/build.gradle.kts'
@@ -542,8 +634,8 @@ jobs:
         # caught even before anything is built with it.
         run: |
           set -euo pipefail
-          EXPECTED_KEYSTORE=cb73acb7433eb2fbbb4e98ede439a4c7fa8b8a4f60b123b51441af298d0871c0
-          ACTUAL_KEYSTORE="$(sha256sum android-signing/upload-keystore.b64 | cut -d' ' -f1)"
+          EXPECTED_KEYSTORE=a75fff830feea3855f8f6fdfe8142673740a40ee2752b053e41bee6f10a8d500
+          ACTUAL_KEYSTORE="$(sha256sum android/app/upload-keystore.jks | cut -d' ' -f1)"
           if [ "$ACTUAL_KEYSTORE" != "$EXPECTED_KEYSTORE" ]; then
             echo "The keystore in the repo is not the one this build is pinned to."
             exit 1
@@ -551,7 +643,7 @@ jobs:
           APK="$(ls dist/*-arm64-release.apk | head -n 1)"
           APK="$APK" python3 - <<'PYEOF'
           import os, struct, subprocess, sys
-          expected = '02:EF:5B:C4:31:CD:B1:87:96:93:5D:8C:9C:A6:7D:5F:18:0A:47:B5:E5:A9:CF:2C:02:60:DB:4F:91:55:4F:BB'
+          expected = 'CA:AE:EE:80:EA:71:8F:02:A5:BA:CB:0A:04:39:55:51:66:D3:F0:EA:E8:38:10:44:01:F4:02:6E:7E:AB:E7:6C'
           data = open(os.environ['APK'], 'rb').read()
           magic = data.find(b'APK Sig Block 42')
           if magic < 0:

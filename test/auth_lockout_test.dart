@@ -64,7 +64,7 @@ void main() {
     // the address is not a credential on its own.
     await expectLater(
       auth.signIn(
-        email: 'member@Gmail.com',
+        email: 'member@Example.com',
         password: 'password123',
       ),
       throwsA(isA<AuthFailure>()),
@@ -74,7 +74,7 @@ void main() {
     // it with any password was the platform owner.
     final Session made = await auth.signUp(
       name: 'محمد',
-      email: 'member@Gmail.com',
+      email: 'member@Example.com',
       password: 'password123',
       city: 'القاهرة',
       area: 'المعادي',

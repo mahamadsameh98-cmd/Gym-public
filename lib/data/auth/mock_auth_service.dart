@@ -284,7 +284,7 @@ class MockAuthService implements AuthService {
     // app can be walked without a Google Cloud project. It is a member, never
     // the owner: nothing about an address or a provider grants that role.
     final Session session = _sessionFor(
-      'mohamed.sameh@gmail.com',
+      'member@gymreach.app',
       name: seed.name,
       memberId: seed.memberId,
     );

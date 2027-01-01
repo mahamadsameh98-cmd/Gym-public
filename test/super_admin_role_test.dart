@@ -32,7 +32,7 @@ void main() {
     await auth.signOut();
     await auth.signUp(
         name: 'آخر',
-        email: 'someone.else@gmail.com',
+        email: 'someone.else@example.com',
         password: 'pass-123456',
         city: 'القاهرة',
         area: 'المعادي');
