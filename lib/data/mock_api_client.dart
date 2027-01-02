@@ -79,6 +79,8 @@ import 'gym_offer_store.dart';
 import 'gym_rating_store.dart';
 import 'platform_fees_store.dart';
 import 'firestore_membership_reader.dart';
+import 'training/firestore_gym_visit_store.dart';
+import 'training/gym_visit_store.dart';
 import 'subscription_store.dart';
 import 'owner/owner_record.dart';
 import 'branch_edits_store.dart';
@@ -142,11 +144,13 @@ class MockApiClient implements ApiClient, GrantSource {
     DeviceLocation? deviceLocation,
     GymPlansSource? plansSource,
     FirestoreMembershipReader? membershipReader,
+    GymVisitStore? visitStore,
     BookingsSource? bookingsSource,
   })  : _latency = latency,
         _plansSource = plansSource,
         _membershipReader =
             membershipReader ?? FirestoreMembershipReader.tryForApp(),
+        _visitStore = visitStore ?? FirestoreGymVisitStore.tryForApp(),
         _bookingsSource = bookingsSource,
         _ownerRecord = ownerRecord ?? OwnerRecord(),
         _deviceLocation = deviceLocation ?? const NoDeviceLocation(),
@@ -174,6 +178,10 @@ class MockApiClient implements ApiClient, GrantSource {
   /// Where the member's membership is read from. Null keeps this phone's copy,
   /// which is what a build with no database shows.
   final FirestoreMembershipReader? _membershipReader;
+
+  /// Where a check-in is written so it outlives this phone. Null keeps visits
+  /// on the device, which is what a build with no database does.
+  final GymVisitStore? _visitStore;
 
   /// Where the member's bookings are written and read. Null keeps them on the
   /// device, which is what a build with no database has.
@@ -4968,6 +4976,14 @@ class MockApiClient implements ApiClient, GrantSource {
     );
     _visits.insert(0, visit);
     _receptionVisits.insert(0, visit);
+    // Then the database, so the visit is still his after a reinstall and on a
+    // second phone. A write that fails is not a check-in that failed: he is in
+    // the gym either way, and the next check-in tries again.
+    try {
+      await _visitStore?.record(visit);
+    } on Object {
+      // The phone keeps the visit.
+    }
     return _respond<Visit>(visit);
   }
 
