@@ -169,8 +169,16 @@ class PrefsSessionStore implements SessionStore {
   }
 
   static Future<File?> _sessionFile() async {
+    // Under `flutter test` there is no platform channel to answer this, and
+    // asking hangs the binding rather than failing it. The tests keep the
+    // prefs they already set up, which is also the fallback for a platform
+    // with no files directory.
+    if (Platform.environment['FLUTTER_TEST'] == 'true') {
+      return null;
+    }
     try {
-      final Directory dir = await getApplicationSupportDirectory();
+      final Directory dir = await getApplicationSupportDirectory()
+          .timeout(const Duration(seconds: 3));
       return File('${dir.path}/session.v1.json');
     } on Object {
       return null;
