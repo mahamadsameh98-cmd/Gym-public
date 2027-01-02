@@ -63,8 +63,12 @@ void main() {
     await tester.tap(find.byKey(const Key('inbody-measured-at')));
     await tester.pumpAndSettle();
 
-    // The fifteenth of this month, whatever today is.
-    await tester.tap(find.text('15').last);
+    // A day of this month that has already happened: the screen refuses a
+    // measurement in the future, and on the first days of a month the
+    // fifteenth is still ahead. Picking yesterday proves the choice is kept.
+    final int today = DateTime.now().day;
+    final int chosen = today > 1 ? today - 1 : 1;
+    await tester.tap(find.text('$chosen').last);
     await tester.pump();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
@@ -75,7 +79,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(saved, isNotNull);
-    expect(saved!.at.day, 15);
+    expect(saved!.at.day, chosen);
     expect(saved!.at.month, DateTime.now().month);
   });
 }

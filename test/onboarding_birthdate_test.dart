@@ -64,15 +64,19 @@ void main() {
     }
 
     // The year list opens at the youngest allowed, so this one is on screen.
+    // The date has to have already passed this year: the youngest year is
+    // exactly thirteen years back, so a birthday later in the year is still
+    // twelve today, and the screen is right to say nothing until it is not.
+    // The first of January is always behind us, so the age is exactly 13.
     final int youngest = DateTime.now().year - 13;
-    await pick(const Key('birth-day'), '5');
-    await pick(const Key('birth-month'), 'أكتوبر');
+    await pick(const Key('birth-day'), '1');
+    await pick(const Key('birth-month'), 'يناير');
     await pick(const Key('birth-year'), '$youngest');
 
     expect(find.byKey(const Key('birth-age')), findsOneWidget);
     await tester.tap(find.byKey(const Key('birthdate-save')));
     await tester.pumpAndSettle();
-    expect(await store.birthdate(), '$youngest-10-05');
+    expect(await store.birthdate(), '$youngest-01-01');
     expect(find.text('انت فين؟'), findsOneWidget);
   });
 }
