@@ -93,7 +93,7 @@ void main() {
         layer.tileProvider as NetworkTileProvider;
     final String ua = provider.headers['User-Agent']!;
     expect(ua, contains('FormaRadar'), reason: 'the app name');
-    expect(ua, contains('gym_reach'),
+    expect(ua, contains('com.formaradar.app'),
         reason: 'the package, so the tile server can identify the app');
     expect(ua, contains(appVersion),
         reason: 'the version, so a report names one build');
