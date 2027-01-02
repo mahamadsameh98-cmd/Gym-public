@@ -10,11 +10,11 @@ import 'package:gym_reach/data/firebase/member_document.dart';
 
 void main() {
   test('the build talks to the project the owner registered', () {
-    // The values the google-services.json for com.gymreach.gym_reach carries.
+    // The values the google-services.json for com.formaradar.app carries.
     expect(FirebaseOptionsFor.projectId, 'gymreach-app-eg');
     expect(FirebaseOptionsFor.projectNumber, '522898521555');
     expect(FirebaseOptionsFor.androidAppId,
-        '1:522898521555:android:16dac384c03e6f3eac8326');
+        '1:522898521555:android:38b1fe56a7462ff6ac8326');
     expect(FirebaseOptionsFor.storageBucket,
         'gymreach-app-eg.firebasestorage.app');
   });

@@ -1,4 +1,4 @@
-package com.gymreach.gym_reach
+package com.formaradar.app
 
 import android.content.Intent
 import android.net.Uri

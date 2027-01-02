@@ -7,12 +7,25 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:522898521555:android:16dac384c03e6f3eac8326",
+        "mobilesdk_app_id": "1:522898521555:android:38b1fe56a7462ff6ac8326",
         "android_client_info": {
-          "package_name": "com.gymreach.gym_reach"
+          "package_name": "com.formaradar.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "522898521555-b4pa6n93td280vs1n7r0koim44u912it.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.formaradar.app",
+            "certificate_hash": "dc4ecff6eca5696624586d52d49f15aff4983249"
+          }
+        },
+        {
+          "client_id": "522898521555-lph28cpsbia90n3bi6se23udkrk93a7d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBK5suGqcr0lQya_haU9VJNjt17wYoAg94"
@@ -20,7 +33,49 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "522898521555-lph28cpsbia90n3bi6se23udkrk93a7d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522898521555:android:16dac384c03e6f3eac8326",
+        "android_client_info": {
+          "package_name": "com.gymreach.gym_reach"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "522898521555-458cesgronoip00e1ovqcrrhruj3r8cf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gymreach.gym_reach",
+            "certificate_hash": "dc4ecff6eca5696624586d52d49f15aff4983249"
+          }
+        },
+        {
+          "client_id": "522898521555-lph28cpsbia90n3bi6se23udkrk93a7d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBK5suGqcr0lQya_haU9VJNjt17wYoAg94"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "522898521555-lph28cpsbia90n3bi6se23udkrk93a7d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

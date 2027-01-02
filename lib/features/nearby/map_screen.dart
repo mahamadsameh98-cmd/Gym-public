@@ -65,7 +65,7 @@ class _MapScreenState extends State<MapScreen> {
   static const String _tileUserAgent =
       // The version comes from the build, not from a literal: a typed one
       // said 2.0.92 on a build that was 2.0.93.
-      'FormaRadar/$appVersion (com.gymreach.gym_reach)';
+      'FormaRadar/$appVersion (com.formaradar.app)';
 
   /// Cairo, only as the place the map opens on before it knows where he is.
   static const LatLng _cairo = LatLng(30.0444, 31.2357);
@@ -148,7 +148,7 @@ class _MapScreenState extends State<MapScreen> {
                                   // map can be throttled or blocked, which
                                   // would look like our bug on his phone.
                                   userAgentPackageName:
-                                      'com.gymreach.gym_reach',
+                                      'com.formaradar.app',
                                   tileProvider: NetworkTileProvider(
                                     headers: <String, String>{
                                       'User-Agent': _tileUserAgent,

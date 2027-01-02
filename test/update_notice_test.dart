@@ -80,7 +80,7 @@ void main() {
           versionName: '2.0.26',
           versionCode: 2026,
           url:
-              'https://play.google.com/store/apps/details?id=com.gymreach.gym_reach',
+              'https://play.google.com/store/apps/details?id=com.formaradar.app',
           fromStore: true)),
       onOpen: (Uri uri) async => true,
     );

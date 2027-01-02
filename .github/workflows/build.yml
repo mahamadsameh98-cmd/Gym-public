@@ -186,7 +186,21 @@ jobs:
         # The repo holds source only. The android/ folder, including the
         # gradle wrapper jar, is generated here by the same Flutter SDK that
         # builds the app, so no binaries live in git.
-        run: flutter create --platforms=android --org com.gymreach --project-name gym_reach .
+        run: flutter create --platforms=android --org com.formaradar --project-name gym_reach .
+
+      - name: The package is the one the phones already have
+        # flutter create scaffolds android/ from the org in this workflow, and
+        # a scaffold that quietly replaces the committed build file would ship
+        # a different applicationId than the one Firebase and the fingerprints
+        # are registered against. This fails first, with the value it found.
+        run: |
+          set -euo pipefail
+          found="$(grep -oE 'applicationId = "[^"]+"' android/app/build.gradle.kts | head -n 1)"
+          echo "$found"
+          if [ "$found" != 'applicationId = "com.formaradar.app"' ]; then
+            echo "the scaffold replaced the applicationId" >&2
+            exit 1
+          fi
 
       - name: Sign the release build with the project's own key
         # Gradle falls back to a debug keystore that the runner generates fresh
