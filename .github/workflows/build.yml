@@ -616,11 +616,17 @@ jobs:
               if not lines:
                   print(name + ' is not in the packaged manifest')
                   ok = False
-              elif value not in lines[0]:
-                  print(name + ' is ' + lines[0] + ', expected ' + value)
-                  ok = False
+                  continue
+              line = lines[0]
+              # A compiled manifest carries a resource id where the source had
+              # @xml/name, so either spelling is the rule file being named.
+              if value in line or (value.startswith('@xml/') and '@0x' in line):
+                  print(name + ': ' + line)
+              elif value == 'true' and '=true' in line:
+                  print(name + ': ' + line)
               else:
-                  print(name + ': ' + lines[0])
+                  print(name + ' is ' + line + ', expected ' + value)
+                  ok = False
           sys.exit(0 if ok else 1)
           PYEOF
           # The rules have to be in the artifact, not only in the manifest.
@@ -628,7 +634,13 @@ jobs:
             || { echo 'backup_rules.xml is not in the APK' >&2; exit 1; }
           unzip -l "$APK" | grep -q 'res/xml/data_extraction_rules.xml' \
             || { echo 'data_extraction_rules.xml is not in the APK' >&2; exit 1; }
-          echo 'both rule files are packaged'
+          # And the files themselves have to be the ones that name the app's
+          # own settings file, not two empty rule files.
+          for f in backup_rules data_extraction_rules; do
+            unzip -p "$APK" "res/xml/$f.xml" | strings | grep -q 'FlutterSharedPreferences.xml' \
+              || { echo "$f.xml does not name the app's settings file" >&2; exit 1; }
+          done
+          echo 'both rule files are packaged and name the app settings file'
 
       - name: Name the handover build and write its checksum
         id: ver
