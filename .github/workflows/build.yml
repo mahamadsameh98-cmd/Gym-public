@@ -629,16 +629,22 @@ jobs:
                   ok = False
           sys.exit(0 if ok else 1)
           PYEOF
-          # The rules have to be in the artifact, not only in the manifest.
-          unzip -l "$APK" | grep -q 'res/xml/backup_rules.xml' \
-            || { echo 'backup_rules.xml is not in the APK' >&2; exit 1; }
-          unzip -l "$APK" | grep -q 'res/xml/data_extraction_rules.xml' \
-            || { echo 'data_extraction_rules.xml is not in the APK' >&2; exit 1; }
-          # And the files themselves have to be the ones that name the app's
-          # own settings file, not two empty rule files.
-          for f in backup_rules data_extraction_rules; do
-            unzip -p "$APK" "res/xml/$f.xml" | strings | grep -q 'FlutterSharedPreferences.xml' \
-              || { echo "$f.xml does not name the app's settings file" >&2; exit 1; }
+          # The rules have to be in the artifact, not only named in the
+          # manifest. A release build shortens resource file names, so the
+          # table is what says where each one landed; then that file is read
+          # back and has to name the app's own settings file, which two empty
+          # rule files would not.
+          "$AAPT" dump resources "$APK" > /tmp/packaged-resources.txt
+          for name in backup_rules data_extraction_rules; do
+            path="$(grep -A2 "xml/$name" /tmp/packaged-resources.txt \
+              | grep -oE 'res/[^ ]+\.xml' | head -n 1)"
+            if [ -z "$path" ]; then
+              echo "$name is not in the packaged resources" >&2
+              exit 1
+            fi
+            echo "$name -> $path"
+            "$AAPT" dump xmltree --file "$path" "$APK" | grep -q 'FlutterSharedPreferences.xml' \
+              || { echo "$name does not name the app's settings file" >&2; exit 1; }
           done
           echo 'both rule files are packaged and name the app settings file'
 
