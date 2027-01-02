@@ -207,6 +207,18 @@ service cloud.firestore {
         allow delete: if false;
       }
 
+      // What this gym has paid the platform, and the code that ties the
+      // payment to the account. The gym reads its own record; only the
+      // platform writes it, because a gym that could write its own activation
+      // would give itself the subscription it is meant to pay for.
+      match /payments/{paymentId} {
+        allow read: if isPlatformAdmin()
+                    || (request.auth != null
+                        && get(/databases/$(database)/documents/gyms/$(gymId))
+                             .data.ownerUid == request.auth.uid);
+        allow write: if isPlatformAdmin();
+      }
+
       match /plans/{planId} {
         allow read: if request.auth != null;
         allow write: if isPlatformAdmin()

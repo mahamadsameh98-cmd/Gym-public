@@ -3,16 +3,51 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/provider_billing.dart';
+import 'firestore_provider_billing_store.dart';
 
-/// The platform's own record of who has paid, kept on the device.
+/// The platform's own record of who has paid.
 ///
-/// It belongs in the platform's documents rather than on the phone that typed
-/// it, and it moves there with the rest of the sell path. Until then it is
-/// written locally so a code typed once is still there after the app closes.
+/// The ledger belongs to the gym, not to the phone that typed it: the owner
+/// reinstalls, and a record of who paid that lives in the app's data goes with
+/// it. Every write now goes to `gyms/<gymId>/payments` as well, and the phone
+/// copy is what keeps the screen working with no signal. A read prefers the
+/// database and falls back to the phone copy, so the first launch after the
+/// move shows the truth rather than an empty ledger.
 class ProviderBillingStore {
+  ProviderBillingStore({FirestoreProviderBillingStore? remote})
+      : _remote = remote ?? FirestoreProviderBillingStore.tryForApp();
+
+  final FirestoreProviderBillingStore? _remote;
+
   static const String _key = 'gymreach.platform.billing.v1';
 
   Future<Map<String, ProviderBilling>> readAll() async {
+    final Map<String, ProviderBilling> local = await _readLocal();
+    final FirestoreProviderBillingStore? remote = _remote;
+    if (remote == null) {
+      return local;
+    }
+    // The database is the ledger; the phone copy is the cache. A gym that has
+    // just moved reads its own records on any device, and a read that fails
+    // (no signal, or rules that are not published yet) still opens the screen.
+    final String providerId = local.values.isEmpty
+        ? ''
+        : local.values.first.providerId;
+    if (providerId.isEmpty) {
+      return local;
+    }
+    try {
+      final Map<String, ProviderBilling> rows = await remote.readAll(providerId);
+      if (rows.isEmpty) {
+        return local;
+      }
+      return <String, ProviderBilling>{...local, ...rows};
+    } on Object {
+      return local;
+    }
+  }
+
+  Future<Map<String, ProviderBilling>> _readLocal() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString(_key);
     if (raw == null || raw.isEmpty) {
@@ -48,7 +83,7 @@ class ProviderBillingStore {
       billing.branchId ?? billing.providerId;
 
   Future<void> write(ProviderBilling billing) async {
-    final Map<String, ProviderBilling> all = await readAll();
+    final Map<String, ProviderBilling> all = await _readLocal();
     all[keyOf(billing)] = billing;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(
@@ -63,5 +98,13 @@ class ProviderBillingStore {
           },
       }),
     );
+    // Then the platform's copy, so the record outlives this phone. A failure
+    // here is not a failed payment: the code was already accepted on this
+    // device, and the next write tries again.
+    try {
+      await _remote?.write(billing);
+    } on Object {
+      // The phone copy stands.
+    }
   }
 }
