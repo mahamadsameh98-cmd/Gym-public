@@ -401,11 +401,14 @@ jobs:
                   xml = xml.replace('<application',
                                     '<application\n        android:%s="%s"' % (attr, value),
                                     1)
-          if 'android:allowBackup="false"' not in xml:
-              print('allowBackup was not written')
-              sys.exit(1)
+          for needle in ('android:allowBackup="true"',
+                         'android:fullBackupContent="@xml/backup_rules"',
+                         'android:dataExtractionRules="@xml/data_extraction_rules"'):
+              if needle not in xml:
+                  print('not written: ' + needle)
+                  sys.exit(1)
           open(path, 'w').write(xml)
-          print('allowBackup=false and fullBackupContent=false are in the manifest')
+          print('backup is on, and both rule files are named in the manifest')
           PYEOF
 
       - name: Allow the app to ask for one location fix
