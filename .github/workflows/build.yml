@@ -538,6 +538,7 @@ jobs:
           flutter build apk --release
           --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }}
           --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }}
+          --dart-define=FIRESTORE_GYMS=true
 
       - name: Read the version the app will display
         id: appver
@@ -559,6 +560,7 @@ jobs:
             --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }} \
             --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }} \
             --dart-define=APP_VERSION=${{ steps.appver.outputs.value }} \
+            --dart-define=FIRESTORE_GYMS=true \
             2>&1 | tail -30 || true
           # Search the whole checkout, not one expected folder: with this AGP
           # the app module's output does not always land in the root build/.
@@ -723,7 +725,8 @@ jobs:
           flutter build appbundle --release \
             --dart-define=FIREBASE_ACCOUNTS=${{ github.event.inputs.firebase_accounts || 'true' }} \
             --dart-define=OWNER_BOOTSTRAP=${{ github.event.inputs.owner_code || '' }} \
-            --dart-define=APP_VERSION=${{ steps.appver.outputs.value }}
+            --dart-define=APP_VERSION=${{ steps.appver.outputs.value }} \
+            --dart-define=FIRESTORE_GYMS=true
           AAB="$(find build -type f -name '*.aab' | head -n 1)"
           if [ -z "$AAB" ]; then
             echo "no .aab was produced"

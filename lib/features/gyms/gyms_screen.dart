@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../data/api_client.dart';
+import '../../data/demo_flags.dart';
+import '../../data/catalogue/gym_admin_repository.dart';
 import '../../data/catalogue/member_catalogue.dart';
 import '../../models/gym.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/gym_icons.dart';
 import '../../theme/tokens.dart';
 import '../../util/format.dart';
+import '../../widgets/app_button.dart';
 import '../../widgets/app_field.dart';
 import '../../widgets/gym_tile.dart';
 import '../../widgets/screen_header.dart';
@@ -117,7 +120,9 @@ class _GymsScreenState extends State<GymsScreen> {
                     hint: 'اسم الجيم أو المنطقة',
                   ),
                 ),
-                if (gyms.isEmpty)
+                if (gyms.isEmpty && _search.text.trim().isEmpty)
+                  _emptyPlatform(t)
+                else if (gyms.isEmpty)
                   Padding(
                     padding: const EdgeInsets.all(AppSpace.lg),
                     child: Text(
@@ -143,6 +148,109 @@ class _GymsScreenState extends State<GymsScreen> {
         ),
       ),
     );
+  }
+
+  /// The list with nothing in it, and the way to put something in it.
+  ///
+  /// An empty screen that only says "nothing here" leaves him with no next
+  /// step and no way to tell a working platform from a broken one. This says
+  /// what is true — no gym has been added yet — and carries the button that
+  /// adds the first one.
+  Widget _emptyPlatform(AppTokens t) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+          AppSpace.lg, AppSpace.md, AppSpace.lg, AppSpace.md),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(AppSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('لسه مفيش جيم على المنصة',
+                key: const Key('gyms-empty-title'),
+                style: AppText.label(t, size: 15)),
+            const SizedBox(height: 6),
+            Text(
+              'أول جيم يتحط هنا بيظهر على طول في القايمة، وعلى أي تليفون تاني '
+              'مفتوح بحسابك.',
+              style: AppText.caption(t, size: 13).copyWith(color: t.textMuted),
+            ),
+            const SizedBox(height: AppSpace.md),
+            AppButton(
+              key: const Key('gyms-add-first'),
+              label: 'أضف جيم',
+              onPressed: () => _addGym(t),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The smallest way to put a real gym on the platform: a name, and where it
+  /// is. Everything else the page can show is written later from the gym's own
+  /// screen.
+  Future<void> _addGym(AppTokens t) async {
+    final TextEditingController name = TextEditingController();
+    final TextEditingController area = TextEditingController();
+    final bool? saved = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: const Text('جيم جديد'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            AppTextField(
+              controller: name,
+              label: 'اسم الجيم',
+              hint: 'مثال: جيم النخبة',
+            ),
+            const SizedBox(height: AppSpace.sm),
+            AppTextField(
+              controller: area,
+              label: 'المنطقة',
+              hint: 'مثال: المعادي',
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            key: const Key('gyms-add-save'),
+            onPressed: () async {
+              try {
+                await GymAdminRepository().createGym(
+                  name: name.text,
+                  area: area.text,
+                );
+                if (ctx.mounted) {
+                  Navigator.of(ctx).pop(true);
+                }
+              } on Object {
+                if (ctx.mounted) {
+                  Navigator.of(ctx).pop(false);
+                }
+              }
+            },
+            child: const Text('حفظ'),
+          ),
+        ],
+      ),
+    );
+    name.dispose();
+    area.dispose();
+    if (!mounted) {
+      return;
+    }
+    if (saved == true) {
+      setState(() => _gyms = _catalogue.gyms());
+    } else if (saved == false) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('الجيم مااتحفظش. جرّب تاني.')),
+      );
+    }
   }
 
   Widget _card(AppTokens t, Gym g, {required String? topId}) {
