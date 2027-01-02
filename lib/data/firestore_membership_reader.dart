@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 import '../../models/membership.dart';
 import 'firebase/bounded_read.dart';
@@ -23,6 +24,15 @@ class FirestoreMembershipReader {
   FirestoreMembershipReader({FirebaseFirestore? db, FirebaseAuth? auth})
       : _db = db ?? FirebaseFirestore.instance,
         _auth = auth ?? FirebaseAuth.instance;
+
+  /// Null when there is no project, which is what a build without Firebase
+  /// hands back: the phone's own copy is the whole record then, as before.
+  static FirestoreMembershipReader? tryForApp() {
+    if (Firebase.apps.isEmpty) {
+      return null;
+    }
+    return FirestoreMembershipReader();
+  }
 
   final FirebaseFirestore _db;
   final FirebaseAuth _auth;

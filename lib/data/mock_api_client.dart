@@ -78,6 +78,7 @@ import 'referral_store.dart';
 import 'gym_offer_store.dart';
 import 'gym_rating_store.dart';
 import 'platform_fees_store.dart';
+import 'firestore_membership_reader.dart';
 import 'subscription_store.dart';
 import 'owner/owner_record.dart';
 import 'branch_edits_store.dart';
@@ -140,9 +141,12 @@ class MockApiClient implements ApiClient, GrantSource {
     NoticeDispatcher? notices,
     DeviceLocation? deviceLocation,
     GymPlansSource? plansSource,
+    FirestoreMembershipReader? membershipReader,
     BookingsSource? bookingsSource,
   })  : _latency = latency,
         _plansSource = plansSource,
+        _membershipReader =
+            membershipReader ?? FirestoreMembershipReader.tryForApp(),
         _bookingsSource = bookingsSource,
         _ownerRecord = ownerRecord ?? OwnerRecord(),
         _deviceLocation = deviceLocation ?? const NoDeviceLocation(),
@@ -166,6 +170,10 @@ class MockApiClient implements ApiClient, GrantSource {
   /// Where a gym's plans come from. Null keeps the seeded offers, which is what
   /// a build with no database shows.
   final GymPlansSource? _plansSource;
+
+  /// Where the member's membership is read from. Null keeps this phone's copy,
+  /// which is what a build with no database shows.
+  final FirestoreMembershipReader? _membershipReader;
 
   /// Where the member's bookings are written and read. Null keeps them on the
   /// device, which is what a build with no database has.
@@ -3556,6 +3564,20 @@ class MockApiClient implements ApiClient, GrantSource {
 
   @override
   Future<Membership?> membership(String memberId) async {
+    // The gym writes the membership at the desk, so the database is the
+    // record and this phone's copy is the fallback. A member on a second
+    // phone sees the membership he actually has, not an empty card.
+    final FirestoreMembershipReader? reader = _membershipReader;
+    if (reader != null && memberId.isNotEmpty) {
+      try {
+        final Membership? real = await reader.load(memberId);
+        if (real != null) {
+          return _respond<Membership?>(real);
+        }
+      } on Object {
+        // A refused or failed read is not a member without a membership.
+      }
+    }
     final Membership? own = _membershipsByMember[memberId];
     if (own != null) return _respond<Membership?>(own);
     if (_activeEmail == null) {
