@@ -372,12 +372,13 @@ jobs:
               open(path, 'w').write(xml)
           PYEOF
 
-      - name: Keep the account store on the device
-        # The account store never leaves the device: not by the platform's
-        # backup, and not by the device-to-device transfer. This runs on every
-        # build, unconditionally, and overwrites any value the scaffold wrote,
-        # because a conditional write skips itself the moment the attribute is
-        # already there.
+      - name: Back up the member's own data, and nothing that lets anyone in
+        # The app's settings and text data are worth keeping across a reinstall,
+        # so the platform's backup is on. What it may carry is decided by the
+        # two rule files this step points at, and both of them are include
+        # lists: the session and accounts file, Firebase's tokens and every
+        # image stay on the device. This runs on every build, unconditionally,
+        # and overwrites whatever the scaffold wrote.
         run: |
           python3 - <<'PYEOF'
           import re
@@ -386,18 +387,20 @@ jobs:
           xml = open(path).read()
           if re.search(r'android:allowBackup="[^"]*"', xml):
               xml = re.sub(r'android:allowBackup="[^"]*"',
-                           'android:allowBackup="false"', xml)
+                           'android:allowBackup="true"', xml)
           else:
               xml = xml.replace('<application',
-                                '<application\n        android:allowBackup="false"',
+                                '<application\n        android:allowBackup="true"',
                                 1)
-          if re.search(r'android:fullBackupContent="[^"]*"', xml):
-              xml = re.sub(r'android:fullBackupContent="[^"]*"',
-                           'android:fullBackupContent="false"', xml)
-          else:
-              xml = xml.replace('<application',
-                                '<application\n        android:fullBackupContent="false"',
-                                1)
+          for attr, value in (('fullBackupContent', '@xml/backup_rules'),
+                              ('dataExtractionRules', '@xml/data_extraction_rules')):
+              if re.search('android:%s="[^"]*"' % attr, xml):
+                  xml = re.sub('android:%s="[^"]*"' % attr,
+                               'android:%s="%s"' % (attr, value), xml)
+              else:
+                  xml = xml.replace('<application',
+                                    '<application\n        android:%s="%s"' % (attr, value),
+                                    1)
           if 'android:allowBackup="false"' not in xml:
               print('allowBackup was not written')
               sys.exit(1)
@@ -579,47 +582,50 @@ jobs:
           mkdir -p dist
           cp "$APK" dist/handover.apk
 
-      - name: Check the packaged manifest keeps backups off
-        # The write above is only worth anything if the shipped APK carries it.
-        # This reads the manifest back out of the built APK and fails the build
-        # when the attribute is missing or is not false.
+      - name: Check the packaged manifest backs up only what it should
+        # The write above is only worth anything if the shipped APK carries it,
+        # and if the rules it points at are inside the APK. This reads the
+        # manifest back out of the built artifact and fails the build when the
+        # attribute is missing, when backups are off, or when the rules are not
+        # the ones this repo wrote.
         run: |
           set -euo pipefail
           APK="$(find dist -type f -name '*.apk' | head -n 1)"
           echo "checking $APK"
           AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name 'aapt2' 2>/dev/null | sort | tail -n 1)"
           if [ -z "$AAPT" ]; then
-            AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name 'aapt' 2>/dev/null | sort | tail -n 1)"
-          fi
-          if [ -z "$AAPT" ]; then
-            echo 'no aapt/aapt2 in the SDK, so the manifest cannot be read back'
+            echo 'no aapt2 in the SDK, so the manifest cannot be read back'
             exit 1
           fi
           echo "reading with $AAPT"
-          if echo "$AAPT" | grep -q 'aapt2$'; then
-            "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > /tmp/packaged-manifest.txt
-          else
-            "$AAPT" dump xmltree "$APK" AndroidManifest.xml > /tmp/packaged-manifest.txt
-          fi
+          "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > /tmp/packaged-manifest.txt
           python3 - <<'PYEOF'
-          import re
           import sys
           text = open('/tmp/packaged-manifest.txt').read()
           ok = True
-          for name in ('allowBackup', 'fullBackupContent'):
+          wanted = {
+              'allowBackup': 'true',
+              'fullBackupContent': '@xml/backup_rules',
+              'dataExtractionRules': '@xml/data_extraction_rules',
+          }
+          for name, value in wanted.items():
               lines = [l.strip() for l in text.splitlines() if name in l]
               if not lines:
                   print(name + ' is not in the packaged manifest')
                   ok = False
-                  continue
-              good = [l for l in lines if re.search(r'false|0x0\b', l)]
-              if good:
-                  print(name + ': ' + good[0])
-              else:
-                  print(name + ' is not false: ' + lines[0])
+              elif value not in lines[0]:
+                  print(name + ' is ' + lines[0] + ', expected ' + value)
                   ok = False
+              else:
+                  print(name + ': ' + lines[0])
           sys.exit(0 if ok else 1)
           PYEOF
+          # The rules have to be in the artifact, not only in the manifest.
+          unzip -l "$APK" | grep -q 'res/xml/backup_rules.xml' \
+            || { echo 'backup_rules.xml is not in the APK' >&2; exit 1; }
+          unzip -l "$APK" | grep -q 'res/xml/data_extraction_rules.xml' \
+            || { echo 'data_extraction_rules.xml is not in the APK' >&2; exit 1; }
+          echo 'both rule files are packaged'
 
       - name: Name the handover build and write its checksum
         id: ver

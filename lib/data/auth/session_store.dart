@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../owner/owner_record.dart';
@@ -129,11 +131,55 @@ class PrefsSessionStore implements SessionStore {
   /// never what they are allowed to do.
   final OwnerRecord _owner;
 
-  Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
+  /// Where the session and the accounts live.
+  ///
+  /// A file of the app's own, not shared_preferences. On Android that is one
+  /// XML file holding every setting the app has, and Android backs a prefs file
+  /// up whole: with the accounts inside it, the salted password hash would have
+  /// gone to the phone's Google backup alongside the workout log. This file is
+  /// excluded from both backup paths, so a restore on a fresh install brings
+  /// the member's data back without bringing a way in.
+  ///
+  /// With no plugin (a test, or a platform without a files directory) it falls
+  /// back to the prefs, which is exactly where it used to be.
+  Future<_Store> get _store async {
+    final File? file = await _sessionFile();
+    if (file == null) {
+      return _PrefsStore(await SharedPreferences.getInstance());
+    }
+    final _FileStore store = _FileStore(file);
+    if (!file.existsSync()) {
+      // The one-time move. Whatever the prefs still hold is copied into the
+      // file and then taken out of the prefs, so the backup stops carrying it
+      // from the first launch of this build, and nothing is lost on the way.
+      await _moveOutOfPrefs(store);
+    }
+    return store;
+  }
+
+  Future<void> _moveOutOfPrefs(_FileStore store) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    for (final String key in <String>[_key, _accountsKey]) {
+      final String? value = prefs.getString(key);
+      if (value != null && value.isNotEmpty) {
+        await store.setString(key, value);
+        await prefs.remove(key);
+      }
+    }
+  }
+
+  static Future<File?> _sessionFile() async {
+    try {
+      final Directory dir = await getApplicationSupportDirectory();
+      return File('${dir.path}/session.v1.json');
+    } on Object {
+      return null;
+    }
+  }
 
   @override
   Future<Session?> read() async {
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     final String? raw = prefs.getString(_key);
     if (raw == null || raw.isEmpty) {
       return null;
@@ -169,7 +215,7 @@ class PrefsSessionStore implements SessionStore {
 
   @override
   Future<void> write(Session session) async {
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     await prefs.setString(
       _key,
       jsonEncode(<String, String>{
@@ -183,13 +229,13 @@ class PrefsSessionStore implements SessionStore {
 
   @override
   Future<void> clear() async {
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     await prefs.remove(_key);
   }
 
   @override
   Future<Map<String, StoredAccount>> readAccounts() async {
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     final String? raw = prefs.getString(_accountsKey);
     if (raw == null || raw.isEmpty) {
       return <String, StoredAccount>{};
@@ -226,7 +272,7 @@ class PrefsSessionStore implements SessionStore {
   Future<void> removeAccount(String email) async {
     final Map<String, StoredAccount> accounts = await readAccounts();
     accounts.remove(canonicalEmail(email));
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     await prefs.setString(
       _accountsKey,
       jsonEncode(accounts.values.map((StoredAccount a) => a.toJson()).toList()),
@@ -237,10 +283,99 @@ class PrefsSessionStore implements SessionStore {
   Future<void> writeAccount(StoredAccount account) async {
     final Map<String, StoredAccount> accounts = await readAccounts();
     accounts[canonicalEmail(account.email)] = account;
-    final SharedPreferences prefs = await _prefs;
+    final _Store prefs = await _store;
     await prefs.setString(
       _accountsKey,
       jsonEncode(accounts.values.map((StoredAccount a) => a.toJson()).toList()),
     );
+  }
+}
+
+
+/// The three things the session store asks of its storage, so the same code
+/// runs over a file of the app's own or, when there is no files directory, over
+/// the shared preferences it used to use.
+abstract class _Store {
+  String? getString(String key);
+
+  Future<void> setString(String key, String value);
+
+  Future<void> remove(String key);
+}
+
+class _PrefsStore implements _Store {
+  _PrefsStore(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  @override
+  String? getString(String key) => _prefs.getString(key);
+
+  @override
+  Future<void> setString(String key, String value) =>
+      _prefs.setString(key, value);
+
+  @override
+  Future<void> remove(String key) => _prefs.remove(key);
+}
+
+/// One small JSON object per file, read and written whole. A file this size is
+/// not worth a database, and a whole-file write is what makes a half-written
+/// account list impossible: the temp file is renamed into place.
+class _FileStore implements _Store {
+  _FileStore(this._file);
+
+  final File _file;
+  Map<String, String>? _cache;
+
+  Map<String, String> _load() {
+    final Map<String, String>? cached = _cache;
+    if (cached != null) {
+      return cached;
+    }
+    Map<String, String> data = <String, String>{};
+    if (_file.existsSync()) {
+      try {
+        final Object? decoded = jsonDecode(_file.readAsStringSync());
+        if (decoded is Map<String, dynamic>) {
+          data = <String, String>{
+            for (final MapEntry<String, dynamic> e in decoded.entries)
+              if (e.value is String) e.key: e.value as String,
+          };
+        }
+      } on Object {
+        // A file that cannot be read is an empty store: sign in again rather
+        // than crash on launch.
+        data = <String, String>{};
+      }
+    }
+    _cache = data;
+    return data;
+  }
+
+  void _flush() {
+    final Map<String, String> data = _load();
+    final Directory dir = _file.parent;
+    if (!dir.existsSync()) {
+      dir.createSync(recursive: true);
+    }
+    final File temp = File('${_file.path}.tmp');
+    temp.writeAsStringSync(jsonEncode(data), flush: true);
+    temp.renameSync(_file.path);
+  }
+
+  @override
+  String? getString(String key) => _load()[key];
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _load()[key] = value;
+    _flush();
+  }
+
+  @override
+  Future<void> remove(String key) async {
+    _load().remove(key);
+    _flush();
   }
 }

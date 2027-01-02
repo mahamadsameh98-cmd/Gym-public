@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Android backs up, on every version before 12.
+
+  An include list, not an exclude list: everything not named here stays on the
+  device. The app's settings and its text data live in the one shared
+  preferences file Flutter writes, and that is the only thing included.
+
+  Out by omission: the session and accounts file (a salted password hash, which
+  must not reach a Google backup), Firebase's own token file, and every file
+  the app has written — photos of a body composition sheet among them.
+-->
+<full-backup-content>
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

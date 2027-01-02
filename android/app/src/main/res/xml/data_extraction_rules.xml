@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Android backs up and what it moves to a new phone, from version 12 on.
+
+  Both lists are include lists for the same reason: the session and accounts
+  file, Firebase's tokens and every image stay behind. A restore on a fresh
+  install brings the member's settings and his log back, and brings no way in.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </device-transfer>
+</data-extraction-rules>
