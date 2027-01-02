@@ -1,10 +1,13 @@
 import 'dart:typed_data';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/api_client.dart';
+import '../../data/catalogue/firestore_gym_page.dart';
+import '../../data/demo_flags.dart';
 import '../../models/gym.dart';
 import '../../models/gym_gallery.dart';
 import '../../models/plan.dart';
@@ -203,6 +206,22 @@ class _GymProfileScreenState extends State<GymProfileScreen> {
   }
 
   Future<_ProfileData> _load() async {
+    // A gym that exists in the database opens from the database: its own name,
+    // its own branches, the prices it actually sells. A gym that does not is
+    // the demo row it was a moment ago, which is why the mock is still the
+    // fallback rather than a second code path.
+    if (firestoreGyms && Firebase.apps.isNotEmpty) {
+      try {
+        final FirestoreGymPage? real =
+            await FirestoreGymPage.load(widget.gymId);
+        if (real != null) {
+          return _ProfileData(profile: real.profile, offers: real.offers);
+        }
+      } on Object {
+        // A read that failed is not a page that failed: the row he tapped is
+        // still worth showing.
+      }
+    }
     final List<Object> results = await Future.wait(<Future<Object>>[
       widget.api.gymProfile(widget.gymId),
       widget.api.planOffers(widget.gymId),

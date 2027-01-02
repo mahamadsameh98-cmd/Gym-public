@@ -34,7 +34,7 @@ class MemberCatalogue {
         // walking to an address that does not exist. The switch follows the
         // build's own answer to "is this sample data", and a test can hand in
         // either side.
-        _includeDemo = includeDemo ?? demoData,
+        _includeDemo = includeDemo ?? (demoData && !firestoreGyms),
         _realCoaches = realCoaches ??
             (Firebase.apps.isEmpty ? null : CatalogueRepository().coaches),
         // No Firebase app means no database to read: the demo list is the

@@ -18,6 +18,17 @@ const bool demoOpenPremium =
 /// claims real records are fake or the other way round.
 const bool demoData = bool.fromEnvironment('DEMO_DATA', defaultValue: true);
 
+/// Whether the gyms come from the database rather than from memory.
+///
+/// One switch per area, not one for the whole app: the gyms, their pages and
+/// their prices move first, and every other screen keeps working on the demo
+/// data until its own switch flips. A single global switch would empty half the
+/// app the day the first area moved, and an empty screen reads as a broken app
+/// rather than as work in progress.
+/// On only when a build asks for it: `--dart-define=FIRESTORE_GYMS=true`.
+const bool firestoreGyms =
+    bool.fromEnvironment('FIRESTORE_GYMS', defaultValue: false);
+
 /// Whether a member's own checkout shows the platform's cut.
 ///
 /// Off by default, and on only when a build asks for it:
